@@ -1,0 +1,21 @@
+[package]
+name = "mkb_lab_core"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "mkb_core"
+path = "src/bin/mkb_core.rs"
+
+[[bin]]
+name = "neural_lab"
+path = "src/bin/neural_lab.rs"
+
+[[bin]]
+name = "mkb_lm"
+path = "src/bin/mkb_lm.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

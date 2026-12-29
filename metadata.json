@@ -1,0 +1,6 @@
+{
+  "name": "MKB Hybrid AI Lab",
+  "description": "Laboratorium riset dan benchmark arsitektur Hybrid Transformer/DeltaNet dengan Memori Kode Biner (MKB) berbasis Rust SIMD dan pelatihan neural dari nol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
