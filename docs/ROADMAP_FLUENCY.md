@@ -4,28 +4,30 @@
 
 ---
 
-## 1. Posisi Saat Ini (Perbandingan Nyata v1 Word vs v2 Byte-BPE vs Red Queen `O(1)`)
+## 1. Posisi Saat Ini (Perbandingan Nyata Red Queen v1 Clean vs v2 vs **Red Queen v3**)
 
-| Metrik | v1 Word (`hybrid_mkb_lm.bin`) | v2 Byte-BPE (`hybrid_mkb_bpe.bin`) | **Red Queen Clean (`red_queen_clean.bin`)** |
+| Metrik | Red Queen v1 Clean (`red_queen_clean.bin`) | Red Queen v2 (`red_queen_v2.bin`) | **Red Queen v3 (`red_queen_v3.bin`)** |
 | :--- | :--- | :--- | :--- |
-| Arsitektur | 2L (`d=48`): DeltaNet + Causal Attn + MKB 64b | 3L (`d=96`, 4H): DeltaNet + RoPE Attn + DeltaNet + MKB 64b | **3L (`d=128`, 4H): Householder DeltaNet (`β∈(0,2)`) + Conv K=4 + MKB 64b · ZERO Softmax Attn** |
-| Parameter / Ukuran | `101,139` (`405 KiB` FP32 · `49 KiB` Q4) | `363,621` (`1.46 MiB` FP32 · `184 KiB` Q4) | **`593,095` (`2.3 MiB` FP32 · `291 KiB` Q4)** |
-| Memori State Decode | `O(T)` KV cache | `O(T)` KV cache | **`54.0 KiB` FLAT `O(1)` di panjang konteks berapa pun (`T∞`)** |
-| Kosakata & `<unk>` | `1,108` kata (banyak `<unk>`) | `768` Byte-BPE (`0 <unk>`) | **`640` Byte-BPE + Atomic Digits (`0 <unk>`)** |
-| Memori Eksternal MKB | — | — | **`4,632` fakta × `1024-bit` (`579 KiB`, `trap_fpr=0.0%`)** |
-| Langkah & Token Latih | `45` epoch (~`148` dialog) | `3,500` step (`1.79M` tok) | **`1,330` step (`553K` tok) · Zero-Leakage (`rq_train_v2.txt`)** |
-| Validation Loss / PPL | `7.753` / `2,328.6` (overfit) | `3.322` / `27.7` (`1.981 BPB`) | **`2.768` / `15.92`** (disjoint) |
-| Parity OOD (`L=32`) | — | — | **`1.000`** vs Transformer `0.508` (`red_queen_bench_r4.json`) |
-| Anti-Halusinasi (`eval-rq`) | — | — | **`emptyAbs=100%`, `unansAbs=100%`, `mkbTrapFP=0%`, `wrongAbs=60%`, `halluc=14.3%`** |
-| Batas jujur | Gagal di kata baru | Belum fasih faktual | **Neural copy F1 `0.304`, CoT zero-leak `10%` (`compare 33.3%`, `add/sub/mul/trans 0%`)** — perlu skala GPU untuk penalaran simbolik/bahasa terbuka |
+| Arsitektur | 3L (`d=128`, 4H): Householder DeltaNet + Conv K=4 + MKB 64b | 3:1 (`d=128`, 4H): Householder DeltaNet + RoPE Win (`W=160`) + Copy-Pointer + MKB 64b | **4L 3:1 (`d=160`, 4H): Householder DeltaNet + RoPE Win (`W=256`) + Copy-Pointer + AdamW `.opt`** |
+| Parameter / Ukuran | `593,095` (`2.3 MiB` FP32 · `291 KiB` Q4) | `626,770` (`2.4 MiB` FP32 · `308 KiB` Q4) | **`1,348,890` (`5.1 MiB` FP32 · `~660 KiB` Q4)** |
+| Memori State Decode | `54.0 KiB` FLAT `O(1)` | `215.6 KiB` FLAT `O(1)` | **`433.6 KiB` FLAT `O(1)` di panjang konteks berapa pun (`T∞`)** |
+| Kosakata & `<unk>` | `640` Byte-BPE + Atomic Digits (`0 <unk>`) | `832` Space+Digit Invariant Byte-BPE (`0 <unk>`) | **`1,024` Byte-BPE + Atomic Digits (`0 <unk>`)** |
+| Memori Eksternal MKB | `4,632` fakta × `1024-bit` (`579 KiB`) | `17,512` fakta × `1024-bit` (`2.14 MiB`) | **`32,396` fakta × `1024-bit` (`3.95 MiB`, `trap_fpr=0.0%`)** |
+| Langkah & Token Latih | `1,330` step (`553K` tok) | `2,371` step (`1.32M` tok) | **`4,020` step (`4.41M` tok) · Zero-Leakage** |
+| Validation Loss / PPL | `2.768` / `15.92` | `1.969` / `7.17` | **`2.244` / `9.43`** (korpus v4 lebih luas & disjoint) |
+| Neural Copy (`eval-rq`) | F1 `0.304` · Exact `0.0%` | F1 `0.708` · Exact `46.7%` | **F1 `0.801` · Exact `58.3%`** (`42,78°C` verbatim, `pCopy=0.871`) |
+| Anti-Halusinasi (`eval-rq`) | `emptyAbs=100%`, `unansAbs=100%`, `mkbFP=0%`, `wrongAbs=60%` | `emptyAbs=100%`, `unansAbs=100%`, `mkbFP=0%`, `wrongAbs=60%`, `halluc=14.3%` | **`emptyAbs=93.3%`, `unansAbs=100%`, `mkbFP=0%`, `wrongAbs=73.3%`, `halluc=11.9%`** |
+| Penalaran CoT (Zero-Leak) | `10.0%` (`cmp 33.3%`, sisanya `0%`) | **`50.0%`** (`trans 100%`, `sub 60%`, `cmp 58%`, `add 22%`, `mul 14%`) | `37.5%` (**`add 77.8%`**, `cmp 33.3%`, `trans 28.6%`, `sub 20.0%`, `mul 14.3%`) |
+
+*(Baseline awal v2 Byte-BPE `363,621` params, `val=3.322 / PPL 27.7` disimpan di `PROGRESS_LOG.md`.)*
 
 ---
 
-## 2. Mengapa Model 364K–593K Param Belum Bisa Luwes Berdialog Faktual & Berhitung?
+## 2. Mengapa Model 1.35M Param Tetap Belum Setara Model Besar 70B+ di Obrolan Terbuka?
 
 Batasnya bukan kode atau template — melainkan **hukum skala Chinchilla & teori informasi**:
-- Pada `363,621` parameter dan `1.79M` token (`0.4` epoch), kapasitas representasi terlalu kecil untuk menyimpan fakta dunia sekaligus penalaran bahasa Indonesia formal + gaul + Inggris.
-- Pelatihan menuju kefasihan manusia menuntut **`50M – 500M+` parameter** dan **`5B – 50B+` token** di GPU — ~1,000×–10,000× lebih besar dari daya hitung 4 vCPU container (`3.8K train tok/s`).
+- Lompatan Red Queen v3 membuktikan bahwa **arsitektur non-Transformer `O(1)`-state + MKB 1024-bit sangat efisien**: `32,396` fakta hanya memakan **`3.95 MiB`** vektor biner (ekstrapolasi linear 1 juta fakta vektor biner saja ≈ `122.1 MiB`), copy F1 mencapai **`80.1%`**, `exact` **`58.3%`**, `wrongMemAbstain` **`73.3%`**, `overallHallucRate` turun ke **`11.9%`**, dan `add` 2-digit melonjak ke **`77.8%`**.
+- Namun secara jujur pada `1,348,890` parameter dan `4.41M` token di 4 vCPU, **penalaran CoT total turun dari `50.0%` (v2) ke `37.5%` (v3)** (`sub 20%`, `mul 14.3%`, `cmp 33.3%`, `trans 28.6%`), dan obrolan bebas terbuka tanpa hit MKB masih terbatas. Keluwesan percakapan penuh setara model besar menuntut **`50M – 500M+` parameter** dan **`5B – 50B+` token** di GPU (~1,000×–10,000× lebih besar dari daya hitung CPU lokal).
 
 ---
 

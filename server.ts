@@ -23,13 +23,13 @@ const BPE_BIN = path.join(__dirname, 'core', 'target', 'release', 'mkb_bpe_lm');
 const BPE_CKPT = path.join(__dirname, 'data', 'checkpoints', 'hybrid_mkb_bpe.bin');
 const BPE_TRAIN_LOG = path.join(__dirname, 'data', 'bpe_train_combined.json');
 const RQ_BIN = path.join(__dirname, 'core', 'target', 'release', 'red_queen_lm');
-const RQ_CKPT = path.join(__dirname, 'data', 'checkpoints', 'red_queen_clean.bin');
-const RQ_FACTS = path.join(__dirname, 'data', 'rq_mkb_facts.jsonl');
-const RQ_LOG = path.join(__dirname, 'data', 'rq_train_combined.json');
-const RQ_EVAL = path.join(__dirname, 'data', 'rq_eval_best.json');
+const RQ_CKPT = path.join(__dirname, 'data', 'checkpoints', 'red_queen_v3.bin');
+const RQ_FACTS = path.join(__dirname, 'data', 'rq_mkb_v3.bin');
+const RQ_LOG = path.join(__dirname, 'data', 'rq_v3_train_combined.json');
+const RQ_EVAL = path.join(__dirname, 'data', 'rq_v3_eval_best.json');
 const RQ_BENCH = path.join(__dirname, 'data', 'red_queen_bench_r4.json');
-const RQ_TAU_H = '0.580';
-const RQ_TAU_IDF = '0.600';
+const RQ_TAU_H = '0.670';
+const RQ_TAU_IDF = '0.550';
 const DATA_PATH = path.join(__dirname, 'data', 'lab_results.json');
 const DOCS_ALLOWLIST: Record<string, string> = {
   blueprint: path.join(__dirname, 'docs', 'RESEARCH_BLUEPRINT.md'),
@@ -227,33 +227,36 @@ app.post('/api/lab/chat', async (req, res) => {
   const tempNum = Number(req.body?.temp);
   const temp = Number.isFinite(tempNum) ? Math.max(0, Math.min(1.5, tempNum)) : 0.15;
   const topK = validateNumericBound(req.body?.topK, 1, 32, 12);
-  const maxTokens = validateNumericBound(req.body?.maxTokens, 8, 64, 48);
+  const maxTokens = validateNumericBound(req.body?.maxTokens, 16, 224, 160);
   const seed = validateNumericBound(req.body?.seed, 1, 999999, Math.floor(Math.random() * 100000) + 1);
 
   if (modelKey === 'rq') {
     if (!fs.existsSync(RQ_BIN) || !fs.existsSync(RQ_CKPT)) {
-      res.status(503).json({ error: 'Checkpoint Rust red_queen_clean.bin belum tersedia.' });
+      res.status(503).json({ error: 'Checkpoint Rust red_queen_v3.bin belum tersedia.' });
       return;
     }
     const lastUsr = cleanTurns[cleanTurns.length - 1];
+    const prior = cleanTurns.slice(0, -1).map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`);
+    const rqArgs = [
+      '--mode', 'chat',
+      '--ckpt', RQ_CKPT,
+      '--facts', RQ_FACTS,
+      '--tau-h', RQ_TAU_H,
+      '--tau-idf', RQ_TAU_IDF,
+      '--prompt', lastUsr.text,
+      '--temp', temp.toFixed(2),
+      '--top-k', String(topK),
+      '--max-new', String(maxTokens),
+      '--rep', '1.12',
+      '--seed', String(seed),
+    ];
+    const includeHistory = req.body?.includeHistory === true;
+    if (includeHistory && prior.length > 0) {
+      rqArgs.push('--history', prior.join('|||'));
+    }
     const t0 = performance.now();
     try {
-      const { stdout } = await execFileAsync(
-        RQ_BIN,
-        [
-          '--mode', 'chat',
-          '--ckpt', RQ_CKPT,
-          '--facts', RQ_FACTS,
-          '--tau-h', RQ_TAU_H,
-          '--tau-idf', RQ_TAU_IDF,
-          '--prompt', lastUsr.text,
-          '--temp', temp.toFixed(2),
-          '--top-k', String(topK),
-          '--max-new', String(maxTokens),
-          '--seed', String(seed),
-        ],
-        { timeout: 10000, maxBuffer: 2 * 1024 * 1024 }
-      );
+      const { stdout } = await execFileAsync(RQ_BIN, rqArgs, { timeout: 10000, maxBuffer: 2 * 1024 * 1024 });
       const latencyMs = performance.now() - t0;
       const parsed = JSON.parse(stdout);
       res.json({
@@ -261,6 +264,7 @@ app.post('/api/lab/chat', async (req, res) => {
         reply: parsed.reply ?? '',
         abstained: Boolean(parsed.abstained),
         thinkTrace: parsed.thinkTrace ?? '',
+        meanCopyGate: parsed.meanCopyGate ?? 0,
         mkbHit: Boolean(parsed.mkbHit),
         mkbDomain: parsed.mkbDomain ?? '',
         mkbSim: parsed.mkbSim ?? 0,
@@ -269,7 +273,7 @@ app.post('/api/lab/chat', async (req, res) => {
         mkbFactQ: parsed.mkbFactQ ?? '',
         mkbFactA: parsed.mkbFactA ?? '',
         meanEntropy: parsed.meanEntropy ?? 0,
-        decodeStateBytes: parsed.decodeStateBytes ?? 55296,
+        decodeStateBytes: parsed.decodeStateBytes ?? 444032,
         latencyMs,
         tokPerSec: parsed.decodeTokPerSec ?? 0,
         unknownInputTokens: 0,

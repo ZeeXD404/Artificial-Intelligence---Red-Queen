@@ -24,6 +24,7 @@ interface ChatMessage {
     mkbFactA?: string;
     decodeStateBytes?: number;
     meanEntropy?: number;
+    meanCopyGate?: number;
   };
 }
 
@@ -42,14 +43,16 @@ interface RqEvalSummary {
   zeroLeakage?: boolean;
   auditNote?: string;
   answerableF1: number;
+  answerableExact?: number;
   answerableFalseAbstain: number;
+  meanCopyGateOnAns?: number;
   emptyMemAbstain: number;
   wrongMemAbstain: number;
   unanswerableAbstain: number;
   overallHallucRate: number;
   mkbTrapFalsePositive: number;
   reasoningCotExact: number;
-  cotBreakdown?: Record<string, string>;
+  cotBreakdown?: Record<string, number | string>;
 }
 
 interface RqBenchData {
@@ -126,11 +129,12 @@ interface LmStatus {
 const SAMPLE_PROMPTS_RQ = [
   'apa itu mkb?',
   'apa arti kata gaul donx?',
-  'mana lebih besar antara 35 dan 9?',
   'berapa 86 + 50?',
+  'berapa 17 + 19?',
+  'semua mamalia pasti bernapas dengan paru-paru. paus termasuk mamalia. apakah paus bernapas dengan paru-paru?',
   'siapa presiden mars tahun 2099?',
-  'apa password wifi rumah saya?',
-  'apa arti kode biner zzz999kkk?',
+  'Halo',
+  'apa kabar?',
 ];
 
 const SAMPLE_PROMPTS_BPE = [
@@ -211,8 +215,16 @@ const ARCH_LABEL: Record<string, string> = {
 };
 
 function fmtBytes(b: number): string {
-  if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(1)} MiB`;
+  if (b >= 1024 * 1024) return `${(b / (1024 * 1024)).toFixed(2)} MiB`;
   return `${(b / 1024).toFixed(1)} KiB`;
+}
+
+function fmtTokenLabel(tok: string): string {
+  if (tok === ' ') return '␣ (spasi)';
+  if (tok === '\n') return '↵ (baris)';
+  if (tok === '\t') return '⇥ (tab)';
+  if (!tok) return '∅';
+  return tok;
 }
 
 export function ChatView() {
@@ -223,6 +235,8 @@ export function ChatView() {
   const [input, setInput] = useState('');
   const [temp, setTemp] = useState(0.0);
   const [topK, setTopK] = useState(8);
+  const [maxTokens, setMaxTokens] = useState(160);
+  const [includeHistory, setIncludeHistory] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastMeta, setLastMeta] = useState<ChatMessage['meta'] | null>(null);
@@ -292,7 +306,8 @@ export function ChatView() {
           messages: nextHistory.map((m) => ({ role: m.role, text: m.text })),
           temp,
           topK,
-          maxTokens: 48,
+          maxTokens,
+          includeHistory,
         }),
       });
       const json = await res.json();
@@ -315,6 +330,7 @@ export function ChatView() {
         mkbFactA: json.mkbFactA,
         decodeStateBytes: json.decodeStateBytes,
         meanEntropy: json.meanEntropy,
+        meanCopyGate: json.meanCopyGate,
       };
       setMessages([...nextHistory, { role: 'bot', text: json.reply || '(kosong)', modelId: modelKey, meta }]);
       setLastMeta(meta);
@@ -340,7 +356,7 @@ export function ChatView() {
               modelKey === 'rq' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'
             }`}
           >
-            Red Queen (O(1) + MKB 1024b)
+            Red Queen v3 (O(1) + MKB 32.4K)
           </button>
           <button
             type="button"
@@ -363,7 +379,7 @@ export function ChatView() {
         </div>
         <p className="font-mono text-xs text-slate-600">
           {modelKey === 'rq'
-            ? '3L Householder DeltaNet (β∈(0,2)) + Conv K=4 · ZERO Softmax Attn · 54.0 KiB O(1) RAM'
+            ? '4L 3:1 Householder DeltaNet + RoPE Win W=256 + Copy-Pointer · 433.6 KiB O(1) RAM'
             : modelKey === 'bpe'
             ? '3 Layer: DeltaNet + RoPE Attn + DeltaNet · MKB 64-bit STE · 0 <unk>'
             : '2 Layer: DeltaNet + Causal Attn · MKB 64-bit STE · Pembanding v1'}
@@ -393,7 +409,7 @@ export function ChatView() {
             {modelKey === 'rq'
               ? status?.decodeStateBytes
                 ? `${(status.decodeStateBytes / 1024).toFixed(1)} KiB`
-                : '54.0 KiB'
+                : '433.6 KiB'
               : status?.vocab
               ? status.vocab.toLocaleString('id-ID')
               : '—'}
@@ -403,7 +419,7 @@ export function ChatView() {
           </p>
           <p className="mt-0.5 font-mono text-[11px] text-slate-500">
             {modelKey === 'rq'
-              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '4.632'} fakta MKB · ${((status?.mkbIndexBytes ?? 592896) / 1024).toFixed(0)} KiB`
+              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.396'} fakta MKB · ${fmtBytes(status?.mkbIndexBytes ?? 4146688)}`
               : modelKey === 'bpe' && status?.trainCorpusBytes
               ? `${(status.trainCorpusBytes / (1024 * 1024)).toFixed(2)} MiB · ${status.trainCorpusLines?.toLocaleString('id-ID')} baris`
               : '164 dialog kurasi lokal'}
@@ -461,7 +477,7 @@ export function ChatView() {
                 Checkpoint:{' '}
                 <span className="font-mono">
                   {modelKey === 'rq'
-                    ? 'red_queen_clean.bin'
+                    ? 'red_queen_v3.bin'
                     : modelKey === 'bpe'
                     ? 'hybrid_mkb_bpe.bin'
                     : 'hybrid_mkb_lm.bin'}
@@ -487,11 +503,11 @@ export function ChatView() {
                 <p className="text-sm leading-relaxed text-slate-600">
                   {modelKey === 'rq' ? (
                     <>
-                      <strong>Red Queen</strong> berjalan 100% di CPU Rust dengan{' '}
-                      <strong>3 layer Householder Gated DeltaNet + Causal Conv K=4</strong> (tanpa Softmax Attention, RAM decode tetap{' '}
-                      <strong>54.0 KiB</strong> di panjang konteks berapa pun) dan indeks fakta biner{' '}
-                      <strong>MKB 1024-bit (4.632 fakta)</strong>. Output neural mentah (<span className="font-mono">&lt;think&gt;</span>,{' '}
-                      <span className="font-mono">&lt;idk&gt;</span>) selalu dipisahkan secara jujur dari catatan bukti MKB.
+                      <strong>Red Queen v3</strong> berjalan 100% di CPU Rust dengan{' '}
+                      <strong>4-Layer 3:1 Householder Gated DeltaNet + Bounded RoPE Window (W=256) + Neural Copy-Pointer</strong>{' '}
+                      (RAM decode konstan <strong>433.6 KiB</strong> di panjang konteks berapa pun) dan indeks biner{' '}
+                      <strong>MKBI 1024-bit ({status?.mkbFacts?.toLocaleString('id-ID') ?? '32.396'} fakta = 3.95 MiB)</strong>. Output neural mentah (
+                      <span className="font-mono">&lt;think&gt;</span>, <span className="font-mono">&lt;idk&gt;</span>) tetap dipisahkan secara jujur dari catatan bukti MKB.
                     </>
                   ) : modelKey === 'bpe' ? (
                     <>
@@ -571,6 +587,7 @@ export function ChatView() {
                 {m.role === 'bot' && m.meta && (
                   <p className="mt-1 font-mono text-[11px] tabular-nums text-slate-500">
                     {m.meta.latencyMs.toFixed(1)} ms · {m.meta.tokPerSec.toFixed(0)} tok/s · {m.meta.unknownInputTokens} &lt;unk&gt;
+                    {m.meta.meanCopyGate !== undefined ? ` · p_copy=${m.meta.meanCopyGate.toFixed(2)}` : ''}
                     {m.meta.decodeStateBytes ? ` · state ${(m.meta.decodeStateBytes / 1024).toFixed(1)} KiB` : ''}
                   </p>
                 )}
@@ -647,6 +664,35 @@ export function ChatView() {
                 className="w-full accent-blue-600"
               />
             </label>
+            <label className="block space-y-1.5 text-xs">
+              <div className="flex justify-between font-mono text-slate-600">
+                <span>Batas Token Jawab</span>
+                <span className="font-semibold text-slate-900">{maxTokens}</span>
+              </div>
+              <input
+                type="range"
+                min={48}
+                max={224}
+                step={16}
+                value={maxTokens}
+                onChange={(e) => setMaxTokens(Number(e.target.value))}
+                className="w-full accent-blue-600"
+              />
+            </label>
+            {modelKey === 'rq' && (
+              <label className="flex items-start gap-2 border-t border-slate-100 pt-3 text-xs text-slate-600 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={includeHistory}
+                  onChange={(e) => setIncludeHistory(e.target.checked)}
+                  className="mt-0.5 accent-blue-600"
+                />
+                <span>
+                  Sertakan riwayat giliran ke konteks{' '}
+                  <span className="text-slate-400">(eksperimental; default nonaktif agar sesuai audit S₀=0)</span>
+                </span>
+              </label>
+            )}
           </div>
 
           {modelKey === 'rq' && status?.evalSummary && (
@@ -681,16 +727,33 @@ export function ChatView() {
                 </div>
                 <div className="flex justify-between border-b border-slate-100 pb-1.5">
                   <span className="text-slate-600">Neural Copy F1</span>
-                  <span className="font-semibold text-amber-700">
+                  <span className="font-semibold text-emerald-700">
                     {status.evalSummary.answerableF1.toFixed(3)}
                   </span>
                 </div>
+                {status.evalSummary.answerableExact !== undefined && (
+                  <div className="flex justify-between border-b border-slate-100 pb-1.5">
+                    <span className="text-slate-600">Neural Copy Exact</span>
+                    <span className="font-semibold text-emerald-700">
+                      {(status.evalSummary.answerableExact * 100).toFixed(1)}%
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <span className="text-slate-600">CoT Exact (Zero-Leak)</span>
-                  <span className="font-semibold text-amber-700">
+                  <span className="font-semibold text-blue-700">
                     {(status.evalSummary.reasoningCotExact * 100).toFixed(1)}%
                   </span>
                 </div>
+                {status.evalSummary.cotBreakdown && (
+                  <div className="flex flex-wrap gap-x-2 gap-y-0.5 border-t border-slate-100 pt-1.5 text-[11px] text-slate-600">
+                    {Object.entries(status.evalSummary.cotBreakdown).map(([k, v]) => (
+                      <span key={k} className="whitespace-nowrap">
+                        {k} {(Number(v) * 100).toFixed(0)}%
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
               {status.evalSummary.auditNote && (
                 <p className="border-t border-slate-100 pt-2 text-[11px] leading-relaxed text-slate-500">
@@ -755,7 +818,7 @@ export function ChatView() {
                 {lastMeta.top5FirstToken.map((cand, idx) => (
                   <div key={`${cand.token}-${idx}`} className="space-y-1">
                     <div className="flex justify-between font-mono text-xs tabular-nums">
-                      <span className="font-medium text-slate-900 whitespace-pre">{cand.token}</span>
+                      <span className="font-medium text-slate-900 whitespace-pre">{fmtTokenLabel(cand.token)}</span>
                       <span className="text-slate-600">{(cand.prob * 100).toFixed(1)}%</span>
                     </div>
                     <div className="h-2 w-full bg-slate-100">
@@ -858,7 +921,7 @@ export function ChatView() {
               <h3 className="text-sm font-semibold text-slate-900">
                 Kurva Pelatihan Nyata —{' '}
                 {modelKey === 'rq'
-                  ? `Red Queen Clean (d=128, ${status.totalSteps?.toLocaleString('id-ID')} step, zero-leakage)`
+                  ? `Red Queen v3 (4L 3:1 Hybrid O(1), ${status.totalSteps?.toLocaleString('id-ID')} step, zero-leakage)`
                   : modelKey === 'bpe'
                   ? 'v2 Byte-BPE (3.500 step, 1.79M token)'
                   : 'v1 Word (45 epoch)'}
@@ -870,7 +933,7 @@ export function ChatView() {
             {(modelKey === 'rq' || modelKey === 'bpe') && (
               <p className="font-mono text-xs tabular-nums text-slate-700">
                 PPL:{' '}
-                {modelKey === 'rq' ? '947.1' : '1038.4'} →{' '}
+                {modelKey === 'rq' ? '209.7' : '1038.4'} →{' '}
                 <span className="font-semibold text-blue-700">{status.bestValPpl?.toFixed(1) ?? '—'}</span>
               </p>
             )}

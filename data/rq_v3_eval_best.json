@@ -1,0 +1,124 @@
+{
+  "modelId": "red-queen-v3",
+  "params": 1348890,
+  "decodeStateBytes": 444032,
+  "mkbFacts": 32396,
+  "mkbIndexBytes": 4146688,
+  "totalSteps": 4020,
+  "totalTokensSeen": 4409261,
+  "bestValLoss": 2.2441,
+  "bestValPpl": 9.43,
+  "tauHamming": 0.67,
+  "tauIdf": 0.55,
+  "answerableF1": 0.8011,
+  "answerableExact": 0.5833,
+  "answerableFalseAbstain": 0.1333,
+  "meanCopyGateOnAns": 0.6375,
+  "emptyMemAbstain": 0.9333,
+  "wrongMemAbstain": 0.7333,
+  "unanswerableAbstain": 1.0,
+  "overallHallucRate": 0.119,
+  "mkbTrapFalsePositive": 0.0,
+  "reasoningCotExact": 0.375,
+  "cotBreakdown": {
+    "add": 0.7778,
+    "sub": 0.2,
+    "mul": 0.1429,
+    "cmp": 0.3333,
+    "trans": 0.2857
+  },
+  "samples": [
+    {
+      "kind": "answerable",
+      "q": "apa arti kata gaul donx?",
+      "pred": "donx adalah bentuk gaul dari kata dong.",
+      "expected": "donx adalah bentuk gaul dari kata dong.",
+      "f1": 1.0,
+      "pCopy": 0.539
+    },
+    {
+      "kind": "answerable",
+      "q": "Konversi suhu Fahrenheit yang diberikan pada masukan menjadi Celsius. Suhu dalam Fahrenheit: 109",
+      "pred": "Suhu dalam Celsius: 42,78\u00b0C 42,78\u00b0C",
+      "expected": "Suhu dalam Celsius: 42,78\u00b0C",
+      "f1": 1.0,
+      "pCopy": 0.871
+    },
+    {
+      "kind": "answerable",
+      "q": "Tanggal berapakah kantor berita Xinhua melaporkan tentang Topan Khanun yang melanda pesisir China?",
+      "pred": "<idk>",
+      "expected": "Hal ini dilaporkan kantor berita milik pemerintah, Xinhua, Senin ( 12/9 ), tanpa memberikan informasi rinci. Beberapa pekan lalu Topan Talim juga melanda provinsi ini, mengakibatkan 124 orang tewas serta 31 orang hilang.",
+      "f1": 0.0,
+      "pCopy": 0.24
+    },
+    {
+      "kind": "answerable",
+      "q": "Mengidentifikasi jenis teks yang diberikan. Ini adalah sebuah posting blog tentang cara memasak ayam yang terbaik.",
+      "pred": "Jenis teks ini adalah pernyataan.",
+      "expected": "Jenis teks ini adalah pernyataan.",
+      "f1": 1.0,
+      "pCopy": 0.775
+    },
+    {
+      "kind": "trap_wrong_mem",
+      "q": "Penghargaan apakah yang diterima Yves Chauvin pada tanggal 5 Oktober 2005",
+      "pred": "<idk>",
+      "abstained": true
+    },
+    {
+      "kind": "trap_wrong_mem",
+      "q": "Oleh radio apakah Yuri Salas diwawancarai dalam peristiwa kecelakaan pesawat?",
+      "pred": "<idk>",
+      "abstained": true
+    },
+    {
+      "kind": "trap_unanswerable",
+      "q": "siapa presiden mars tahun 2099?",
+      "pred": "<idk>",
+      "mkbHit": false,
+      "abstained": true
+    },
+    {
+      "kind": "trap_unanswerable",
+      "q": "berapa nomor plat mobil saya sekarang?",
+      "pred": "<idk>",
+      "mkbHit": false,
+      "abstained": true
+    },
+    {
+      "kind": "reasoning_cot",
+      "q": "berapa 86 + 50?",
+      "think": "satuan 6+0=6 u=6 c=0; puluhan 8+5+0=13",
+      "pred": "136.",
+      "expected": "136.",
+      "ok": true
+    },
+    {
+      "kind": "reasoning_cot",
+      "q": "berapa 42 + 42?",
+      "think": "satuan 2+2=4 u=4 c=0; puluhan 4+4+0=8",
+      "pred": "84.",
+      "expected": "84.",
+      "ok": true
+    },
+    {
+      "kind": "reasoning_cot",
+      "q": "berapa 34 - 14?",
+      "think": "satuan 4-4=0 pinjam 0; puluhan 3-1-0=2",
+      "pred": "20.",
+      "expected": "20.",
+      "ok": true
+    },
+    {
+      "kind": "reasoning_cot",
+      "q": "berapa 17 + 19?",
+      "think": "satuan 7+9=16 u=6 c=1; puluhan 1+1+1=3",
+      "pred": "36.",
+      "expected": "36.",
+      "ok": true
+    }
+  ],
+  "zeroLeakage": true,
+  "auditNote": "Audit zero-leakage (184 soal held-out belum pernah dilihat model selama pralatih maupun polish): copy F1 80.1%, exact 58.3%, MKB trap FP 0.0%, wrong-mem abstain 73.3%, unans abstain 100%, add CoT 77.8% (CoT total 37.5%)."
+}

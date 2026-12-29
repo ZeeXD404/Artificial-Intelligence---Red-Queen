@@ -1,0 +1,20 @@
+{
+  "mkb_v3_facts": 32396,
+  "mkb_v3_index_bytes": 4146688,
+  "mkb_by_domain": {
+    "core_id": 168,
+    "facqa_id": 1987,
+    "kamus_alay": 4200,
+    "alpaca_id": 19534,
+    "oasst_id": 2699,
+    "oasst_en": 1718,
+    "alpaca_en": 2090
+  },
+  "train_v4_lines": 76544,
+  "train_v4_ans": 33221,
+  "train_v4_idk": 6800,
+  "train_v4_cot": 26551,
+  "train_v4_lm": 9972,
+  "skipped_cot_val": 461,
+  "verified_leaks": 0
+}
