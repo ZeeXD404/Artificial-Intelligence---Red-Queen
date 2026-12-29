@@ -4,24 +4,24 @@
 
 ---
 
-## 1. Posisi Saat Ini (Perbandingan Nyata v1 Word vs v2 Byte-BPE)
+## 1. Posisi Saat Ini (Perbandingan Nyata v1 Word vs v2 Byte-BPE vs Red Queen `O(1)`)
 
-| Metrik | v1 Word (`hybrid_mkb_lm.bin`) | v2 Byte-BPE (`hybrid_mkb_bpe.bin`) |
-| :--- | :--- | :--- |
-| Arsitektur | 2L (`d=48`): DeltaNet + Causal Attn + MKB 64-bit | 3L (`d=96`, 4H): DeltaNet + RoPE Attn + DeltaNet + SwiGLU + MKB 64-bit |
-| Parameter / Ukuran | `101,139` (`405 KB` FP32 · `49 KB` Q4) | `363,621` (`1.46 MB` FP32 · `184 KB` Q4) |
-| Kosakata & `<unk>` | `1,108` kata (banyak `<unk>` di kata asing) | `768` Byte-Level BPE (**`0 <unk>`**, lossless UTF-8) |
-| Korpus latih | `164` dialog lokal | **`10.71 MB`** (`47,850` baris / `4.43M` tok: ID formal, gaul/slang, EN) |
-| Langkah & Token Latih | `45` epoch (~`148` dialog) | **`3,500` step (`1.79M` token)** @ `~3,825 train tok/s` (4 vCPU Rust) |
-| Validation Loss / PPL | `7.753` / **`2,328.6`** (overfit) | **`3.322` / `27.7` (`1.981 BPB`)** (48-win disjoint) |
-| Rincian Domain (48-win) | — | ID Formal `3.272 (26.4)` · ID Slang `3.795 (44.5)` · EN `3.314 (27.5)` |
-| Kecepatan decode CPU | `210 – 664 tok/s` | **`82 – 206 tok/s`** |
-| Kemampuan nyata | Hafal domain sempit | Memisahkan ID vs EN, bebas `<unk>`, mulai menangkap pola kalimat & kamus gaul |
-| Batas jujur | Gagal total di kata baru | **Belum fasih faktual** (*"apa itu AI?" → "Saya adalah puisi."*) |
+| Metrik | v1 Word (`hybrid_mkb_lm.bin`) | v2 Byte-BPE (`hybrid_mkb_bpe.bin`) | **Red Queen Clean (`red_queen_clean.bin`)** |
+| :--- | :--- | :--- | :--- |
+| Arsitektur | 2L (`d=48`): DeltaNet + Causal Attn + MKB 64b | 3L (`d=96`, 4H): DeltaNet + RoPE Attn + DeltaNet + MKB 64b | **3L (`d=128`, 4H): Householder DeltaNet (`β∈(0,2)`) + Conv K=4 + MKB 64b · ZERO Softmax Attn** |
+| Parameter / Ukuran | `101,139` (`405 KiB` FP32 · `49 KiB` Q4) | `363,621` (`1.46 MiB` FP32 · `184 KiB` Q4) | **`593,095` (`2.3 MiB` FP32 · `291 KiB` Q4)** |
+| Memori State Decode | `O(T)` KV cache | `O(T)` KV cache | **`54.0 KiB` FLAT `O(1)` di panjang konteks berapa pun (`T∞`)** |
+| Kosakata & `<unk>` | `1,108` kata (banyak `<unk>`) | `768` Byte-BPE (`0 <unk>`) | **`640` Byte-BPE + Atomic Digits (`0 <unk>`)** |
+| Memori Eksternal MKB | — | — | **`4,632` fakta × `1024-bit` (`579 KiB`, `trap_fpr=0.0%`)** |
+| Langkah & Token Latih | `45` epoch (~`148` dialog) | `3,500` step (`1.79M` tok) | **`1,330` step (`553K` tok) · Zero-Leakage (`rq_train_v2.txt`)** |
+| Validation Loss / PPL | `7.753` / `2,328.6` (overfit) | `3.322` / `27.7` (`1.981 BPB`) | **`2.768` / `15.92`** (disjoint) |
+| Parity OOD (`L=32`) | — | — | **`1.000`** vs Transformer `0.508` (`red_queen_bench_r4.json`) |
+| Anti-Halusinasi (`eval-rq`) | — | — | **`emptyAbs=100%`, `unansAbs=100%`, `mkbTrapFP=0%`, `wrongAbs=60%`, `halluc=14.3%`** |
+| Batas jujur | Gagal di kata baru | Belum fasih faktual | **Neural copy F1 `0.304`, CoT zero-leak `10%` (`compare 33.3%`, `add/sub/mul/trans 0%`)** — perlu skala GPU untuk penalaran simbolik/bahasa terbuka |
 
 ---
 
-## 2. Mengapa Model 364K Param Belum Bisa Luwes Berdialog Faktual?
+## 2. Mengapa Model 364K–593K Param Belum Bisa Luwes Berdialog Faktual & Berhitung?
 
 Batasnya bukan kode atau template — melainkan **hukum skala Chinchilla & teori informasi**:
 - Pada `363,621` parameter dan `1.79M` token (`0.4` epoch), kapasitas representasi terlalu kecil untuk menyimpan fakta dunia sekaligus penalaran bahasa Indonesia formal + gaul + Inggris.

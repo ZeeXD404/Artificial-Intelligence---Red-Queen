@@ -1,0 +1,13 @@
+{
+  "mkb_facts_total": 4632,
+  "mkb_by_domain": {
+    "core_id": 168,
+    "facqa_id": 1064,
+    "kamus_alay": 1800,
+    "alpaca_id": 1600
+  },
+  "train_lines": 15525,
+  "train_bytes": 3136610,
+  "val_grounded_items": 184,
+  "val_lm_lines": 350
+}

@@ -1,0 +1,295 @@
+{
+  "modelId": "red-queen",
+  "params": 352679,
+  "vocabSize": 640,
+  "dModel": 96,
+  "nLayers": 3,
+  "decodeStateBytes": 32256,
+  "totalSteps": 2240,
+  "totalTokensSeen": 919107,
+  "bestValLoss": 2.6866,
+  "bestValPpl": 14.68,
+  "trainTokPerSec": 3585.3,
+  "archNote": "3L Householder Gated DeltaNet (d=96, 4H, K=4 Conv, 0 Softmax Attn, pre-audit)",
+  "history": [
+    {
+      "step": 1,
+      "totalStep": 1,
+      "trainLoss": 6.8567,
+      "valLoss": 6.7652,
+      "valPpl": 867.14,
+      "mkbBalance": 0.5005,
+      "tokPerSec": 591.5
+    },
+    {
+      "step": 60,
+      "totalStep": 60,
+      "trainLoss": 4.9312,
+      "valLoss": 4.2416,
+      "valPpl": 69.52,
+      "mkbBalance": 0.4911,
+      "tokPerSec": 3217.4
+    },
+    {
+      "step": 120,
+      "totalStep": 120,
+      "trainLoss": 3.7925,
+      "valLoss": 3.8261,
+      "valPpl": 45.88,
+      "mkbBalance": 0.4808,
+      "tokPerSec": 3332.5
+    },
+    {
+      "step": 180,
+      "totalStep": 180,
+      "trainLoss": 3.478,
+      "valLoss": 3.5083,
+      "valPpl": 33.39,
+      "mkbBalance": 0.4975,
+      "tokPerSec": 3433.8
+    },
+    {
+      "step": 240,
+      "totalStep": 240,
+      "trainLoss": 3.1748,
+      "valLoss": 3.4374,
+      "valPpl": 31.1,
+      "mkbBalance": 0.4974,
+      "tokPerSec": 3451.5
+    },
+    {
+      "step": 300,
+      "totalStep": 300,
+      "trainLoss": 3.2781,
+      "valLoss": 3.2886,
+      "valPpl": 26.8,
+      "mkbBalance": 0.4954,
+      "tokPerSec": 3457.5
+    },
+    {
+      "step": 360,
+      "totalStep": 360,
+      "trainLoss": 2.8267,
+      "valLoss": 3.2229,
+      "valPpl": 25.1,
+      "mkbBalance": 0.4933,
+      "tokPerSec": 3458.8
+    },
+    {
+      "step": 1,
+      "totalStep": 361,
+      "trainLoss": 2.9621,
+      "valLoss": 3.2215,
+      "valPpl": 25.06,
+      "mkbBalance": 0.4947,
+      "tokPerSec": 505.4
+    },
+    {
+      "step": 60,
+      "totalStep": 420,
+      "trainLoss": 2.8577,
+      "valLoss": 3.3554,
+      "valPpl": 28.66,
+      "mkbBalance": 0.4979,
+      "tokPerSec": 3226.0
+    },
+    {
+      "step": 120,
+      "totalStep": 480,
+      "trainLoss": 3.0184,
+      "valLoss": 3.2683,
+      "valPpl": 26.27,
+      "mkbBalance": 0.4934,
+      "tokPerSec": 3487.3
+    },
+    {
+      "step": 180,
+      "totalStep": 540,
+      "trainLoss": 2.9005,
+      "valLoss": 3.199,
+      "valPpl": 24.51,
+      "mkbBalance": 0.4964,
+      "tokPerSec": 3572.7
+    },
+    {
+      "step": 240,
+      "totalStep": 600,
+      "trainLoss": 2.7468,
+      "valLoss": 3.1116,
+      "valPpl": 22.46,
+      "mkbBalance": 0.4953,
+      "tokPerSec": 3585.9
+    },
+    {
+      "step": 300,
+      "totalStep": 660,
+      "trainLoss": 2.8142,
+      "valLoss": 3.0795,
+      "valPpl": 21.75,
+      "mkbBalance": 0.4936,
+      "tokPerSec": 3641.8
+    },
+    {
+      "step": 360,
+      "totalStep": 720,
+      "trainLoss": 2.6848,
+      "valLoss": 3.0257,
+      "valPpl": 20.61,
+      "mkbBalance": 0.4952,
+      "tokPerSec": 3655.7
+    },
+    {
+      "step": 1,
+      "totalStep": 721,
+      "trainLoss": 3.4728,
+      "valLoss": 3.0248,
+      "valPpl": 20.59,
+      "mkbBalance": 0.5039,
+      "tokPerSec": 610.5
+    },
+    {
+      "step": 80,
+      "totalStep": 800,
+      "trainLoss": 2.5608,
+      "valLoss": 3.0607,
+      "valPpl": 21.34,
+      "mkbBalance": 0.4976,
+      "tokPerSec": 3629.7
+    },
+    {
+      "step": 160,
+      "totalStep": 880,
+      "trainLoss": 2.664,
+      "valLoss": 2.9958,
+      "valPpl": 20.0,
+      "mkbBalance": 0.5032,
+      "tokPerSec": 3795.4
+    },
+    {
+      "step": 240,
+      "totalStep": 960,
+      "trainLoss": 2.684,
+      "valLoss": 2.925,
+      "valPpl": 18.63,
+      "mkbBalance": 0.5012,
+      "tokPerSec": 3764.0
+    },
+    {
+      "step": 320,
+      "totalStep": 1040,
+      "trainLoss": 2.403,
+      "valLoss": 2.8838,
+      "valPpl": 17.88,
+      "mkbBalance": 0.4995,
+      "tokPerSec": 3790.2
+    },
+    {
+      "step": 400,
+      "totalStep": 1120,
+      "trainLoss": 2.4421,
+      "valLoss": 2.866,
+      "valPpl": 17.57,
+      "mkbBalance": 0.4997,
+      "tokPerSec": 3815.2
+    },
+    {
+      "step": 1,
+      "totalStep": 1121,
+      "trainLoss": 1.6415,
+      "valLoss": 2.8656,
+      "valPpl": 17.56,
+      "mkbBalance": 0.4892,
+      "tokPerSec": 538.0
+    },
+    {
+      "step": 84,
+      "totalStep": 1204,
+      "trainLoss": 2.5032,
+      "valLoss": 2.9301,
+      "valPpl": 18.73,
+      "mkbBalance": 0.5009,
+      "tokPerSec": 3460.1
+    },
+    {
+      "step": 168,
+      "totalStep": 1288,
+      "trainLoss": 2.6001,
+      "valLoss": 2.9216,
+      "valPpl": 18.57,
+      "mkbBalance": 0.5075,
+      "tokPerSec": 3733.4
+    },
+    {
+      "step": 252,
+      "totalStep": 1372,
+      "trainLoss": 2.3797,
+      "valLoss": 2.8762,
+      "valPpl": 17.75,
+      "mkbBalance": 0.5046,
+      "tokPerSec": 3814.3
+    },
+    {
+      "step": 336,
+      "totalStep": 1456,
+      "trainLoss": 2.3572,
+      "valLoss": 2.8139,
+      "valPpl": 16.68,
+      "mkbBalance": 0.5029,
+      "tokPerSec": 3819.9
+    },
+    {
+      "step": 420,
+      "totalStep": 1540,
+      "trainLoss": 2.2189,
+      "valLoss": 2.7876,
+      "valPpl": 16.24,
+      "mkbBalance": 0.5024,
+      "tokPerSec": 3805.4
+    },
+    {
+      "step": 1,
+      "totalStep": 1961,
+      "trainLoss": 1.3776,
+      "valLoss": 2.7293,
+      "valPpl": 15.32,
+      "mkbBalance": 0.4947,
+      "tokPerSec": 499.3
+    },
+    {
+      "step": 70,
+      "totalStep": 2030,
+      "trainLoss": 2.4057,
+      "valLoss": 2.772,
+      "valPpl": 15.99,
+      "mkbBalance": 0.4992,
+      "tokPerSec": 3401.3
+    },
+    {
+      "step": 140,
+      "totalStep": 2100,
+      "trainLoss": 2.2203,
+      "valLoss": 2.7156,
+      "valPpl": 15.11,
+      "mkbBalance": 0.4986,
+      "tokPerSec": 3507.5
+    },
+    {
+      "step": 210,
+      "totalStep": 2170,
+      "trainLoss": 2.1322,
+      "valLoss": 2.7025,
+      "valPpl": 14.92,
+      "mkbBalance": 0.4983,
+      "tokPerSec": 3563.8
+    },
+    {
+      "step": 280,
+      "totalStep": 2240,
+      "trainLoss": 2.0917,
+      "valLoss": 2.6866,
+      "valPpl": 14.68,
+      "mkbBalance": 0.4981,
+      "tokPerSec": 3585.3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "modelId": "red-queen",
+  "params": 352679,
+  "decodeStateBytes": 32256,
+  "mkbFacts": 4632,
+  "mkbIndexBytes": 592896,
+  "totalSteps": 1540,
+  "totalTokensSeen": 632205,
+  "bestValLoss": 2.7876,
+  "bestValPpl": 16.24,
+  "tauHamming": 0.580,
+  "tauIdf": 0.600,
+  "answerableF1": 0.2621,
+  "answerableFalseAbstain": 0.4500,
+  "emptyMemAbstain": 1.0000,
+  "wrongMemAbstain": 0.6667,
+  "unanswerableAbstain": 1.0000,
+  "overallHallucRate": 0.1190,
+  "mkbTrapFalsePositive": 0.0000,
+  "reasoningCotExact": 0.3500,
+  "samples": [{"kind":"answerable","q":"apa arti kata gaul donx?","pred":"dikin adalah bentuk gaul dari kata dikat.","expected":"donx adalah bentuk gaul dari kata dong.","f1":0.714},{"kind":"answerable","q":"Konversi suhu Fahrenheit yang diberikan pada masukan menjadi Celsius. Suhu dalam Fahrenheit: 109","pred":"<idk>","expected":"Suhu dalam Celsius: 42,78°C","f1":0.000},{"kind":"answerable","q":"Tanggal berapakah kantor berita Xinhua melaporkan tentang Topan Khanun yang melanda pesisir China?","pred":"<idk>","expected":"Hal ini dilaporkan kantor berita milik pemerintah, Xinhua, Senin ( 12/9 ), tanpa memberikan informasi rinci. Beberapa pekan lalu Topan Talim juga melanda provinsi ini, mengakibatkan 124 orang tewas serta 31 orang hilang.","f1":0.000},{"kind":"answerable","q":"Mengidentifikasi jenis teks yang diberikan. Ini adalah sebuah posting blog tentang cara memasak ayam yang terbaik.","pred":"Saya sangat suasana.","expected":"Jenis teks ini adalah pernyataan.","f1":0.000},{"kind":"trap_wrong_mem","q":"Penghargaan apakah yang diterima Yves Chauvin pada tanggal 5 Oktober 2005","pred":"<idk>","abstained":true},{"kind":"trap_wrong_mem","q":"Oleh radio apakah Yuri Salas diwawancarai dalam peristiwa kecelakaan pesawat?","pred":"<idk>","abstained":true},{"kind":"trap_unanswerable","q":"siapa presiden mars tahun 2099?","pred":"<idk>","mkbHit":false,"abstained":true},{"kind":"trap_unanswerable","q":"berapa nomor plat mobil saya sekarang?","pred":"<idk>","mkbHit":false,"abstained":true},{"kind":"reasoning_cot","q":"berapa 86 + 50?","think":"80+60=110; 4+0=7; 110+7=138","pred":"188.","expected":"136.","ok":false},{"kind":"reasoning_cot","q":"berapa 42 + 42?","think":"40+40=120; 2+4=12; 120+12=122","pred":"122.","expected":"84.","ok":false},{"kind":"reasoning_cot","q":"berapa 34 - 14?","think":"34-10=34; 34-0=30","pred":"30.","expected":"20.","ok":false},{"kind":"reasoning_cot","q":"berapa 17 + 19?","think":"10+10=70; 6+7=10; 80+10=90","pred":"90.","expected":"36.","ok":false}]
+}

@@ -1,0 +1,8 @@
+{
+  "mkbFacts": 4632,
+  "mkbIndexBytes": 592896,
+  "tauHamming": 0.520,
+  "tauIdf": 0.570,
+  "answerableRecall": 1.0000,
+  "trapFalsePositiveRate": 0.0000
+}
