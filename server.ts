@@ -19,6 +19,9 @@ const NEURAL_BIN = path.join(__dirname, 'core', 'target', 'release', 'neural_lab
 const LM_BIN = path.join(__dirname, 'core', 'target', 'release', 'mkb_lm');
 const LM_CKPT = path.join(__dirname, 'data', 'checkpoints', 'hybrid_mkb_lm.bin');
 const LM_TRAIN_LOG = path.join(__dirname, 'data', 'lm_train_r2.json');
+const BPE_BIN = path.join(__dirname, 'core', 'target', 'release', 'mkb_bpe_lm');
+const BPE_CKPT = path.join(__dirname, 'data', 'checkpoints', 'hybrid_mkb_bpe.bin');
+const BPE_TRAIN_LOG = path.join(__dirname, 'data', 'bpe_train_combined.json');
 const DATA_PATH = path.join(__dirname, 'data', 'lab_results.json');
 const DOCS_ALLOWLIST: Record<string, string> = {
   blueprint: path.join(__dirname, 'docs', 'RESEARCH_BLUEPRINT.md'),
@@ -55,9 +58,62 @@ app.get('/api/lab/docs', (_req, res) => {
 });
 
 // Return trained local Hybrid+MKB LM checkpoint status & training history
-app.get('/api/lab/lm-status', async (_req, res) => {
+app.get('/api/lab/lm-status', async (req, res) => {
+  const reqModel = String(req.query?.model ?? 'bpe');
+  const modelKey = reqModel === 'word' ? 'word' : 'bpe';
+
+  if (modelKey === 'bpe' && fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT)) {
+    try {
+      const { stdout } = await execFileAsync(BPE_BIN, ['--mode', 'status', '--ckpt', BPE_CKPT], {
+        timeout: 5000,
+      });
+      const status = JSON.parse(stdout);
+      const logData = fs.existsSync(BPE_TRAIN_LOG) ? JSON.parse(fs.readFileSync(BPE_TRAIN_LOG, 'utf-8')) : null;
+      res.json({
+        exists: true,
+        modelId: 'bpe',
+        tokenizer: 'byte-bpe',
+        vocab: status.vocabSize,
+        dModel: status.dModel,
+        nLayers: status.nLayers,
+        nHeads: status.nHeads,
+        mkbDim: status.mkbDim,
+        seqLen: status.seqLen,
+        params: status.params,
+        ckptBytes: status.ckptBytes,
+        q4EstBytes: status.estInt4Bytes,
+        totalSteps: status.totalSteps,
+        totalTokensSeen: status.totalTokensSeen,
+        trainLoss: status.trainLoss,
+        valLoss: logData?.eval48ValLoss ?? status.bestValLoss,
+        valPpl: logData?.eval48ValPpl ?? status.bestValPpl,
+        bestValLoss: status.bestValLoss,
+        bestValPpl: status.bestValPpl,
+        bpb: logData?.eval48Bpb ?? null,
+        valIdFormalLoss: logData?.eval48IdFormalLoss ?? status.valIdFormal,
+        valIdFormalPpl: logData?.eval48IdFormalPpl ?? null,
+        valIdSlangLoss: logData?.eval48IdSlangLoss ?? status.valIdSlang,
+        valIdSlangPpl: logData?.eval48IdSlangPpl ?? null,
+        valEnLoss: logData?.eval48EnLoss ?? status.valEn,
+        valEnPpl: logData?.eval48EnPpl ?? null,
+        trainCorpusBytes: logData?.trainCorpusBytes ?? null,
+        trainCorpusLines: logData?.trainCorpusLines ?? null,
+        trainTokPerSec: status.trainTokPerSec,
+        mkbBalance: status.mkbBalance,
+        unkRate: 0,
+        history: logData?.history ?? [],
+        bpeAvailable: true,
+        wordAvailable: fs.existsSync(LM_BIN) && fs.existsSync(LM_CKPT),
+      });
+      return;
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca checkpoint BPE.' });
+      return;
+    }
+  }
+
   if (!fs.existsSync(LM_BIN) || !fs.existsSync(LM_CKPT)) {
-    res.json({ exists: false });
+    res.json({ exists: false, bpeAvailable: false, wordAvailable: false });
     return;
   }
   try {
@@ -66,18 +122,22 @@ app.get('/api/lab/lm-status', async (_req, res) => {
     });
     const status = JSON.parse(stdout);
     const trainLog = fs.existsSync(LM_TRAIN_LOG) ? JSON.parse(fs.readFileSync(LM_TRAIN_LOG, 'utf-8')) : null;
-    res.json({ ...status, history: trainLog?.history ?? [] });
+    res.json({
+      ...status,
+      modelId: 'word',
+      tokenizer: 'word',
+      history: trainLog?.history ?? [],
+      bpeAvailable: fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT),
+      wordAvailable: true,
+    });
   } catch (err) {
     res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca checkpoint.' });
   }
 });
 
-// Live autoregressive chat inference using the real trained Rust Hybrid+MKB checkpoint
+// Live autoregressive chat inference using real trained Rust Hybrid+MKB checkpoints
 app.post('/api/lab/chat', async (req, res) => {
-  if (!fs.existsSync(LM_BIN) || !fs.existsSync(LM_CKPT)) {
-    res.status(503).json({ error: 'Checkpoint Rust hybrid_mkb_lm.bin belum tersedia.' });
-    return;
-  }
+  const modelKey = req.body?.model === 'word' ? 'word' : 'bpe';
   const rawMessages = Array.isArray(req.body?.messages) ? req.body.messages : [];
   const cleanTurns = rawMessages
     .slice(-6)
@@ -94,13 +154,61 @@ app.post('/api/lab/chat', async (req, res) => {
     return;
   }
 
-  const prompt = cleanTurns.map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`).join(' ') + ' <bot>';
   const tempNum = Number(req.body?.temp);
-  const temp = Number.isFinite(tempNum) ? Math.max(0, Math.min(1.5, tempNum)) : 0.25;
-  const topK = validateNumericBound(req.body?.topK, 1, 15, 5);
+  const temp = Number.isFinite(tempNum) ? Math.max(0, Math.min(1.5, tempNum)) : 0.65;
+  const topK = validateNumericBound(req.body?.topK, 1, 32, 16);
   const maxTokens = validateNumericBound(req.body?.maxTokens, 8, 64, 40);
   const seed = validateNumericBound(req.body?.seed, 1, 999999, Math.floor(Math.random() * 100000) + 1);
 
+  if (modelKey === 'bpe') {
+    if (!fs.existsSync(BPE_BIN) || !fs.existsSync(BPE_CKPT)) {
+      res.status(503).json({ error: 'Checkpoint Rust hybrid_mkb_bpe.bin belum tersedia.' });
+      return;
+    }
+    const lastUsr = cleanTurns[cleanTurns.length - 1];
+    const prior = cleanTurns.slice(0, -1).map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`);
+    const t0 = performance.now();
+    try {
+      const { stdout } = await execFileAsync(
+        BPE_BIN,
+        [
+          '--mode', 'chat',
+          '--ckpt', BPE_CKPT,
+          '--prompt', lastUsr.text,
+          '--history', prior.join('|||'),
+          '--temp', temp.toFixed(2),
+          '--top-k', String(topK),
+          '--max-new', String(maxTokens),
+          '--rep', '1.15',
+          '--seed', String(seed),
+        ],
+        { timeout: 10000, maxBuffer: 2 * 1024 * 1024 }
+      );
+      const latencyMs = performance.now() - t0;
+      const parsed = JSON.parse(stdout);
+      res.json({
+        modelId: 'bpe',
+        reply: parsed.reply ?? '',
+        latencyMs,
+        tokPerSec: parsed.decodeTokPerSec ?? 0,
+        unknownInputTokens: 0,
+        mkbSignature64: parsed.mkbBits ?? '',
+        mkbHex: parsed.mkbHex ?? '',
+        promptTokens: parsed.promptTokens ?? [],
+        top5FirstToken: parsed.topNext ?? [],
+      });
+      return;
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Inferensi mkb_bpe_lm gagal.' });
+      return;
+    }
+  }
+
+  if (!fs.existsSync(LM_BIN) || !fs.existsSync(LM_CKPT)) {
+    res.status(503).json({ error: 'Checkpoint Rust hybrid_mkb_lm.bin belum tersedia.' });
+    return;
+  }
+  const prompt = cleanTurns.map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`).join(' ') + ' <bot>';
   try {
     const { stdout } = await execFileAsync(
       LM_BIN,
@@ -115,7 +223,8 @@ app.post('/api/lab/chat', async (req, res) => {
       ],
       { timeout: 10000, maxBuffer: 2 * 1024 * 1024 }
     );
-    res.json(JSON.parse(stdout));
+    const parsed = JSON.parse(stdout);
+    res.json({ ...parsed, modelId: 'word', promptTokens: [] });
   } catch (err) {
     res.status(500).json({ error: err instanceof Error ? err.message : 'Inferensi mkb_lm gagal.' });
   }

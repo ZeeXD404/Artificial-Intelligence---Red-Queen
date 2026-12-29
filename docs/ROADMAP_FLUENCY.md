@@ -4,27 +4,28 @@
 
 ---
 
-## 1. Posisi Saat Ini (Checkpoint Lokal `data/checkpoints/hybrid_mkb_lm.bin`)
+## 1. Posisi Saat Ini (Perbandingan Nyata v1 Word vs v2 Byte-BPE)
 
-| Metrik | Nilai Aktual Terukur |
-| :--- | :--- |
-| Arsitektur | Hybrid 2-Layer (Gated DeltaNet + Causal Softmax Attention) + MKB 64-bit STE + Weight-Tied Embeddings |
-| Parameter | `101,139` (`404.9 KB` FP32 · est. `49.4 KB` INT4) |
-| Kosakata | `1,108` token kata & tanda baca (hasil belajar dari korpus) |
-| Korpus latih | `148` dialog latih / `16` dialog validasi (`data/corpus_id.txt`) |
-| Kecepatan decode CPU | **`210 – 664 tokens/sec`** (latensi `35 – 85 ms` per balasan) |
-| Train Loss / Val Loss | `0.5311` / `7.7530` (**`val PPL = 2,328.63`** — *overfitting* klasik data kecil!) |
-| Uji *in-domain* & multi-turn | Menjawab koheren dan menjaga konteks antar giliran (*kucing → harimau*, *transformer/deltanet → hybrid*), berhenti otomatis di `<eos>` / `<usr>` |
-| Uji *out-of-domain* (`makan pisang goreng`) | `3` token `<unk>` → output tidak bermakna (membuktikan **tidak ada template / API luar**) |
+| Metrik | v1 Word (`hybrid_mkb_lm.bin`) | v2 Byte-BPE (`hybrid_mkb_bpe.bin`) |
+| :--- | :--- | :--- |
+| Arsitektur | 2L (`d=48`): DeltaNet + Causal Attn + MKB 64-bit | 3L (`d=96`, 4H): DeltaNet + RoPE Attn + DeltaNet + SwiGLU + MKB 64-bit |
+| Parameter / Ukuran | `101,139` (`405 KB` FP32 · `49 KB` Q4) | `363,621` (`1.46 MB` FP32 · `184 KB` Q4) |
+| Kosakata & `<unk>` | `1,108` kata (banyak `<unk>` di kata asing) | `768` Byte-Level BPE (**`0 <unk>`**, lossless UTF-8) |
+| Korpus latih | `164` dialog lokal | **`10.71 MB`** (`47,850` baris / `4.43M` tok: ID formal, gaul/slang, EN) |
+| Langkah & Token Latih | `45` epoch (~`148` dialog) | **`3,500` step (`1.79M` token)** @ `~3,825 train tok/s` (4 vCPU Rust) |
+| Validation Loss / PPL | `7.753` / **`2,328.6`** (overfit) | **`3.322` / `27.7` (`1.981 BPB`)** (48-win disjoint) |
+| Rincian Domain (48-win) | — | ID Formal `3.272 (26.4)` · ID Slang `3.795 (44.5)` · EN `3.314 (27.5)` |
+| Kecepatan decode CPU | `210 – 664 tok/s` | **`82 – 206 tok/s`** |
+| Kemampuan nyata | Hafal domain sempit | Memisahkan ID vs EN, bebas `<unk>`, mulai menangkap pola kalimat & kamus gaul |
+| Batas jujur | Gagal total di kata baru | **Belum fasih faktual** (*"apa itu AI?" → "Saya adalah puisi."*) |
 
 ---
 
-## 2. Mengapa Model 101K Param Belum Bisa Luwes di Topik Terbuka?
+## 2. Mengapa Model 364K Param Belum Bisa Luwes Berdialog Faktual?
 
-Batasnya bukan pada kerumitan kode, melainkan **teori informasi & hukum skala**:
-- Bahasa Indonesia terbuka membutuhkan minimal **32K–64K subword BPE** (bukan 1,108 kata utuh) agar tidak pernah menemui `<unk>`.
-- Kefasihan percakapan alami menuntut **puluhan hingga ratusan miliar token** dialog + teks ensiklopedis agar distribusi probabilitas generalisasi (*val PPL* turun dari `2,300` → `< 15`).
-- Pelatihan skala itu tidak mungkin selesai di 4 vCPU CPU-only (4 GiB RAM).
+Batasnya bukan kode atau template — melainkan **hukum skala Chinchilla & teori informasi**:
+- Pada `363,621` parameter dan `1.79M` token (`0.4` epoch), kapasitas representasi terlalu kecil untuk menyimpan fakta dunia sekaligus penalaran bahasa Indonesia formal + gaul + Inggris.
+- Pelatihan menuju kefasihan manusia menuntut **`50M – 500M+` parameter** dan **`5B – 50B+` token** di GPU — ~1,000×–10,000× lebih besar dari daya hitung 4 vCPU container (`3.8K train tok/s`).
 
 ---
 
@@ -32,14 +33,15 @@ Batasnya bukan pada kerumitan kode, melainkan **teori informasi & hukum skala**:
 
 | Tahap | Skala Model | Data | Hardware Latih | Target `val PPL` | Target Ukuran INT4 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Tahap 3 (Selesai)** | `101K` (2L, d=48) | `164` dialog lokal | 4 vCPU Rust | `~2,328` (domain sempit) | `~50 KB` |
-| **Tahap 4 — BPE + Skala Mini** | `5M – 25M` (6–8L, d=256–384, Gated DeltaNet 3:1 + Sparse GQA + MKB) | `50M – 500M` token (Wikipedia ID, OSCAR bersih, dialog terbuka) | 1× GPU (L4/T4/A10G via PyTorch/Candle) | `25 – 60` | `3 – 15 MB` |
-| **Tahap 5 — Kefasihan Lokal** | `100M – 500M` (12–24L, QAT INT4 / BitNet b1.58, MKB eksternal *episodic index*) | `5B – 50B` token + SFT multi-turn & DPO | Multi-GPU (cloud / workstation) | **`8 – 18`** | `50 – 250 MB` |
+| **Tahap 3 (Selesai)** | `101K` (2L, d=48, Word) | `164` dialog lokal | 4 vCPU Rust | `2,328.6` | `49 KB` |
+| **Tahap 4a (Selesai)** | **`364K` (3L, d=96, Byte-BPE)** | **`10.71 MB` ID+Slang+EN** | **4 vCPU Rust** | **`27.7` (`1.98 BPB`)** | **`184 KB`** |
+| **Tahap 4b — Skala Mini GPU** | `5M – 25M` (6–8L, d=256–384, Gated DeltaNet 3:1 + RoPE GQA + MKB) | `50M – 500M` token (Wikipedia ID, OSCAR bersih, dialog terbuka) | 1× GPU (L4/T4/A10G via PyTorch/Candle) | `18 – 35` | `3 – 15 MB` |
+| **Tahap 5 — Kefasihan Lokal** | `100M – 500M` (12–24L, QAT INT4 / BitNet b1.58, MKB eksternal *episodic index*) | `5B – 50B` token + SFT multi-turn & DPO | Multi-GPU (cloud / workstation) | **`8 – 15`** | `50 – 250 MB` |
 | **Tahap 6 — Deploy Mobile/Laptop** | Export bobot terkuantisasi ke engine **Rust/C++ (`NEON`/`AVX2`)** | — | Hape ARM / Laptop x86 | — | Target `> 25 tok/s` batch-1 |
 
 ---
 
-## 4. Langkah Berikutnya yang Langsung Bisa Dikerjakan di Repo Ini
-1. **Ganti tokenizer kata → Byte-Level BPE** agar `<unk>` turun ke **`0`** di semua kalimat bahasa Indonesia.
-2. **Perbesar & diversifikasi `data/corpus_id.txt`** atau siapkan script ekspor **PyTorch/GPU training script** yang memiliki persamaan eksak identik dengan `core/src/bin/mkb_lm.rs` (siap di-push ke GitHub dan dilatih di GPU).
-3. **Tambahkan Quantization-Aware Training (INT4/ternary)** serta *exporter* bobot `MKB1` terkuantisasi untuk mengukur akurasi vs ukuran file nyata.
+## 4. Langkah Selanjutnya yang Paling Bernilai Tinggi
+1. **Lanjutkan training `mkb_bpe_lm --resume` atau perluas ke GPU**: repo ini sudah punya `MKB2` binary checkpoint + `--resume` + split disjoint terstratifikasi.
+2. **Buat trainer PyTorch/CUDA paritas eksak** dengan `mkb_bpe_lm.rs` (3:1 Gated DeltaNet + RoPE Causal Attn + SwiGLU + MKB 64–256 bit STE) agar bisa dilatih di GPU 100M–500M+ token lalu diekspor kembali ke `MKB2` INT4 untuk jalan cepat di CPU hape/laptop.
+3. **Tambahkan Quantization-Aware Training (INT4/ternary)** serta *episodic MKB vector index* eksternal untuk memori jangka panjang bebas halusinasi.

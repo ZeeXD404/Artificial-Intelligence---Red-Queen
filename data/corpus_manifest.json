@@ -1,0 +1,98 @@
+{
+  "seed": 42,
+  "sources": {
+    "local_corpus_id": {
+      "lines": 164,
+      "origin": "data/corpus_id.txt"
+    },
+    "alpaca_gpt4_indonesian": {
+      "lines": 14000,
+      "origin": "FreedomIntelligence/alpaca-gpt4-indonesian"
+    },
+    "oasst_top1_id": {
+      "lines": 3503,
+      "origin": "Ichsan2895/OASST_Top1_Indonesian (instruction_id/output_id)"
+    },
+    "oasst_top1_en": {
+      "lines": 2197,
+      "origin": "Ichsan2895/OASST_Top1_Indonesian (instruction/output)"
+    },
+    "indonlu_facqa": {
+      "lines": 2225,
+      "origin": "IndoNLP/indonlu facqa_qa-factoid-itb"
+    },
+    "kamus_alay_pairs": {
+      "lines": 1601,
+      "origin": "nasalsabila/kamus-alay (slang->formal)"
+    },
+    "kamus_alay_contexts": {
+      "lines": 3759,
+      "origin": "nasalsabila/kamus-alay (context)"
+    },
+    "indonlu_smsa": {
+      "lines": 10963,
+      "origin": "IndoNLP/indonlu smsa_doc-sentiment-prosa"
+    },
+    "indonlu_emot": {
+      "lines": 3495,
+      "origin": "IndoNLP/indonlu emot_emotion-twitter"
+    },
+    "indonlu_hoasa": {
+      "lines": 2093,
+      "origin": "IndoNLP/indonlu hoasa_absa-airy"
+    },
+    "alpaca_cleaned_en": {
+      "lines": 2274,
+      "origin": "yahma/alpaca-cleaned (4MB slice)"
+    },
+    "tinystories_en": {
+      "lines": 604,
+      "origin": "roneneldan/TinyStories (valid 4MB slice)"
+    },
+    "tinyshakespeare_en": {
+      "lines": 1800,
+      "origin": "karpathy/char-rnn tinyshakespeare"
+    }
+  },
+  "splits": {
+    "train": {
+      "path": "data/corpus_train.txt",
+      "lines": 47850,
+      "bytes": 10713552,
+      "sha256": "a63a92b9896adfc799868953112033a22471a6de6ed0a606f6094fa82ce56386"
+    },
+    "conv_ft": {
+      "path": "data/corpus_conv_ft.txt",
+      "lines": 25552,
+      "bytes": 6995918,
+      "sha256": "6f6485bfa70ff98ae10f0565dd4058020dc0880f8fa221a62e5cbc42e42d729c"
+    },
+    "val_combined": {
+      "path": "data/corpus_val.txt",
+      "lines": 976,
+      "bytes": 226260,
+      "sha256": "b39792aeaab17151ddfcf1ef4274743a7c087a27868fabf5b854f3e2764105b1"
+    },
+    "val_id_formal": {
+      "path": "data/corpus_val_id_formal.txt",
+      "lines": 336,
+      "bytes": 94881
+    },
+    "val_id_slang": {
+      "path": "data/corpus_val_id_slang.txt",
+      "lines": 320,
+      "bytes": 47944
+    },
+    "val_en": {
+      "path": "data/corpus_val_en.txt",
+      "lines": 320,
+      "bytes": 83435
+    }
+  },
+  "category_counts_train": {
+    "id_formal_and_conv": 19704,
+    "id_slang_and_colloquial": 21591,
+    "en_conv_and_stories": 6555,
+    "conv_turn_share_pct": 53.4
+  }
+}
