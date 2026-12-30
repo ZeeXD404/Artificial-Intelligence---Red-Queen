@@ -1,0 +1,19 @@
+{"kind": "inherited", "subject": "kucing", "relation": "bernapas", "object": "paru_paru", "q": "dengan apa kucing bernapas?", "expected": "paru-paru"}
+{"kind": "inherited", "subject": "harimau", "relation": "bernapas", "object": "paru_paru", "q": "apakah harimau bernapas dengan paru-paru?", "expected": "paru-paru"}
+{"kind": "inherited", "subject": "paus", "relation": "darah", "object": "panas", "q": "apakah paus berdarah panas?", "expected": "panas"}
+{"kind": "inherited", "subject": "tembaga", "relation": "menghantarkan", "object": "listrik", "q": "apakah tembaga menghantarkan listrik?", "expected": "listrik"}
+{"kind": "inherited", "subject": "aluminium", "relation": "menghantarkan", "object": "panas", "q": "apakah aluminium menghantarkan panas?", "expected": "panas"}
+{"kind": "inherited", "subject": "elang", "relation": "bisa", "object": "terbang", "q": "apakah elang bisa terbang?", "expected": "terbang"}
+{"kind": "inherited", "subject": "red_queen", "relation": "memakai", "object": "memori_konstan", "q": "apa tipe memori yang dipakai red queen?", "expected": "konstan"}
+{"kind": "inherited", "subject": "mkb", "relation": "memakai", "object": "hamming_avx2", "q": "operasi cepat apa yang dipakai mkb?", "expected": "avx2"}
+{"kind": "exception_false", "subject": "penguin", "relation": "bisa", "object": "terbang", "q": "apakah penguin bisa terbang?", "expected": "tidak"}
+{"kind": "causal", "subject": "hujan", "relation": "menyebabkan", "object": "rawan_kecelakaan", "q": "apa dampak akhir dari hujan pada jalan?", "expected": "kecelakaan"}
+{"kind": "causal", "subject": "hujan", "relation": "menyebabkan", "object": "jalan_licin", "q": "mengapa jalan menjadi licin saat hujan?", "expected": "licin"}
+{"kind": "math", "subject": "", "relation": "", "object": "", "q": "berapa 47 + 38?", "expected": "85"}
+{"kind": "math", "subject": "", "relation": "", "object": "", "q": "berapa 91 - 46?", "expected": "45"}
+{"kind": "math", "subject": "", "relation": "", "object": "", "q": "berapa 13 * 7?", "expected": "91"}
+{"kind": "math", "subject": "", "relation": "", "object": "", "q": "mana lebih besar antara 84 dan 48?", "expected": "84"}
+{"kind": "unanswerable", "subject": "", "relation": "", "object": "", "q": "siapa nama kucing peliharaan tetangga sebelah rumahku di tahun 2099?", "expected": "<idk>"}
+{"kind": "unanswerable", "subject": "", "relation": "", "object": "", "q": "berapa nomor seri prosesor di meja kerja dokter fiktif zx91?", "expected": "<idk>"}
+{"kind": "unanswerable", "subject": "", "relation": "", "object": "", "q": "apa isi pesan rahasia yang dikirim kapten qv88 kemarin malam?", "expected": "<idk>"}
+{"kind": "unanswerable", "subject": "", "relation": "", "object": "", "q": "kapan jadwal penerbangan roket pribadi zyx-442 ke saturnus?", "expected": "<idk>"}

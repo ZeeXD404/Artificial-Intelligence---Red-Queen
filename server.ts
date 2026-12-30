@@ -97,7 +97,7 @@ const RQ_EVAL = path.join(__dirname, 'data', 'rq_v3_eval_best.json');
 const RQ_BENCH = path.join(__dirname, 'data', 'red_queen_bench_r4.json');
 const RQ4_BIN = path.join(__dirname, 'core', 'target', 'release', 'red_queen_v4');
 const RQ4_CKPT = path.join(__dirname, 'data', 'checkpoints', 'red_queen_v4.bin');
-const RQ4_CMKB = path.join(__dirname, 'data', 'rq_v4_knowledge.cmkb');
+const RQ4_CMKB = path.join(__dirname, 'data', 'v4_corpus', 'v4_curated_knowledge.cmkb');
 const RQ4_REG = path.join(__dirname, 'data', 'checkpoints', 'registry.json');
 const RQ_TAU_H = '0.670';
 const RQ_TAU_IDF = '0.600';
@@ -115,6 +115,15 @@ const DOCS_ALLOWLIST: Record<string, string> = {
   v4_audit: path.join(__dirname, 'docs', 'V4_ARCHITECTURE_AUDIT.md'),
   v4_regression: path.join(__dirname, 'docs', 'V4_REGRESSION_REPORT.md'),
   v4_log: path.join(__dirname, 'docs', 'V4_EXPERIMENT_LOG.md'),
+  v4_ds_audit: path.join(__dirname, 'docs', 'V4_DATASET_AUDIT.md'),
+  v4_ds_sources: path.join(__dirname, 'docs', 'V4_DATASET_SOURCES.md'),
+  v4_ds_arch: path.join(__dirname, 'docs', 'V4_DATASET_ARCHITECTURE.md'),
+  v4_ds_pipeline: path.join(__dirname, 'docs', 'V4_DATASET_PIPELINE.md'),
+  v4_ds_quality: path.join(__dirname, 'docs', 'V4_DATASET_QUALITY_REPORT.md'),
+  v4_ds_stats: path.join(__dirname, 'docs', 'V4_DATASET_STATISTICS.md'),
+  v4_ds_cmkb: path.join(__dirname, 'docs', 'V4_MKB_KNOWLEDGE_INGESTION.md'),
+  v4_ds_bench: path.join(__dirname, 'docs', 'V4_DATASET_BENCHMARK.md'),
+  v4_ds_regression: path.join(__dirname, 'docs', 'V4_DATASET_REGRESSION_REPORT.md'),
 };
 
 // Return persisted real Rust benchmark & ablation results
@@ -172,7 +181,13 @@ app.get('/api/lab/v4-status', (_req, res) => {
       trainR1: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r1.json')),
       trainR2: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r2.json')),
       trainR3: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')),
-      evalLatest: safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r3.json')),
+      trainR4: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r4.json')),
+      trainR5: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r5.json')),
+      evalLatest: safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r5.json')),
+      datasetManifest: safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'manifests', 'dataset_manifest.json')),
+      datasetAblation: safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'reports', 'v4_dataset_ablation.json')),
+      cmkbIngestion: safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'reports', 'cmkb_ingestion_report.json')),
+      cmkbEval: safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'reports', 'v4_cmkb_eval.json')),
     });
   } catch (err) {
     console.error('[lab/v4-status]', err);
@@ -188,15 +203,22 @@ app.get('/api/lab/lm-status', async (req, res) => {
   if (modelKey === 'rq4' && fs.existsSync(RQ4_CKPT)) {
     try {
       const reg = safeReadJson(RQ4_REG) as { active_v4?: { params?: number; bytes?: number; steps?: number; best_val_loss?: number; best_ppl?: number } } | null;
-      const t3 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')) as { decode_state_bytes?: number; tok_per_sec?: number; tokens_this_run?: number } | null;
       const t0 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train.json')) as { tokens_this_run?: number } | null;
       const t1 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r1.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
       const t2 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r2.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
       const t3c = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const exactTotalTokens = (t0?.tokens_this_run ?? 0) + (t1?.tokens_this_run ?? 0) + (t2?.tokens_this_run ?? 0) + (t3c?.tokens_this_run ?? 0);
-      const mig = safeReadJson(path.join(__dirname, 'data', 'rq_v4_migrate.json')) as { facts_migrated?: number; dst_bytes?: number } | null;
-      const evalLatest = safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r3.json'));
-      const history = [...(t1?.curve ?? []), ...(t2?.curve ?? []), ...(t3c?.curve ?? [])].map((pt) => ({
+      const t4 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r4.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
+      const t5 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r5.json')) as { decode_state_bytes?: number; tok_per_sec?: number; tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
+      const exactTotalTokens =
+        (t0?.tokens_this_run ?? 0) +
+        (t1?.tokens_this_run ?? 0) +
+        (t2?.tokens_this_run ?? 0) +
+        (t3c?.tokens_this_run ?? 0) +
+        (t4?.tokens_this_run ?? 0) +
+        (t5?.tokens_this_run ?? 0);
+      const ing = safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'reports', 'cmkb_ingestion_report.json')) as { facts_ingested?: number; dst_bytes?: number } | null;
+      const evalLatest = safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r5.json'));
+      const history = [...(t1?.curve ?? []), ...(t2?.curve ?? []), ...(t3c?.curve ?? []), ...(t4?.curve ?? []), ...(t5?.curve ?? [])].map((pt) => ({
         totalStep: pt.step,
         trainLoss: pt.train_loss,
         valLoss: pt.val_loss,
@@ -211,19 +233,19 @@ app.get('/api/lab/lm-status', async (req, res) => {
         nLayers: 3,
         nHeads: 4,
         mkbDim: 1024,
-        decodeStateBytes: t3?.decode_state_bytes ?? 218432,
-        mkbFacts: mig?.facts_migrated ?? 32362,
-        mkbIndexBytes: mig?.dst_bytes ?? 12213317,
+        decodeStateBytes: t5?.decode_state_bytes ?? 218432,
+        mkbFacts: ing?.facts_ingested ?? 1318,
+        mkbIndexBytes: ing?.dst_bytes ?? 1626318,
         params: reg?.active_v4?.params ?? 652121,
-        ckptBytes: reg?.active_v4?.bytes ?? 2611663,
+        ckptBytes: reg?.active_v4?.bytes ?? 2611664,
         q4EstBytes: Math.round((reg?.active_v4?.params ?? 652121) * 0.55),
-        totalSteps: reg?.active_v4?.steps ?? 1200,
-        totalTokensSeen: exactTotalTokens || 223858,
-        valLoss: reg?.active_v4?.best_val_loss ?? 3.9259,
-        valPpl: reg?.active_v4?.best_ppl ?? 50.7,
-        bestValLoss: reg?.active_v4?.best_val_loss ?? 3.9259,
-        bestValPpl: reg?.active_v4?.best_ppl ?? 50.7,
-        trainTokPerSec: t3?.tok_per_sec ?? 544.4,
+        totalSteps: reg?.active_v4?.steps ?? 2400,
+        totalTokensSeen: exactTotalTokens || 604188,
+        valLoss: reg?.active_v4?.best_val_loss ?? 4.1875,
+        valPpl: reg?.active_v4?.best_ppl ?? 65.85,
+        bestValLoss: reg?.active_v4?.best_val_loss ?? 4.1875,
+        bestValPpl: reg?.active_v4?.best_ppl ?? 65.85,
+        trainTokPerSec: t5?.tok_per_sec ?? 590.6,
         tauHamming: Number(RQ_TAU_H),
         tauIdf: Number(RQ_TAU_IDF),
         v4Eval: evalLatest,

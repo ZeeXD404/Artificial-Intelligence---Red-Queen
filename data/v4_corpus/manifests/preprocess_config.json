@@ -1,0 +1,25 @@
+{
+  "version": "v4.0-master-corpus",
+  "seed": 20261230,
+  "min_doc_chars": 400,
+  "max_chunk_chars": 620,
+  "min_chunk_chars": 110,
+  "near_dup_shingle_k": 5,
+  "near_dup_jaccard_threshold": 0.78,
+  "max_non_alpha_ratio": 0.42,
+  "max_repeat_word_ratio": 0.48,
+  "allowed_licenses": [
+    "CC BY 4.0",
+    "CC BY-SA 4.0",
+    "Public Domain (US)",
+    "Synthetic Verification Fixture (Internal)",
+    "arXiv.org perpetual non-exclusive license"
+  ],
+  "split_strategy": "document_group_disjoint_hash",
+  "split_ratios": {
+    "train": 0.8,
+    "val": 0.1,
+    "test": 0.1
+  },
+  "tokenizer_compat": "byte-bpe-digits (vocab=1024, preserved from red_queen_v3.bin)"
+}

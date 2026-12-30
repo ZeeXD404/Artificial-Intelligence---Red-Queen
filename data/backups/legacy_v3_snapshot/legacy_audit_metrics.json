@@ -1,0 +1,1253 @@
+[
+  {
+    "path": "data/corpus_conv_ft.txt",
+    "bytes": 6995918,
+    "sha256": "6f6485bfa70ff98ae10f0565dd4058020dc0880f8fa221a62e5cbc42e42d729c",
+    "lines": 25552,
+    "nonempty": 25552,
+    "unique_exact": 25403,
+    "unique_norm": 25395,
+    "exact_dup_pct": 0.58,
+    "norm_dup_pct": 0.61,
+    "words": 1051322,
+    "est_bpe_tokens": 2111045,
+    "avg_chars": 272.6,
+    "langs_sample": {
+      "en": 841,
+      "id": 4041,
+      "mixed_or_short": 118
+    },
+    "qa_pct": 100.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 6.2,
+    "ai_boilerplate_hits": 166,
+    "val_norm_leak": 0,
+    "val_usr_leak": 127,
+    "top_prefixes": [
+      [
+        "usr apa arti kata",
+        1585
+      ],
+      [
+        "usr tulis ulang kalimat",
+        186
+      ],
+      [
+        "usr what is the",
+        125
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_id.txt",
+    "bytes": 30234,
+    "sha256": "b0e8cb63a07094bcda3c1371d9351de621d84aa9d85d041e4006d01cbf330eee",
+    "lines": 164,
+    "nonempty": 164,
+    "unique_exact": 164,
+    "unique_norm": 164,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 4841,
+    "est_bpe_tokens": 9112,
+    "avg_chars": 183.4,
+    "langs_sample": {
+      "id": 162,
+      "mixed_or_short": 2
+    },
+    "qa_pct": 100.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 16,
+    "val_usr_leak": 22,
+    "top_prefixes": [
+      [
+        "usr halo bot halo",
+        3
+      ],
+      [
+        "usr hai apa kabar",
+        2
+      ],
+      [
+        "usr aku bingung mulai",
+        2
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_train.txt",
+    "bytes": 10713552,
+    "sha256": "a63a92b9896adfc799868953112033a22471a6de6ed0a606f6094fa82ce56386",
+    "lines": 47850,
+    "nonempty": 47850,
+    "unique_exact": 47701,
+    "unique_norm": 47686,
+    "exact_dup_pct": 0.31,
+    "norm_dup_pct": 0.34,
+    "words": 1658855,
+    "est_bpe_tokens": 3230221,
+    "avg_chars": 222.8,
+    "langs_sample": {
+      "id": 3745,
+      "mixed_or_short": 557,
+      "en": 698
+    },
+    "qa_pct": 53.4,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 3.3,
+    "ai_boilerplate_hits": 166,
+    "val_norm_leak": 0,
+    "val_usr_leak": 127,
+    "top_prefixes": [
+      [
+        "usr apa arti kata",
+        1585
+      ],
+      [
+        "once upon a time",
+        404
+      ],
+      [
+        "usr tulis ulang kalimat",
+        186
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_val.txt",
+    "bytes": 226260,
+    "sha256": "b39792aeaab17151ddfcf1ef4274743a7c087a27868fabf5b854f3e2764105b1",
+    "lines": 976,
+    "nonempty": 976,
+    "unique_exact": 976,
+    "unique_norm": 976,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 36673,
+    "est_bpe_tokens": 68239,
+    "avg_chars": 230.7,
+    "langs_sample": {
+      "en": 319,
+      "id": 569,
+      "mixed_or_short": 88
+    },
+    "qa_pct": 57.4,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 1.8,
+    "ai_boilerplate_hits": 5,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "once upon a time",
+        28
+      ],
+      [
+        "usr apa arti kata",
+        18
+      ],
+      [
+        "usr rewrite the following",
+        5
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_val_en.txt",
+    "bytes": 83435,
+    "sha256": "468efa7bbf904d050199eecbdeafaf64f72bbc775946982ed63a01ce20d9328c",
+    "lines": 320,
+    "nonempty": 320,
+    "unique_exact": 320,
+    "unique_norm": 320,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 15140,
+    "est_bpe_tokens": 25173,
+    "avg_chars": 259.6,
+    "langs_sample": {
+      "en": 314,
+      "mixed_or_short": 6
+    },
+    "qa_pct": 64.4,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 4,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "once upon a time",
+        28
+      ],
+      [
+        "usr rewrite the following",
+        5
+      ],
+      [
+        "once there was a",
+        4
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_val_id_formal.txt",
+    "bytes": 94881,
+    "sha256": "a176b17585cfd6e101d5f243a91d31725097e7a5bdae188397164973e2893374",
+    "lines": 336,
+    "nonempty": 336,
+    "unique_exact": 336,
+    "unique_norm": 336,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 13895,
+    "est_bpe_tokens": 28638,
+    "avg_chars": 281.3,
+    "langs_sample": {
+      "id": 320,
+      "mixed_or_short": 11,
+      "en": 5
+    },
+    "qa_pct": 100.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 1,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "usr ubah kalimat berikut",
+        3
+      ],
+      [
+        "usr buatlah sebuah kalimat",
+        2
+      ],
+      [
+        "usr terima kasih atas",
+        2
+      ]
+    ]
+  },
+  {
+    "path": "data/corpus_val_id_slang.txt",
+    "bytes": 47944,
+    "sha256": "9eccddbd87f9be6248e712ab601ef24a5b067a3b000764ed526bced3e69be52d",
+    "lines": 320,
+    "nonempty": 320,
+    "unique_exact": 320,
+    "unique_norm": 320,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 7638,
+    "est_bpe_tokens": 14428,
+    "avg_chars": 148.8,
+    "langs_sample": {
+      "id": 249,
+      "mixed_or_short": 71
+    },
+    "qa_pct": 5.6,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 5.6,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "usr apa arti kata",
+        18
+      ],
+      [
+        "kentucky ayam goreng di",
+        1
+      ],
+      [
+        "gak usah heran buyg",
+        1
+      ]
+    ]
+  },
+  {
+    "path": "data/external/alpaca_en_4mb.json",
+    "bytes": 4194304,
+    "sha256": "1fde4efa652550e33b76055bce3b04062b0fe51ea9631bd7448ac6147cda5823",
+    "lines": 25725,
+    "nonempty": 25725,
+    "unique_exact": 12325,
+    "unique_norm": 12313,
+    "exact_dup_pct": 52.09,
+    "norm_dup_pct": 52.14,
+    "words": 623155,
+    "est_bpe_tokens": 1213316,
+    "avg_chars": 155.6,
+    "langs_sample": {
+      "mixed_or_short": 2854,
+      "en": 2146
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 52,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "instruction what is the",
+        119
+      ],
+      [
+        "output here is a",
+        92
+      ],
+      [
+        "instruction generate a list",
+        87
+      ]
+    ]
+  },
+  {
+    "path": "data/external/emot_id.csv",
+    "bytes": 674924,
+    "sha256": "51bb4e77d989004d0ca49c158f404d7eda956015a18b805401f7dee9b4d85fc1",
+    "lines": 3524,
+    "nonempty": 3524,
+    "unique_exact": 3518,
+    "unique_norm": 3516,
+    "exact_dup_pct": 0.17,
+    "norm_dup_pct": 0.23,
+    "words": 101772,
+    "est_bpe_tokens": 203447,
+    "avg_chars": 190.5,
+    "langs_sample": {
+      "mixed_or_short": 514,
+      "id": 2944,
+      "en": 66
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "angerusername username username username",
+        17
+      ],
+      [
+        "happyusername username username username",
+        7
+      ],
+      [
+        "fearaku gak salah bila",
+        3
+      ]
+    ]
+  },
+  {
+    "path": "data/external/facqa_id.csv",
+    "bytes": 2073762,
+    "sha256": "cc738d6ec42cfb76eb36899616361c5d789ff8408afc94fbc2cdd102e7ce00cc",
+    "lines": 2496,
+    "nonempty": 2496,
+    "unique_exact": 2494,
+    "unique_norm": 2494,
+    "exact_dup_pct": 0.08,
+    "norm_dup_pct": 0.08,
+    "words": 274172,
+    "est_bpe_tokens": 627656,
+    "avg_chars": 829.8,
+    "langs_sample": {
+      "mixed_or_short": 10,
+      "id": 2486
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "apa nama latin dari",
+        18
+      ],
+      [
+        "berasal dari negara manakah",
+        13
+      ],
+      [
+        "apakah nama latin dari",
+        11
+      ]
+    ]
+  },
+  {
+    "path": "data/external/hoasa_id.csv",
+    "bytes": 381239,
+    "sha256": "752935b62235f1a719c5e526e4ac68b3ba452f84a2a6f911ef20cb855b23546d",
+    "lines": 2284,
+    "nonempty": 2284,
+    "unique_exact": 2284,
+    "unique_norm": 2268,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.7,
+    "words": 42615,
+    "est_bpe_tokens": 114777,
+    "avg_chars": 165.8,
+    "langs_sample": {
+      "mixed_or_short": 675,
+      "id": 1592,
+      "en": 17
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "kamar tidak sesuai dengan",
+        4
+      ],
+      [
+        "ac nya kurang dingin",
+        4
+      ],
+      [
+        "kamar bersih dan nyaman",
+        4
+      ]
+    ]
+  },
+  {
+    "path": "data/external/id_simple_conv.csv",
+    "bytes": 1150,
+    "sha256": "9db8f416374f8087e8c7fb29a1ca40578cc1b70e765ff6927a1503821ee2c292",
+    "lines": 11,
+    "nonempty": 11,
+    "unique_exact": 11,
+    "unique_norm": 11,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 136,
+    "est_bpe_tokens": 342,
+    "avg_chars": 102.5,
+    "langs_sample": {
+      "mixed_or_short": 2,
+      "id": 9
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "instructioninputresponse",
+        1
+      ],
+      [
+        "jelaskan apa itu kecerdasan",
+        1
+      ],
+      [
+        "buat ringkasan singkatai adalah",
+        1
+      ]
+    ]
+  },
+  {
+    "path": "data/external/kamus_alay.csv",
+    "bytes": 3093160,
+    "sha256": "a8323c7bd8002622d7b4eb6232fc9843e91c8301e91cee87905e8609d3c7a8c3",
+    "lines": 15397,
+    "nonempty": 15397,
+    "unique_exact": 13875,
+    "unique_norm": 13855,
+    "exact_dup_pct": 9.89,
+    "norm_dup_pct": 10.01,
+    "words": 429699,
+    "est_bpe_tokens": 930767,
+    "avg_chars": 199.5,
+    "langs_sample": {
+      "en": 98,
+      "mixed_or_short": 2239,
+      "id": 2663
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "gimana cara joinnya dan",
+        41
+      ],
+      [
+        "jd nanti kamu transfer",
+        41
+      ],
+      [
+        "aku mau mba aku",
+        41
+      ]
+    ]
+  },
+  {
+    "path": "data/external/oasst_id.csv",
+    "bytes": 14285300,
+    "sha256": "a3c7b10089727556f3d276e828a05b2c4530ba3cda494f98520ef896b26ff5b6",
+    "lines": 92118,
+    "nonempty": 65596,
+    "unique_exact": 57499,
+    "unique_norm": 56331,
+    "exact_dup_pct": 12.34,
+    "norm_dup_pct": 14.12,
+    "words": 2161104,
+    "est_bpe_tokens": 4275716,
+    "avg_chars": 215.1,
+    "langs_sample": {
+      "mixed_or_short": 1536,
+      "en": 1883,
+      "id": 282
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 212,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "these are just a",
+        115
+      ],
+      [
+        "its important to note",
+        90
+      ],
+      [
+        "it is important to",
+        63
+      ]
+    ]
+  },
+  {
+    "path": "data/external/smsa_id.tsv",
+    "bytes": 2186718,
+    "sha256": "50f38ceed9b31521bf1581e126620532cc9b790712938159a2cdcf6906977a9b",
+    "lines": 11000,
+    "nonempty": 11000,
+    "unique_exact": 10933,
+    "unique_norm": 10931,
+    "exact_dup_pct": 0.61,
+    "norm_dup_pct": 0.63,
+    "words": 373244,
+    "est_bpe_tokens": 659308,
+    "avg_chars": 197.8,
+    "langs_sample": {
+      "id": 4429,
+      "mixed_or_short": 566,
+      "en": 5
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "salah satu tempat makan",
+        13
+      ],
+      [
+        "halo kali ini saya",
+        11
+      ],
+      [
+        "ini adalah salah satu",
+        8
+      ]
+    ]
+  },
+  {
+    "path": "data/external/smsa_val.tsv",
+    "bytes": 246974,
+    "sha256": "6ab41ddc9d58a35086f05ebd2e209c74cb03d87d4f51d6abdfba674eafbefa74",
+    "lines": 1260,
+    "nonempty": 1260,
+    "unique_exact": 1260,
+    "unique_norm": 1260,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 42239,
+    "est_bpe_tokens": 74459,
+    "avg_chars": 195.0,
+    "langs_sample": {
+      "mixed_or_short": 157,
+      "id": 1102,
+      "en": 1
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "di sini saya suka",
+        2
+      ],
+      [
+        "kalau ke bandung jangan",
+        2
+      ],
+      [
+        "makanan nya lumayan enak",
+        2
+      ]
+    ]
+  },
+  {
+    "path": "data/external/tinyshakespeare.txt",
+    "bytes": 1115394,
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "lines": 40000,
+    "nonempty": 32777,
+    "unique_exact": 25721,
+    "unique_norm": 25638,
+    "exact_dup_pct": 21.53,
+    "norm_dup_pct": 21.78,
+    "words": 202651,
+    "est_bpe_tokens": 325876,
+    "avg_chars": 32.8,
+    "langs_sample": {
+      "mixed_or_short": 1730,
+      "en": 2314
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "king richard iii",
+        138
+      ],
+      [
+        "henry bolingbroke",
+        91
+      ],
+      [
+        "third servingman",
+        20
+      ]
+    ]
+  },
+  {
+    "path": "data/external/tinystories_4mb.txt",
+    "bytes": 4194304,
+    "sha256": "79aaa92dddfb5aa14214bb1ab525efd6978111913be12805079c94f4e6561dff",
+    "lines": 31659,
+    "nonempty": 28923,
+    "unique_exact": 23665,
+    "unique_norm": 23658,
+    "exact_dup_pct": 18.18,
+    "norm_dup_pct": 18.2,
+    "words": 810674,
+    "est_bpe_tokens": 1258830,
+    "avg_chars": 143.6,
+    "langs_sample": {
+      "en": 3727,
+      "mixed_or_short": 954
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "once upon a time",
+        3384
+      ],
+      [
+        "once there was a",
+        439
+      ],
+      [
+        "from that day on",
+        164
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_mkb_facts.jsonl",
+    "bytes": 977495,
+    "sha256": "b0dd8f8465a00e046d7940a4a3394b83496ce55ae38b1e557f45676ed044d25f",
+    "lines": 4632,
+    "nonempty": 4632,
+    "unique_exact": 4632,
+    "unique_norm": 4632,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 137824,
+    "est_bpe_tokens": 294773,
+    "avg_chars": 210.0,
+    "langs_sample": {
+      "id": 4554,
+      "mixed_or_short": 71,
+      "en": 7
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 38.9,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 180,
+    "top_prefixes": [
+      [
+        "domain kamus_alay q apa",
+        1800
+      ],
+      [
+        "domain alpaca_id q buatlah",
+        187
+      ],
+      [
+        "domain facqa_id q siapakah",
+        133
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_mkb_facts_v2.jsonl",
+    "bytes": 3900023,
+    "sha256": "23e3a0daaf917f2708b38e7b7982015a6e223599b9da9ed3614cc1c7d7775a8d",
+    "lines": 17512,
+    "nonempty": 17512,
+    "unique_exact": 17512,
+    "unique_norm": 17512,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 559498,
+    "est_bpe_tokens": 1176087,
+    "avg_chars": 221.6,
+    "langs_sample": {
+      "id": 4908,
+      "mixed_or_short": 81,
+      "en": 11
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 22.2,
+    "ai_boilerplate_hits": 34,
+    "val_norm_leak": 0,
+    "val_usr_leak": 410,
+    "top_prefixes": [
+      [
+        "domain kamus_alay q apa",
+        3887
+      ],
+      [
+        "domain alpaca_id q buatlah",
+        867
+      ],
+      [
+        "domain alpaca_id q sebutkan",
+        444
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_mkb_facts_v3.jsonl",
+    "bytes": 8490992,
+    "sha256": "cf7362e681db7356157ee21ae99b22bc9b4160f9dd4d7d27d59b2cfb5557ea0b",
+    "lines": 32403,
+    "nonempty": 32403,
+    "unique_exact": 32403,
+    "unique_norm": 32403,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 1201056,
+    "est_bpe_tokens": 2562110,
+    "avg_chars": 260.9,
+    "langs_sample": {
+      "id": 4908,
+      "mixed_or_short": 81,
+      "en": 11
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 0.0,
+    "synth_math_pct": 0.0,
+    "slang_tmpl_pct": 13.0,
+    "ai_boilerplate_hits": 52,
+    "val_norm_leak": 0,
+    "val_usr_leak": 600,
+    "top_prefixes": [
+      [
+        "domain kamus_alay q apa",
+        4200
+      ],
+      [
+        "domain alpaca_id q buatlah",
+        2209
+      ],
+      [
+        "domain alpaca_id q sebutkan",
+        1095
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_test_v4_holdout.jsonl",
+    "bytes": 2802,
+    "sha256": "ad8a288f68cf1d024255a42063d4b6c9b04dea5bef6a339b9e700b0d049209d4",
+    "lines": 19,
+    "nonempty": 19,
+    "unique_exact": 19,
+    "unique_norm": 19,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 321,
+    "est_bpe_tokens": 843,
+    "avg_chars": 146.5,
+    "langs_sample": {
+      "id": 12,
+      "mixed_or_short": 7
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 0.0,
+    "idk_pct": 21.1,
+    "synth_math_pct": 15.8,
+    "slang_tmpl_pct": 0.0,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "kind math subject relation",
+        4
+      ],
+      [
+        "kind unanswerable subject relation",
+        4
+      ],
+      [
+        "kind causal subject hujan",
+        2
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train.txt",
+    "bytes": 3136610,
+    "sha256": "f88198831c010131e291563d461decc63df3ab3ac6ee696c40e75bcd2dd4bdd8",
+    "lines": 15525,
+    "nonempty": 15525,
+    "unique_exact": 14723,
+    "unique_norm": 14722,
+    "exact_dup_pct": 5.17,
+    "norm_dup_pct": 5.17,
+    "words": 482425,
+    "est_bpe_tokens": 945561,
+    "avg_chars": 201.0,
+    "langs_sample": {
+      "id": 3875,
+      "mixed_or_short": 934,
+      "en": 191
+    },
+    "qa_pct": 83.6,
+    "mem_pct": 71.0,
+    "think_pct": 20.6,
+    "idk_pct": 11.7,
+    "synth_math_pct": 12.4,
+    "slang_tmpl_pct": 20.8,
+    "ai_boilerplate_hits": 3,
+    "val_norm_leak": 113,
+    "val_usr_leak": 268,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        1943
+      ],
+      [
+        "mem mem usr mana",
+        651
+      ],
+      [
+        "mem mem usr jika",
+        631
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train_v2.txt",
+    "bytes": 3467915,
+    "sha256": "1fe444a3ccb397fdbd082f33bf2d12263f6960ab2e64df1f0abd71a5c8783c70",
+    "lines": 18573,
+    "nonempty": 18573,
+    "unique_exact": 17162,
+    "unique_norm": 17151,
+    "exact_dup_pct": 7.6,
+    "norm_dup_pct": 7.66,
+    "words": 535474,
+    "est_bpe_tokens": 1045033,
+    "avg_chars": 185.7,
+    "langs_sample": {
+      "id": 3425,
+      "mixed_or_short": 1400,
+      "en": 175
+    },
+    "qa_pct": 86.3,
+    "mem_pct": 75.8,
+    "think_pct": 33.7,
+    "idk_pct": 9.8,
+    "synth_math_pct": 22.9,
+    "slang_tmpl_pct": 17.4,
+    "ai_boilerplate_hits": 3,
+    "val_norm_leak": 0,
+    "val_usr_leak": 114,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        4284
+      ],
+      [
+        "mem mem usr jika",
+        1399
+      ],
+      [
+        "mem mem usr mana",
+        600
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train_v3.txt",
+    "bytes": 10395833,
+    "sha256": "2db8b28650d727ac227e6ad890cf7b9c08c857ecdca044759496f16ea1de0bab",
+    "lines": 49966,
+    "nonempty": 49966,
+    "unique_exact": 42919,
+    "unique_norm": 42905,
+    "exact_dup_pct": 14.1,
+    "norm_dup_pct": 14.13,
+    "words": 1648898,
+    "est_bpe_tokens": 3133862,
+    "avg_chars": 207.0,
+    "langs_sample": {
+      "id": 3119,
+      "mixed_or_short": 1254,
+      "en": 627
+    },
+    "qa_pct": 92.0,
+    "mem_pct": 85.0,
+    "think_pct": 29.1,
+    "idk_pct": 8.8,
+    "synth_math_pct": 21.1,
+    "slang_tmpl_pct": 11.9,
+    "ai_boilerplate_hits": 81,
+    "val_norm_leak": 0,
+    "val_usr_leak": 876,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        10619
+      ],
+      [
+        "mem mem usr jika",
+        2013
+      ],
+      [
+        "mem mem usr mana",
+        1644
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train_v4.txt",
+    "bytes": 17947717,
+    "sha256": "451b4c2fcfbd2853f3cb1afd5f258e347d611173704f7c97e6d52bff7f101d13",
+    "lines": 76544,
+    "nonempty": 76544,
+    "unique_exact": 61776,
+    "unique_norm": 61765,
+    "exact_dup_pct": 19.29,
+    "norm_dup_pct": 19.31,
+    "words": 2804120,
+    "est_bpe_tokens": 5413315,
+    "avg_chars": 233.4,
+    "langs_sample": {
+      "en": 538,
+      "id": 2926,
+      "mixed_or_short": 1536
+    },
+    "qa_pct": 93.4,
+    "mem_pct": 87.0,
+    "think_pct": 34.7,
+    "idk_pct": 8.9,
+    "synth_math_pct": 26.1,
+    "slang_tmpl_pct": 8.8,
+    "ai_boilerplate_hits": 96,
+    "val_norm_leak": 0,
+    "val_usr_leak": 1203,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        17925
+      ],
+      [
+        "mem mem usr jika",
+        3306
+      ],
+      [
+        "mem mem usr hitung",
+        2234
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train_v4_polish.txt",
+    "bytes": 5605708,
+    "sha256": "1187109a7322b7de74cd181778d9480d8080ca047f6e9f2260cac1aaa6f90b26",
+    "lines": 20855,
+    "nonempty": 20855,
+    "unique_exact": 17666,
+    "unique_norm": 17656,
+    "exact_dup_pct": 15.29,
+    "norm_dup_pct": 15.34,
+    "words": 880735,
+    "est_bpe_tokens": 1691699,
+    "avg_chars": 267.7,
+    "langs_sample": {
+      "id": 3076,
+      "en": 822,
+      "mixed_or_short": 1102
+    },
+    "qa_pct": 93.7,
+    "mem_pct": 88.1,
+    "think_pct": 23.3,
+    "idk_pct": 18.0,
+    "synth_math_pct": 17.4,
+    "slang_tmpl_pct": 11.3,
+    "ai_boilerplate_hits": 43,
+    "val_norm_leak": 0,
+    "val_usr_leak": 423,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        3525
+      ],
+      [
+        "mem mem usr jika",
+        455
+      ],
+      [
+        "mem mem usr mana",
+        454
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_train_v5.txt",
+    "bytes": 9772996,
+    "sha256": "bba4db08c8438d353723e630a999bcdc157931296d6ddfb748b95f64398018d7",
+    "lines": 39120,
+    "nonempty": 39120,
+    "unique_exact": 27268,
+    "unique_norm": 27258,
+    "exact_dup_pct": 30.3,
+    "norm_dup_pct": 30.32,
+    "words": 1522885,
+    "est_bpe_tokens": 2948839,
+    "avg_chars": 248.8,
+    "langs_sample": {
+      "en": 467,
+      "mixed_or_short": 1667,
+      "id": 2866
+    },
+    "qa_pct": 95.8,
+    "mem_pct": 91.8,
+    "think_pct": 44.1,
+    "idk_pct": 12.5,
+    "synth_math_pct": 26.6,
+    "slang_tmpl_pct": 7.1,
+    "ai_boilerplate_hits": 55,
+    "val_norm_leak": 0,
+    "val_usr_leak": 691,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        9627
+      ],
+      [
+        "mem mem usr jika",
+        3234
+      ],
+      [
+        "mem mem usr mana",
+        1979
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_val_grounded.jsonl",
+    "bytes": 42197,
+    "sha256": "c8744081974edafdf16c253e085d2d5133f11fcb486f68dce5c939e6a96c2a08",
+    "lines": 184,
+    "nonempty": 184,
+    "unique_exact": 184,
+    "unique_norm": 184,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 5494,
+    "est_bpe_tokens": 12728,
+    "avg_chars": 228.3,
+    "langs_sample": {
+      "id": 151,
+      "mixed_or_short": 29,
+      "en": 4
+    },
+    "qa_pct": 0.0,
+    "mem_pct": 0.0,
+    "think_pct": 21.7,
+    "idk_pct": 45.7,
+    "synth_math_pct": 11.4,
+    "slang_tmpl_pct": 26.6,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "kind reasoning_cot domain math_logic",
+        40
+      ],
+      [
+        "kind answerable domain kamus_alay",
+        27
+      ],
+      [
+        "kind answerable domain alpaca_id",
+        16
+      ]
+    ]
+  },
+  {
+    "path": "data/rq_val_lm.txt",
+    "bytes": 80657,
+    "sha256": "a6fb0b05a8621b350334649e2d794148034ff4b9c24a48b569a0d492b316fb05",
+    "lines": 350,
+    "nonempty": 350,
+    "unique_exact": 350,
+    "unique_norm": 350,
+    "exact_dup_pct": 0.0,
+    "norm_dup_pct": 0.0,
+    "words": 12754,
+    "est_bpe_tokens": 24327,
+    "avg_chars": 229.4,
+    "langs_sample": {
+      "id": 233,
+      "mixed_or_short": 63,
+      "en": 54
+    },
+    "qa_pct": 82.3,
+    "mem_pct": 57.1,
+    "think_pct": 22.9,
+    "idk_pct": 0.0,
+    "synth_math_pct": 14.6,
+    "slang_tmpl_pct": 14.6,
+    "ai_boilerplate_hits": 0,
+    "val_norm_leak": 0,
+    "val_usr_leak": 0,
+    "top_prefixes": [
+      [
+        "mem mem usr berapa",
+        51
+      ],
+      [
+        "mem mem usr jika",
+        16
+      ],
+      [
+        "mem mem usr mana",
+        13
+      ]
+    ]
+  }
+]

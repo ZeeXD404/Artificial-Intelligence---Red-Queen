@@ -1,0 +1,23 @@
+    {
+      "experiment": "A_old_dataset_with_mkb",
+      "train_path": "data/rq_train_v5.txt",
+      "mkb_scale": 1.0,
+      "params": 652121,
+      "steps": 350,
+      "tokens_run": 63400,
+      "init_val_loss": 5.5678,
+      "final_train_loss": 2.7824,
+      "best_val_loss": 5.0781,
+      "best_books_val_ppl": 160.46,
+      "legacy_val_ppl": 63.02,
+      "grad_norm": 211.815,
+      "train_tok_s": 504.1,
+      "decode_tok_s": 1411.9,
+      "elapsed_s": 125.76,
+      "ckpt_bytes": 2611672,
+      "books_test_f1": 0.0389,
+      "books_by_category": {"Humanities":{"n":12,"f1":0.0282},"Language & Linguistics":{"n":12,"f1":0.0086},"Logic & Reasoning":{"n":12,"f1":0.0419},"Mathematics":{"n":12,"f1":0.0399},"Science":{"n":12,"f1":0.0520},"Technical Knowledge":{"n":12,"f1":0.0630}},
+      "accuracy_pct_per_m_param": 5.97,
+      "edges_per_mb_cmkb": 9.3,
+      "rss_hwm_kb": 82660
+    }

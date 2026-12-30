@@ -411,7 +411,7 @@ export function ChatView() {
         </div>
         <p className="font-mono text-xs text-slate-600">
           {modelKey === 'rq4'
-            ? '3L 3:1 Hybrid + Live Bidirectional CMKB 1024b (FiLM + STE) · 213.3 KiB O(1) state · Eksperimental (1.2K step)'
+            ? `3L 3:1 Hybrid + Live Bidirectional CMKB 1024b (FiLM + STE) · 213.3 KiB O(1) state · Eksperimental (${((status?.totalSteps ?? 2400) / 1000).toFixed(1)}K step)`
             : modelKey === 'rq'
             ? '4L 3:1 Householder DeltaNet + RoPE Win W=256 + Copy-Pointer · 433.6 KiB O(1) RAM'
             : modelKey === 'bpe'
@@ -459,7 +459,7 @@ export function ChatView() {
           </p>
           <p className="mt-0.5 font-mono text-[11px] text-slate-500">
             {modelKey === 'rq4'
-              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.362'} fakta + 37 triple CMKB · ${fmtBytes(status?.mkbIndexBytes ?? 12213317)}`
+              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '1.318'} fakta + 1.759 edge CMKB · ${fmtBytes(status?.mkbIndexBytes ?? 1626318)}`
               : modelKey === 'rq'
               ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.403'} fakta MKB · ${fmtBytes(status?.mkbIndexBytes ?? 4147584)}`
               : modelKey === 'bpe' && status?.trainCorpusBytes
@@ -486,7 +486,7 @@ export function ChatView() {
           </p>
           <p className="mt-0.5 font-mono text-[11px] text-amber-700">
             {modelKey === 'rq4'
-              ? `1.200 step (224K tok) · CMKB holdout 11/11 · LM belum fasih`
+              ? `${(status?.totalSteps ?? 2400).toLocaleString('id-ID')} step (${Math.round((status?.totalTokensSeen ?? 604188) / 1000)}K tok) · CMKB holdout 11/11 · LM belum fasih`
               : modelKey === 'rq' && status?.evalSummary
               ? `MKB trap FP ${(status.evalSummary.mkbTrapFalsePositive * 100).toFixed(0)}% · Halusinasi ${(status.evalSummary.overallHallucRate * 100).toFixed(1)}%`
               : modelKey === 'bpe' && status?.bpb
@@ -527,7 +527,7 @@ export function ChatView() {
                 Checkpoint:{' '}
                 <span className="font-mono">
                   {modelKey === 'rq4'
-                    ? 'red_queen_v4.bin + rq_v4_knowledge.cmkb'
+                    ? 'red_queen_v4.bin + v4_curated_knowledge.cmkb'
                     : modelKey === 'rq'
                     ? 'red_queen_v3.bin'
                     : modelKey === 'bpe'
@@ -555,7 +555,7 @@ export function ChatView() {
                 <p className="text-sm leading-relaxed text-slate-600">
                   {modelKey === 'rq4' ? (
                     <>
-                      <strong>Red Queen v4 (Eksperimental)</strong> mengintegrasikan <strong>CMKB v1 1024-bit aktif</strong> secara dua arah (FiLM + Neural-to-Binary STE + alignment loss) ke inti <strong>652K parameter</strong> (51,7% lebih kecil dari v3, state O(1) 213.3 KiB). Catatan jujur: CMKB sudah berhasil menalar multi-hop, pengecualian (<span className="font-mono">!penguin:bisa:terbang</span>), dan kausalitas, tetapi bobot LM v4 baru dilatih 1.200 step (223.858 token vs 5,54M di v3) sehingga kalimat generatif mentahnya masih undertrained.
+                      <strong>Red Queen v4 (Eksperimental)</strong> mengintegrasikan <strong>CMKB v1 1024-bit kurasi literatur (1,55 MiB)</strong> ke inti <strong>652K parameter</strong> dengan decode inkremental O(1) tepat (<strong>~1.100 tok/s</strong>, state konstan 213,3 KiB). Catatan jujur: CMKB menalar multi-hop & pengecualian (<span className="font-mono">!penguin:bisa:terbang</span>) serta PPL buku turun 130,68 → 65,85 setelah 2.400 step (604.188 token), namun generasi obrolan bebas masih undertrained dibanding skala multi-juta token V3.
                     </>
                   ) : modelKey === 'rq' ? (
                     <>

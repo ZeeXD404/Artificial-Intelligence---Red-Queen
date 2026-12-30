@@ -1,0 +1,630 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/nbAGbEwRiocBhaD9eOZliEOhllU</id>
+  <title>arXiv Query: search_query=cat:cs.AI OR cat:math.LO OR cat:physics.hist-ph&amp;id_list=&amp;start=0&amp;max_results=30</title>
+  <updated>2026-12-30T10:04:13Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.AI+OR+(cat:math.LO+OR+cat:physics.hist-ph)&amp;start=0&amp;max_results=30&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>30</opensearch:itemsPerPage>
+  <opensearch:totalResults>244990</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2001.07592v7</id>
+    <title>Incompleteness for stably consistent formal systems</title>
+    <updated>2022-08-15T16:37:50Z</updated>
+    <link href="https://arxiv.org/abs/2001.07592v7" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2001.07592v7" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We first partly develop a mathematical notion of stable consistency intended to reflect the actual consistency property of human beings. Then we give a generalization of the first and second Gödel incompleteness theorem to stably $1,2$-consistent formal systems. Our argument in particular re-proves the original incompleteness theorems from first principles, using Turing machine language to (computably) construct our "Gödel sentence" directly, in particular we do not use the diagonal lemma, nor any meta-logic, with the proof naturally formalizable in set theory. In practice such a stably consistent formal system could be meant to represent the mathematical output of humanity evolving in time, so that the above gives a formalization of a famous disjunction of Gödel, obstructing computability of intelligence.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-01-21T15:04:15Z</published>
+    <arxiv:comment>This is superseded by arxiv:2208.04752</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Yasha Savelyev</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2012.08298v1</id>
+    <title>Noisy Deductive Reasoning: How Humans Construct Math, and How Math Constructs Universes</title>
+    <updated>2020-10-28T19:43:14Z</updated>
+    <link href="https://arxiv.org/abs/2012.08298v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2012.08298v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a computational model of mathematical reasoning according to which mathematics is a fundamentally stochastic process. That is, on our model, whether or not a given formula is deemed a theorem in some axiomatic system is not a matter of certainty, but is instead governed by a probability distribution. We then show that this framework gives a compelling account of several aspects of mathematical practice. These include: 1) the way in which mathematicians generate research programs, 2) the applicability of Bayesian models of mathematical heuristics, 3) the role of abductive reasoning in mathematics, 4) the way in which multiple proofs of a proposition can strengthen our degree of belief in that proposition, and 5) the nature of the hypothesis that there are multiple formal systems that are isomorphic to physically possible universes. Thus, by embracing a model of mathematics as not perfectly predictable, we generate a new and fruitful perspective on the epistemology and practice of mathematics.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-10-28T19:43:14Z</published>
+    <arxiv:comment>Forthcoming in Undecidability, Uncomputability, and Unpredictability. Springer. Ed. Anthony Aguirre, Zeeya Merali, and David Sloan. (Collection of winning essays from FQXi's 2020 Essay Context)</arxiv:comment>
+    <arxiv:primary_category term="math.LO"/>
+    <author>
+      <name>David H. Wolpert</name>
+    </author>
+    <author>
+      <name>David Kinney</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1901.08467v1</id>
+    <title>The Limits of Morality in Strategic Games</title>
+    <updated>2019-01-22T19:40:46Z</updated>
+    <link href="https://arxiv.org/abs/1901.08467v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1901.08467v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A coalition is blameable for an outcome if the coalition had a strategy to prevent it. It has been previously suggested that the cost of prevention, or the cost of sacrifice, can be used to measure the degree of blameworthiness. The paper adopts this approach and proposes a modal logical system for reasoning about the degree of blameworthiness. The main technical result is a completeness theorem for the proposed system.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-01-22T19:40:46Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:1809.05485</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Rui Cao</name>
+    </author>
+    <author>
+      <name>Pavel Naumov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2303.14338v2</id>
+    <title>From Gödel's Incompleteness Theorem to the completeness of bot beliefs (Extended abstract)</title>
+    <updated>2023-06-20T05:46:17Z</updated>
+    <link href="https://arxiv.org/abs/2303.14338v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2303.14338v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hilbert and Ackermann asked for a method to consistently extend incomplete theories to complete theories. Gödel essentially proved that any theory capable of encoding its own statements and their proofs contains statements that are true but not provable. Hilbert did not accept that Gödel's construction answered his question, and in his late writings and lectures, Gödel agreed that it did not, since theories can be completed incrementally, by adding axioms to prove ever more true statements, as science normally does, with completeness as the vanishing point. This pragmatic view of validity is familiar not only to scientists who conjecture test hypotheses but also to real estate agents and other dealers, who conjure claims, albeit invalid, as necessary to close a deal, confident that they will be able to conjure other claims, albeit invalid, sufficient to make the first claims valid. We study the underlying logical process and describe the trajectories leading to testable but unfalsifiable theories to which bots and other automated learners are likely to converge.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-03-25T03:04:14Z</published>
+    <arxiv:comment>19 pages, 13 figures; version updates: changed one word in the title, expanded Introduction, improved presentation, tidied up some diagrams</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>Lecture Notes in Computer Science, vol 13923, Springer 2023, pp. 33-50</arxiv:journal_ref>
+    <author>
+      <name>Dusko Pavlovic</name>
+    </author>
+    <author>
+      <name>Temra Pavlovic</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-031-39784-4_3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-031-39784-4_3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.16157v2</id>
+    <title>Algebraic, Topological, and Mereological Foundations of Existential Granules</title>
+    <updated>2023-09-22T21:54:13Z</updated>
+    <link href="https://arxiv.org/abs/2308.16157v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.16157v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this research, new concepts of existential granules that determine themselves are invented, and are characterized from algebraic, topological, and mereological perspectives. Existential granules are those that determine themselves initially, and interact with their environment subsequently. Examples of the concept, such as those of granular balls, though inadequately defined, algorithmically established, and insufficiently theorized in earlier works by others, are already used in applications of rough sets and soft computing. It is shown that they fit into multiple theoretical frameworks (axiomatic, adaptive, and others) of granular computing. The characterization is intended for algorithm development, application to classification problems and possible mathematical foundations of generalizations of the approach. Additionally, many open problems are posed and directions provided.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.RA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-30T17:22:11Z</published>
+    <arxiv:comment>15 Pages. Accepted IJCRS 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>A Mani</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.05684v1</id>
+    <title>Knowledge as Fruits of Ignorance: A global Free Energy Principle of our way of thinking</title>
+    <updated>2022-06-12T07:28:05Z</updated>
+    <link href="https://arxiv.org/abs/2206.05684v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.05684v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this second article, we show a simple use of the Ignorance as defined in "Jaynes &amp; Shannon's Constrained Ignorance and Surprise". By giving an example about the journey of a person, we believe to show some simple, obvious but mathematically encoded philosophical implications about how we could think, learn and memorize. In this basic model we will separate how we learn from Ignorance, and how we anticipate the world using Bayes formula, both should however be more entangled to best reflect reality. In fact, as we have seen after achieving this work, applying Ignorance on the system constituting a person finally turns out to be the global approach of its local counterpart on systems like neurons, cells and other complex probabilistic systems, described using the free energy principle, a much more complex and detailed approach. The aim of this article is therefore to show, as seen from a person, another aspect of the application of the free energy principle which represents the constrained Shannon's entropy, and leads to Bayes'formula. We show that, using only ignorance as a single quantity, and its minimization as the main process, we can take into account his understandings, assertions, doubts and assumptions about how he perceives the world, by describing them mathematically.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.bio-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-12T07:28:05Z</published>
+    <arxiv:comment>More about information theory applied to philosophy. However, as for the Free energy principle, the application of this is large and could be applied in any field requiring probabilities</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Cailleteau Thomas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.04422v2</id>
+    <title>Truth Set Algebra: A New Way to Prove Undefinability</title>
+    <updated>2023-07-01T20:15:25Z</updated>
+    <link href="https://arxiv.org/abs/2208.04422v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.04422v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The article proposes a new technique for proving the undefinability of logical connectives through each other and illustrates the technique with several examples. Some of the obtained results are new proofs of the existing theorems, others are original to this work.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-08T21:20:03Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sophia Knight</name>
+    </author>
+    <author>
+      <name>Pavel Naumov</name>
+    </author>
+    <author>
+      <name>Qi Shi</name>
+    </author>
+    <author>
+      <name>Vigasan Suntharraj</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.13082v1</id>
+    <title>Static Knowledge vs. Dynamic Argumentation: A Dual Theory Based on Kripke Semantics</title>
+    <updated>2022-09-27T00:16:05Z</updated>
+    <link href="https://arxiv.org/abs/2209.13082v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.13082v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper establishes a dual theory about knowledge and argumentation. Our idea is rooted at both epistemic logic and argumentation theory, and we aim to merge these two fields, not just in a superficial way but to thoroughly disclose the intrinsic relevance between knowledge and argumentation. Specifically, we define epistemic Kripke models and argument Kripke models as a dual pair, and then work out a two-way generation method between these two types of Kripke models. Such generation is rigorously justified by a duality theorem on modal formulae's invariance. We also provide realistic examples to demonstrate our generation, through which our framework's practical utility gets strongly advocated. We finally propose a philosophical thesis that knowledge is essentially dynamic, and we draw certain connection to Maxwell's demon as well as the well-known proverb "knowledge is power".</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-27T00:16:05Z</published>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Xinyu Wang</name>
+    </author>
+    <author>
+      <name>Momoka Fujieda</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.14934v1</id>
+    <title>Sciama's argument on life in a random universe: Distinguishing apples from oranges</title>
+    <updated>2023-06-26T11:46:51Z</updated>
+    <link href="https://arxiv.org/abs/2306.14934v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.14934v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dennis Sciama argued that the existence of life depended on many quantities, the fundamental constants, so in a random universe life should be highly unlikely. However, without full knowledge of these constants, his argument implies a universe that would appear to be `intelligently designed.'</summary>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-26T11:46:51Z</published>
+    <arxiv:comment>Publication in Nature Astronomy (2023). arXiv admin note: substantial text overlap with arXiv:2109.10241</arxiv:comment>
+    <arxiv:primary_category term="physics.hist-ph"/>
+    <author>
+      <name>Zhi-Wei Wang</name>
+    </author>
+    <author>
+      <name>Samuel L. Braunstein</name>
+    </author>
+    <arxiv:doi>10.1038/s41550-023-02014-9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41550-023-02014-9" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.15382v1</id>
+    <title>Theorem Proving in Dependently-Typed Higher-Order Logic -- Extended Preprint</title>
+    <updated>2023-05-24T17:40:54Z</updated>
+    <link href="https://arxiv.org/abs/2305.15382v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.15382v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Higher-order logic HOL offers a very simple syntax and semantics for representing and reasoning about typed data structures. But its type system lacks advanced features where types may depend on terms. Dependent type theory offers such a rich type system, but has rather substantial conceptual differences to HOL, as well as comparatively poor proof automation support. We introduce a dependently-typed extension DHOL of HOL that retains the style and conceptual framework of HOL. Moreover, we build a translation from DHOL to HOL and implement it as a preprocessor to a HOL theorem prover, thereby obtaining a theorem prover for DHOL.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.FL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-24T17:40:54Z</published>
+    <arxiv:comment>72 pages, The 29th International Conference on Automated Deduction (CADE-29), July 1-5, 2023, Rome, Italy</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Colin Rothgang</name>
+    </author>
+    <author>
+      <name>Florian Rabe</name>
+    </author>
+    <author>
+      <name>Christoph Benzmüller</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.02749v1</id>
+    <title>Automating Reasoning with Standpoint Logic via Nested Sequents</title>
+    <updated>2022-05-05T16:27:57Z</updated>
+    <link href="https://arxiv.org/abs/2205.02749v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.02749v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Standpoint logic is a recently proposed formalism in the context of knowledge integration, which advocates a multi-perspective approach permitting reasoning with a selection of diverse and possibly conflicting standpoints rather than forcing their unification. In this paper, we introduce nested sequent calculi for propositional standpoint logics--proof systems that manipulate trees whose nodes are multisets of formulae--and show how to automate standpoint reasoning by means of non-deterministic proof-search algorithms. To obtain worst-case complexity-optimal proof-search, we introduce a novel technique in the context of nested sequents, referred to as "coloring," which consists of taking a formula as input, guessing a certain coloring of its subformulae, and then running proof-search in a nested sequent calculus on the colored input. Our technique lets us decide the validity of standpoint formulae in CoNP since proof-search only produces a partial proof relative to each permitted coloring of the input. We show how all partial proofs can be fused together to construct a complete proof when the input is valid, and how certain partial proofs can be transformed into a counter-model when the input is invalid. These "certificates" (i.e. proofs and counter-models) serve as explanations of the (in)validity of the input.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-05T16:27:57Z</published>
+    <arxiv:comment>Accepted to KR 2022: https://kr2022.cs.tu-dortmund.de/</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Tim S. Lyon</name>
+    </author>
+    <author>
+      <name>Lucía Gómez Álvarez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.09020v1</id>
+    <title>Uniform and Modular Sequent Systems for Description Logics</title>
+    <updated>2022-06-17T21:32:27Z</updated>
+    <link href="https://arxiv.org/abs/2206.09020v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.09020v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce a framework that allows for the construction of sequent systems for expressive description logics extending ALC. Our framework not only covers a wide array of common description logics, but also allows for sequent systems to be obtained for extensions of description logics with special formulae that we call "role relational axioms." All sequent systems are sound, complete, and possess favorable properties such as height-preserving admissibility of common structural rules and height-preserving invertibility of rules.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-17T21:32:27Z</published>
+    <arxiv:comment>Accepted to the 35th International Workshop on Description Logics (DL 2022). Appended version</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Tim Lyon</name>
+    </author>
+    <author>
+      <name>Jonas Karge</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1106.3862v1</id>
+    <title>On Kinds of Indiscernibility in Logic and Metaphysics</title>
+    <updated>2011-06-20T10:56:24Z</updated>
+    <link href="https://arxiv.org/abs/1106.3862v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1106.3862v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using the Hilbert-Bernays account as a spring-board, we first define four ways in which two objects can be discerned from one another, using the non-logical vocabulary of the language concerned. (These definitions are based on definitions made by Quine and Saunders.) Because of our use of the Hilbert-Bernays account, these definitions are in terms of the syntax of the language. But we also relate our definitions to the idea of permutations on the domain of quantification, and their being symmetries. These relations turn out to be subtle---some natural conjectures about them are false. We will see in particular that the idea of symmetry meshes with a species of indiscernibility that we will call `absolute indiscernibility'. We then report all the logical implications between our four kinds of discernibility. We use these four kinds as a resource for stating four metaphysical theses about identity. Three of these theses articulate two traditional philosophical themes: viz. the principle of the identity of indiscernibles (which will come in two versions), and haecceitism. The fourth is recent. Its most notable feature is that it makes diversity (i.e. non-identity) weaker than what we will call individuality (being an individual): two objects can be distinct but not individuals. For this reason, it has been advocated both for quantum particles and for spacetime points. Finally, we locate this fourth metaphysical thesis in a broader position, which we call structuralism. We conclude with a discussion of the semantics suitable for a structuralist, with particular reference to physical theories as well as elementary model theory.</summary>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2011-06-20T10:56:24Z</published>
+    <arxiv:comment>55 pages, 21 figures. Forthcoming, after an Appendectomy, in the British Journal for the Philosophy of Science</arxiv:comment>
+    <arxiv:primary_category term="physics.hist-ph"/>
+    <author>
+      <name>Adam Caulton</name>
+    </author>
+    <author>
+      <name>Jeremy Butterfield</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1201.5346v1</id>
+    <title>Tableau-based decision procedure for the multi-agent epistemic logic with all coalitional operators for common and distributed knowledge</title>
+    <updated>2012-01-25T19:18:00Z</updated>
+    <link href="https://arxiv.org/abs/1201.5346v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1201.5346v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a conceptually clear, intuitive, and feasible decision procedure for testing satisfiability in the full multi-agent epistemic logic CMAEL(CD) with operators for common and distributed knowledge for all coalitions of agents mentioned in the language. To that end, we introduce Hintikka structures for CMAEL(CD) and prove that satisfiability in such structures is equivalent to satisfiability in standard models. Using that result, we design an incremental tableau-building procedure that eventually constructs a satisfying Hintikka structure for every satisfiable input set of formulae of CMAEL(CD) and closes for every unsatisfiable input set of formulae.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-01-25T19:18:00Z</published>
+    <arxiv:comment>Substantially extended and corrected version of arXiv:0902.2125. To appear in: Logic Journal of the IGPL, special issue on Formal Aspects of Multi-Agent Systems</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Mai Ajspur</name>
+    </author>
+    <author>
+      <name>Valentin Goranko</name>
+    </author>
+    <author>
+      <name>Dmitry Shkatov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1206.1926v1</id>
+    <title>The hardest logic puzzle ever becomes even tougher</title>
+    <updated>2012-06-09T10:22:48Z</updated>
+    <link href="https://arxiv.org/abs/1206.1926v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1206.1926v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>"The hardest logic puzzle ever" presented by George Boolos became a target for philosophers and logicians who tried to modify it and make it even tougher. I propose further modification of the original puzzle where part of the available information is eliminated but the solution is still possible. The solution also gives interesting ideas on logic behind discovery of unknown language.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-06-09T10:22:48Z</published>
+    <arxiv:primary_category term="math.LO"/>
+    <author>
+      <name>Nikolay Novozhilov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1805.10672v4</id>
+    <title>A note on belief structures and S-approximation spaces</title>
+    <updated>2020-03-28T12:31:41Z</updated>
+    <link href="https://arxiv.org/abs/1805.10672v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.10672v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study relations between evidence theory and S-approximation spaces. Both theories have their roots in the analysis of Dempster's multivalued mappings and lower and upper probabilities and have close relations to rough sets. We show that an S-approximation space, satisfying a monotonicity condition, can induce a natural belief structure which is a fundamental block in evidence theory. We also demonstrate that one can induce a natural belief structure on one set, given a belief structure on another set if those sets are related by a partial monotone S-approximation space.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-27T18:14:01Z</published>
+    <arxiv:comment>12 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>Iranian Journal of Mathematical Sciences and Informatics (IJMSI). 2020; 15 (2):117-128</arxiv:journal_ref>
+    <author>
+      <name>Ali Shakiba</name>
+    </author>
+    <author>
+      <name>Amir Kafshdar Goharshady</name>
+    </author>
+    <author>
+      <name>MohammadReza Hooshmandasl</name>
+    </author>
+    <author>
+      <name>Mohsen Alambardar Meybodi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1910.06624v1</id>
+    <title>Probability Logic</title>
+    <updated>2019-10-15T10:01:51Z</updated>
+    <link href="https://arxiv.org/abs/1910.06624v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1910.06624v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This chapter presents probability logic as a rationality framework for human reasoning under uncertainty. Selected formal-normative aspects of probability logic are discussed in the light of experimental evidence. Specifically, probability logic is characterized as a generalization of bivalent truth-functional propositional logic (short "logic"), as being connexive, and as being nonmonotonic. The chapter discusses selected argument forms and associated uncertainty propagation rules. Throughout the chapter, the descriptive validity of probability logic is compared to logic, which was used as the gold standard of reference for assessing the rationality of human reasoning in the 20th century.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-10-15T10:01:51Z</published>
+    <arxiv:comment>16 pages, handbook chapter contribution</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Niki Pfeifer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1908.11360v4</id>
+    <title>Automating Agential Reasoning: Proof-Calculi and Syntactic Decidability for STIT Logics</title>
+    <updated>2020-02-15T08:29:26Z</updated>
+    <link href="https://arxiv.org/abs/1908.11360v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1908.11360v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work provides proof-search algorithms and automated counter-model extraction for a class of STIT logics. With this, we answer an open problem concerning syntactic decision procedures and cut-free calculi for STIT logics. A new class of cut-free complete labelled sequent calculi G3LdmL^m_n, for multi-agent STIT with at most n-many choices, is introduced. We refine the calculi G3LdmL^m_n through the use of propagation rules and demonstrate the admissibility of their structural rules, resulting in auxiliary calculi Ldm^m_nL. In the single-agent case, we show that the refined calculi Ldm^m_nL derive theorems within a restricted class of (forestlike) sequents, allowing us to provide proof-search algorithms that decide single-agent STIT logics. We prove that the proof-search algorithms are correct and terminate.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-08-29T17:33:37Z</published>
+    <arxiv:comment>Included version of the paper "Automating Agential Reasoning: Proof-Calculi and Syntactic Decidability for STIT Logics", accepted to the 22nd International Conference on Principles and Practice of Multi-Agent Systems (PRIMA 2019)</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Tim Lyon</name>
+    </author>
+    <author>
+      <name>Kees van Berkel</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-030-33792-6_13</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-030-33792-6_13" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1906.10177v1</id>
+    <title>Refuting Strong AI: Why Consciousness Cannot Be Algorithmic</title>
+    <updated>2019-06-11T16:16:25Z</updated>
+    <link href="https://arxiv.org/abs/1906.10177v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.10177v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While physicalism requires only that a conscious state depends entirely on an underlying physical state, it is often assumed that consciousness is algorithmic and that conscious states can be copied, such as by copying or digitizing the human brain. In an effort to further elucidate the physical nature of consciousness, I challenge these assumptions and attempt to prove the Single Stream of Consciousness Theorem (SSCT): that a conscious entity cannot experience more than one stream of consciousness from a given conscious state. Assuming only that consciousness is a purely physical phenomenon, it is shown that both Special Relativity and Multiverse theory independently imply SSCT and that the Many Worlds Interpretation of quantum mechanics is inadequate to counter it. Then, SSCT is shown to be incompatible with Strong Artificial Intelligence, implying that consciousness cannot be created or simulated by a computer. Finally, SSCT is shown to imply that a conscious state cannot be physically reset to an earlier conscious state nor can it be duplicated by any physical means. The profound but counterintuitive implications of these conclusions are briefly discussed.</summary>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-11T16:16:25Z</published>
+    <arxiv:primary_category term="physics.hist-ph"/>
+    <author>
+      <name>Andrew Knight</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.06148v1</id>
+    <title>A Logic for Conditional Local Strategic Reasoning</title>
+    <updated>2021-02-11T17:45:36Z</updated>
+    <link href="https://arxiv.org/abs/2102.06148v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.06148v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider systems of rational agents who act and interact in pursuit of their individual and collective objectives. We study and formalise the reasoning of an agent, or of an external observer, about the expected choices of action of the other agents based on their objectives, in order to assess the reasoner's ability, or expectation, to achieve their own objective.
+  To formalize such reasoning we extend Pauly's Coalition Logic with three new modal operators of conditional strategic reasoning, thus introducing the Logic for Local Conditional Strategic Reasoning ConStR. We provide formal semantics for the new conditional strategic operators in concurrent game models, introduce the matching notion of bisimulation for each of them, prove bisimulation invariance and Hennessy-Milner property for each of them, and discuss and compare briefly their expressiveness. Finally, we also propose systems of axioms for each of the basic operators of ConStR and for the full logic.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-11T17:45:36Z</published>
+    <arxiv:comment>21 pages, to appear in the LORI'2019 special issue of the Journal of Logic, Language and Information</arxiv:comment>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Valentin Goranko</name>
+    </author>
+    <author>
+      <name>Fengkui Ju</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.10050v1</id>
+    <title>The Arc of the Data Scientific Universe</title>
+    <updated>2021-02-06T13:29:58Z</updated>
+    <link href="https://arxiv.org/abs/2102.10050v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.10050v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper I explore the scaffolding of normative assumptions that supports Sabina Leonelli's implicit appeal to the values of epistemic integrity and the global public good that conjointly animate the ethos of responsible and sustainable data work in the context of COVID-19. Drawing primarily on the writings of sociologist Robert K. Merton, the thinkers of the Vienna Circle, and Charles Sanders Peirce, I make some of these assumptions explicit by telling a longer story about the evolution of social thinking about the normative structure of science from Merton's articulation of his well-known norms (those of universalism, communism, organized skepticism, and disinterestedness) to the present. I show that while Merton's norms and his intertwinement of these with the underlying mechanisms of democratic order provide us with an especially good starting point to explore and clarify the commitments and values of science, Leonelli's broader, more context-responsive, and more holistic vision of the epistemic integrity of data scientific understanding, and her discernment of the global and biospheric scope of its moral-practical reach, move beyond Merton's schema in ways that effectively draw upon important critiques. Stepping past Merton, I argue that a combination of situated universalism, methodological pluralism, strong objectivity, and unbounded communalism must guide the responsible and sustainable data work of the future.</summary>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-06T13:29:58Z</published>
+    <arxiv:comment>43 pages</arxiv:comment>
+    <arxiv:primary_category term="physics.hist-ph"/>
+    <arxiv:journal_ref>Harvard Data Science Review (Winter 2021)</arxiv:journal_ref>
+    <author>
+      <name>David Leslie</name>
+    </author>
+    <arxiv:doi>10.1162/99608f92.938a18d7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1162/99608f92.938a18d7" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.08777v3</id>
+    <title>An asymptotic analysis of probabilistic logic programming, with implications for expressing projective families of distributions</title>
+    <updated>2021-08-18T21:17:45Z</updated>
+    <link href="https://arxiv.org/abs/2102.08777v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.08777v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Probabilistic logic programming is a major part of statistical relational artificial intelligence, where approaches from logic and probability are brought together to reason about and learn from relational domains in a setting of uncertainty. However, the behaviour of statistical relational representations across variable domain sizes is complex, and scaling inference and learning to large domains remains a significant challenge. In recent years, connections have emerged between domain size dependence, lifted inference and learning from sampled subpopulations. The asymptotic behaviour of statistical relational representations has come under scrutiny, and projectivity was investigated as the strongest form of domain-size dependence, in which query marginals are completely independent of the domain size.
+  In this contribution we show that every probabilistic logic program under the distribution semantics is asymptotically equivalent to an acyclic probabilistic logic program consisting only of determinate clauses over probabilistic facts. We conclude that every probabilistic logic program inducing a projective family of distributions is in fact everywhere equivalent to a program from this fragment, and we investigate the consequences for the projective families of distributions expressible by probabilistic logic programs.
+  To facilitate the application of classical results from finite model theory, we introduce the abstract distribution semantics, defined as an arbitrary logical theory over probabilistic facts. This bridges the gap to the distribution semantics underlying probabilistic logic programming. In this representation, determinate logic programs correspond to quantifier-free theories, making asymptotic quantifier elimination results available for the setting of probabilistic logic programming.
+  This paper is under consideration for acceptance in TPLP.</summary>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.PL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-17T14:07:16Z</published>
+    <arxiv:comment>Paper presented at the 37th International Conference on Logic Programming (ICLP 2021), 15 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LO"/>
+    <author>
+      <name>Felix Weitkämper</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.02287v1</id>
+    <title>Preferential Structures for Comparative Probabilistic Reasoning</title>
+    <updated>2021-04-06T05:00:20Z</updated>
+    <link href="https://arxiv.org/abs/2104.02287v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.02287v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Qualitative and quantitative approaches to reasoning about uncertainty can lead to different logical systems for formalizing such reasoning, even when the language for expressing uncertainty is the same. In the case of reasoning about relative likelihood, with statements of the form $\varphi\succsimψ$ expressing that $\varphi$ is at least as likely as $ψ$, a standard qualitative approach using preordered preferential structures yields a dramatically different logical system than a quantitative approach using probability measures. In fact, the standard preferential approach validates principles of reasoning that are incorrect from a probabilistic point of view. However, in this paper we show that a natural modification of the preferential approach yields exactly the same logical system as a probabilistic approach--not using single probability measures, but rather sets of probability measures. Thus, the same preferential structures used in the study of non-monotonic logics and belief revision may be used in the study of comparative probabilistic reasoning based on imprecise probabilities.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-06T05:00:20Z</published>
+    <arxiv:comment>Postprint of AAAI 2017 paper, corrected to include a distinguished set of states in Definitions 2-3 and 5 (resp. before Theorem 3) to match the appropriate special case of the semantics of Holliday and Icard 2013 (resp. van der Hoek 1996)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>AAAI Conference on Artificial Intelligence, 2017, pp. 1135-1141</arxiv:journal_ref>
+    <author>
+      <name>Matthew Harrison-Trainor</name>
+    </author>
+    <author>
+      <name>Wesley H. Holliday</name>
+    </author>
+    <author>
+      <name>Thomas F. Icard</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.00008v1</id>
+    <title>Why is AI hard and Physics simple?</title>
+    <updated>2021-03-31T18:00:01Z</updated>
+    <link href="https://arxiv.org/abs/2104.00008v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.00008v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We discuss why AI is hard and why physics is simple. We discuss how physical intuition and the approach of theoretical physics can be brought to bear on the field of artificial intelligence and specifically machine learning. We suggest that the underlying project of machine learning and the underlying project of physics are strongly coupled through the principle of sparsity, and we call upon theoretical physicists to work on AI as physicists. As a first step in that direction, we discuss an upcoming book on the principles of deep learning theory that attempts to realize this approach.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-03-31T18:00:01Z</published>
+    <arxiv:comment>written for a special issue of Machine Learning: Science and Technology as an invited perspective piece</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Daniel A. Roberts</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2103.13332v3</id>
+    <title>Truth and Subjunctive Theories of Knowledge: No Luck?</title>
+    <updated>2021-04-01T16:29:24Z</updated>
+    <link href="https://arxiv.org/abs/2103.13332v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2103.13332v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The paper explores applications of Kripke's theory of truth to semantics for anti-luck epistemology, that is, to subjunctive theories of knowledge. Subjunctive theories put forward modal or subjunctive conditions to rule out knowledge by mere luck as to be found in Gettier-style counterexamples to the analysis of knowledge as justified true belief. Because of the subjunctive nature of these conditions the resulting semantics turns out to be non-monotone, even if it is based on non-classical evaluation schemes such as strong Kleene or FDE. This blocks the usual road to fixed-point results for Kripke's theory of truth within these semantics and consequently the paper is predominantly an exploration of fixed point results for Kripke's theory of truth within non-monotone semantics. Using the theory of quasi-inductive definitions we show that in case of the subjunctive theories of knowledge the so-called Kripke jump will have fixed points despite the non-monotonicity of the semantics: Kripke's theory of truth can be successfully applied in the framework of subjunctive theories of knowledge.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-03-24T16:40:42Z</published>
+    <arxiv:comment>The notion of stabilizing ordinal is not well-defined, i.e., Definition 14 is flawed. As a consequence the results presented in the paper are either incorrect or remain unproved</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Johannes Stern</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.10098v1</id>
+    <title>The Slodderwetenschap (Sloppy Science) of Stochastic Parrots -- A Plea for Science to NOT take the Route Advocated by Gebru and Bender</title>
+    <updated>2021-01-11T19:55:09Z</updated>
+    <link href="https://arxiv.org/abs/2101.10098v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.10098v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This article is a position paper written in reaction to the now-infamous paper titled "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" by Timnit Gebru, Emily Bender, and others who were, as of the date of this writing, still unnamed. I find the ethics of the Parrot Paper lacking, and in that lack, I worry about the direction in which computer science, machine learning, and artificial intelligence are heading. At best, I would describe the argumentation and evidentiary practices embodied in the Parrot Paper as Slodderwetenschap (Dutch for Sloppy Science) -- a word which the academic world last widely used in conjunction with the Diederik Stapel affair in psychology [2]. What is missing in the Parrot Paper are three critical elements: 1) acknowledgment that it is a position paper/advocacy piece rather than research, 2) explicit articulation of the critical presuppositions, and 3) explicit consideration of cost/benefit trade-offs rather than a mere recitation of potential "harms" as if benefits did not matter. To leave out these three elements is not good practice for either science or research.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-11T19:55:09Z</published>
+    <arxiv:primary_category term="cs.CY"/>
+    <author>
+      <name>Michael Lissack</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1309.4927v2</id>
+    <title>A finite axiomatization of conditional independence and inclusion dependencies</title>
+    <updated>2013-09-20T07:58:30Z</updated>
+    <link href="https://arxiv.org/abs/1309.4927v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1309.4927v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a complete finite axiomatization of the unrestricted implication problem for inclusion and conditional independence atoms in the context of dependence logic. For databases, our result implies a finite axiomatization of the unrestricted implication problem for inclusion, functional, and embedded multivalued dependencies in the unirelational case.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-09-19T10:59:05Z</published>
+    <arxiv:primary_category term="math.LO"/>
+    <author>
+      <name>Miika Hannula</name>
+    </author>
+    <author>
+      <name>Juha Kontinen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1212.4799v2</id>
+    <title>Towards common-sense reasoning via conditional simulation: legacies of Turing in Artificial Intelligence</title>
+    <updated>2013-10-09T15:13:44Z</updated>
+    <link href="https://arxiv.org/abs/1212.4799v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1212.4799v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The problem of replicating the flexibility of human common-sense reasoning has captured the imagination of computer scientists since the early days of Alan Turing's foundational work on computation and the philosophy of artificial intelligence. In the intervening years, the idea of cognition as computation has emerged as a fundamental tenet of Artificial Intelligence (AI) and cognitive science. But what kind of computation is cognition?
+  We describe a computational formalism centered around a probabilistic Turing machine called QUERY, which captures the operation of probabilistic conditioning via conditional simulation. Through several examples and analyses, we demonstrate how the QUERY abstraction can be used to cast common-sense reasoning as probabilistic inference in a statistical model of our observations and the uncertain structure of the world that generated that experience. This formulation is a recent synthesis of several research programs in AI and cognitive science, but it also represents a surprising convergence of several of Turing's pioneering insights in AI, the foundations of computation, and statistics.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-12-19T19:20:57Z</published>
+    <arxiv:comment>51 pages, 6 figures, 1 table. Slight typographical fixes</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>Turing's Legacy: Developments from Turing's Ideas in Logic, ed. Rod Downey, ASL Lecture Notes in Logic 42, Cambridge University Press, 2014</arxiv:journal_ref>
+    <author>
+      <name>Cameron E. Freer</name>
+    </author>
+    <author>
+      <name>Daniel M. Roy</name>
+    </author>
+    <author>
+      <name>Joshua B. Tenenbaum</name>
+    </author>
+    <arxiv:doi>10.1017/CBO9781107338579.007</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1017/CBO9781107338579.007" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1202.0255v2</id>
+    <title>Reasoning about Unreliable Actions</title>
+    <updated>2012-05-03T13:24:56Z</updated>
+    <link href="https://arxiv.org/abs/1202.0255v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1202.0255v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We analyse the philosopher Davidson's semantics of actions, using a strongly typed logic with contexts given by sets of partial equations between the outcomes of actions. This provides a perspicuous and elegant treatment of reasoning about action, analogous to Reiter's work on artificial intelligence. We define a sequent calculus for this logic, prove cut elimination, and give a semantics based on fibrations over partial cartesian categories: we give a structure theory for such fibrations. The existence of lax comma objects is necessary for the proof of cut elimination, and we give conditions on the domain fibration of a partial cartesian category for such comma objects to exist.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-02-01T19:40:18Z</published>
+    <arxiv:primary_category term="math.LO"/>
+    <author>
+      <name>Graham White</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1506.04675v1</id>
+    <title>Morita Equivalence</title>
+    <updated>2015-06-15T17:13:01Z</updated>
+    <link href="https://arxiv.org/abs/1506.04675v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1506.04675v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Logicians and philosophers of science have proposed various formal criteria for theoretical equivalence. In this paper, we examine two such proposals: definitional equivalence and categorical equivalence. In order to show precisely how these two well-known criteria are related to one another, we investigate an intermediate criterion called Morita equivalence.</summary>
+    <category term="math.LO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.hist-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-06-15T17:13:01Z</published>
+    <arxiv:comment>30 pages</arxiv:comment>
+    <arxiv:primary_category term="math.LO"/>
+    <arxiv:journal_ref>The Review of Symbolic Logic 9 (2016) 556-582</arxiv:journal_ref>
+    <author>
+      <name>Thomas William Barrett</name>
+    </author>
+    <author>
+      <name>Hans Halvorson</name>
+    </author>
+    <arxiv:doi>10.1017/S1755020316000186</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1017/S1755020316000186" title="doi"/>
+  </entry>
+</feed>

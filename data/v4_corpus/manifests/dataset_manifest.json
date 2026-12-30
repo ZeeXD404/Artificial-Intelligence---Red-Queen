@@ -1,0 +1,45 @@
+{
+  "name": "Red Queen V4 Master Literature & Knowledge Corpus",
+  "created_at": "2026-12-30",
+  "seed": 20261230,
+  "total_verified_sources": 136,
+  "total_quarantined_sources": 4,
+  "total_kept_chunks": 28982,
+  "total_quarantined_chunks": 1506,
+  "total_estimated_bpe_tokens": 3981191,
+  "by_category_chunks": {
+    "Mathematics": 1606,
+    "Science": 5957,
+    "Logic & Reasoning": 6428,
+    "Humanities": 11714,
+    "Language & Linguistics": 738,
+    "Technical Knowledge": 2539
+  },
+  "by_category_est_tokens": {
+    "Mathematics": 219420,
+    "Science": 820980,
+    "Logic & Reasoning": 890374,
+    "Humanities": 1605806,
+    "Language & Linguistics": 103965,
+    "Technical Knowledge": 340646
+  },
+  "by_language_chunks": {
+    "en": 26111,
+    "id": 2871
+  },
+  "by_language_est_tokens": {
+    "en": 3595452,
+    "id": 385739
+  },
+  "by_format_sources": {
+    "epub": 2,
+    "txt": 13,
+    "html": 1,
+    "mediawiki_extract": 89,
+    "xml_atom": 30,
+    "pdf": 1
+  },
+  "cmkb_extracted_triples_train_safe": 1731,
+  "cmkb_extracted_facts_train_safe": 21405,
+  "elapsed_s": 56.27
+}

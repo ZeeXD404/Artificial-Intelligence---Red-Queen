@@ -1,6 +1,15 @@
 import { useState } from 'react';
 
 type DocKey =
+  | 'v4_ds_bench'
+  | 'v4_ds_audit'
+  | 'v4_ds_sources'
+  | 'v4_ds_arch'
+  | 'v4_ds_pipeline'
+  | 'v4_ds_quality'
+  | 'v4_ds_stats'
+  | 'v4_ds_cmkb'
+  | 'v4_ds_regression'
   | 'v4_arch'
   | 'v4_mkb'
   | 'v4_train'
@@ -15,7 +24,7 @@ type DocKey =
   | 'roadmap';
 
 export function DocsView({ docs }: { docs: Record<string, string> | null }) {
-  const [tab, setTab] = useState<DocKey>('v4_arch');
+  const [tab, setTab] = useState<DocKey>('v4_ds_bench');
 
   if (!docs) {
     return (
@@ -26,6 +35,15 @@ export function DocsView({ docs }: { docs: Record<string, string> | null }) {
   }
 
   const tabs: Array<{ id: DocKey; label: string; path: string }> = [
+    { id: 'v4_ds_bench', label: 'Dataset Benchmark', path: 'docs/V4_DATASET_BENCHMARK.md' },
+    { id: 'v4_ds_audit', label: 'Audit Dataset', path: 'docs/V4_DATASET_AUDIT.md' },
+    { id: 'v4_ds_sources', label: 'Sumber Legal', path: 'docs/V4_DATASET_SOURCES.md' },
+    { id: 'v4_ds_arch', label: 'Arsitektur Dataset', path: 'docs/V4_DATASET_ARCHITECTURE.md' },
+    { id: 'v4_ds_pipeline', label: 'Pipeline QC', path: 'docs/V4_DATASET_PIPELINE.md' },
+    { id: 'v4_ds_quality', label: 'Kualitas & Karantina', path: 'docs/V4_DATASET_QUALITY_REPORT.md' },
+    { id: 'v4_ds_stats', label: 'Statistik Korpus', path: 'docs/V4_DATASET_STATISTICS.md' },
+    { id: 'v4_ds_cmkb', label: 'Ingesti CMKB', path: 'docs/V4_MKB_KNOWLEDGE_INGESTION.md' },
+    { id: 'v4_ds_regression', label: 'Regresi Dataset', path: 'docs/V4_DATASET_REGRESSION_REPORT.md' },
     { id: 'v4_arch', label: 'V4 Arsitektur', path: 'docs/V4_ARCHITECTURE.md' },
     { id: 'v4_mkb', label: 'V4 Riset MKB', path: 'docs/V4_MKB_RESEARCH.md' },
     { id: 'v4_train', label: 'V4 Training', path: 'docs/V4_TRAINING_REPORT.md' },

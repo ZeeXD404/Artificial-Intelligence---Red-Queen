@@ -1,13 +1,13 @@
 {
   "active_v4": {
-    "experiment_id": "rq4-r3-wckfix",
+    "experiment_id": "rq4-curated-r5",
     "path": "data/checkpoints/red_queen_v4.bin",
     "parent": "none (fresh v4)",
     "params": 652121,
-    "bytes": 2611663,
-    "steps": 1200,
-    "best_val_loss": 3.9259,
-    "best_ppl": 50.70
+    "bytes": 2611664,
+    "steps": 2400,
+    "best_val_loss": 4.1875,
+    "best_ppl": 65.85
   },
   "preserved_legacy": [
     "data/checkpoints/red_queen_v3.bin",

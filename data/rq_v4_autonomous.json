@@ -1,20 +1,20 @@
 {
   "mode": "autonomous",
-  "baseline_acc": 0.6429,
-  "baseline_loss": 0.6832,
-  "diagnosed_weakest_bucket": "inherited",
-  "diagnosed_weakest_acc": 0.4762,
+  "baseline_acc": 0.6607,
+  "baseline_loss": 1.7658,
+  "diagnosed_weakest_bucket": "novel_entity",
+  "diagnosed_weakest_acc": 0.4000,
   "candidate_a_targeted_consolidation": {
-    "acc": 0.7143,
-    "loss": 0.9585,
+    "acc": 0.8214,
+    "loss": 0.7882,
     "decision": "PROMOTE"
   },
   "candidate_b_high_lr_stress": {
-    "acc": 0.4464,
-    "loss": 5.0936,
+    "acc": 0.4107,
+    "loss": 8.2951,
     "decision": "ROLLBACK"
   },
-  "final_promoted_acc": 0.7143,
-  "final_promoted_loss": 0.9585,
+  "final_promoted_acc": 0.8214,
+  "final_promoted_loss": 0.7882,
   "rollback_guard_verified": true
 }

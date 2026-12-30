@@ -1,0 +1,23 @@
+    {
+      "experiment": "C_new_hybrid_with_mkb",
+      "train_path": "data/v4_corpus/splits/v4_train_hybrid.txt",
+      "mkb_scale": 1.0,
+      "params": 652121,
+      "steps": 350,
+      "tokens_run": 111210,
+      "init_val_loss": 5.5668,
+      "final_train_loss": 4.1817,
+      "best_val_loss": 4.1090,
+      "best_books_val_ppl": 60.89,
+      "legacy_val_ppl": 59.54,
+      "grad_norm": 94.648,
+      "train_tok_s": 549.5,
+      "decode_tok_s": 1091.2,
+      "elapsed_s": 202.37,
+      "ckpt_bytes": 2611671,
+      "books_test_f1": 0.0822,
+      "books_by_category": {"Humanities":{"n":12,"f1":0.0240},"Language & Linguistics":{"n":12,"f1":0.1007},"Logic & Reasoning":{"n":12,"f1":0.1278},"Mathematics":{"n":12,"f1":0.0979},"Science":{"n":12,"f1":0.0823},"Technical Knowledge":{"n":12,"f1":0.0606}},
+      "accuracy_pct_per_m_param": 12.61,
+      "edges_per_mb_cmkb": 1861.5,
+      "rss_hwm_kb": 38228
+    }

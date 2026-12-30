@@ -1,0 +1,23 @@
+{
+  "kept_chunks": 28982,
+  "quarantined_chunks": 1506,
+  "quarantine_reasons": {
+    "truncated_sentence_fragment": 245,
+    "empty_or_too_short": 1093,
+    "fragment_without_context": 911,
+    "repetitive_or_spam_content": 142,
+    "high_symbol_noise": 93,
+    "quality_threshold": 55,
+    "near_duplicate": 10,
+    "exact_duplicate": 6,
+    "ocr_or_corrupted_text_noise": 83,
+    "language_mismatch": 1,
+    "invalid_or_missing_license": 1
+  },
+  "mean_quality": {
+    "readability": 0.939,
+    "info_density": 0.9355,
+    "noise_integrity": 0.9479,
+    "source_credibility": 0.9451
+  }
+}

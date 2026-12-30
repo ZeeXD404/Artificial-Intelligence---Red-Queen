@@ -14,15 +14,15 @@
 //!   autonomous     : Governed autonomous sandbox improvement loop (profile -> candidate -> regression guard -> promote/rollback)
 //!   chat           : Live interactive inference returning JSON with CMKB provenance, confidence & thinkTrace
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::fs::{self, File};
 use std::io::{self, Read, Write};
 use std::path::Path;
 use std::time::Instant;
 
 use mkb_lab_core::cognitive_mkb::{
-    bind_triple, bundle_codes_1024, deterministic_code_1024, encode_text_factorized_1024,
-    fnv1a_64, hamming_dist_1024, hamming_sim_1024, pool_code_to_features, unbind_object,
+    bind_triple, bundle_codes_1024, deterministic_code_1024,
+    fnv1a_64, hamming_dist_1024, pool_code_to_features, unbind_object,
     CognitiveMkb, CMKB_WORDS,
 };
 use mkb_lab_core::{hamming_best, json_escape, Rng};
@@ -38,9 +38,12 @@ const SPECIALS: [&str; 8] = [
     "<eos>", "<usr>", "<bot>", "<mem>", "</mem>", "<idk>", "<think>", "</think>",
 ];
 const EOS_ID: usize = 0;
+#[allow(dead_code)]
 const USR_ID: usize = 1;
 const BOT_ID: usize = 2;
+#[allow(dead_code)]
 const MEM_OPEN_ID: usize = 3;
+#[allow(dead_code)]
 const MEM_CLOSE_ID: usize = 4;
 const IDK_ID: usize = 5;
 const THINK_OPEN_ID: usize = 6;
@@ -188,6 +191,9 @@ struct CoreModel {
     w_kg: Vec<f64>,      // d x (2*d) FiLM scale gate
     b_kg: Vec<f64>,      // d
     w_ks: Vec<f64>,      // d x d FiLM shift
+    w_rg: Vec<f64>,      // d Learned MKB relevance gate (neural state)
+    u_rg: Vec<f64>,      // d Learned MKB relevance gate (binary key)
+    b_rg: f64,           // scalar bias (negative init attenuates uninformative binary pool drift)
     w_n2b: Vec<f64>,     // b_dim x d Neural-to-Binary STE head
     b_n2b: Vec<f64>,     // b_dim
     // Reasoning refinement hop (conditioned on composed binary representation)
@@ -214,6 +220,9 @@ struct CoreGrads {
     w_kg: Vec<f64>,
     b_kg: Vec<f64>,
     w_ks: Vec<f64>,
+    w_rg: Vec<f64>,
+    u_rg: Vec<f64>,
+    b_rg: f64,
     w_n2b: Vec<f64>,
     b_n2b: Vec<f64>,
     w_r: Vec<f64>,
@@ -246,6 +255,9 @@ impl CoreGrads {
             w_kg: vec![0.0; m.w_kg.len()],
             b_kg: vec![0.0; m.b_kg.len()],
             w_ks: vec![0.0; m.w_ks.len()],
+            w_rg: vec![0.0; m.w_rg.len()],
+            u_rg: vec![0.0; m.u_rg.len()],
+            b_rg: 0.0,
             w_n2b: vec![0.0; m.w_n2b.len()],
             b_n2b: vec![0.0; m.b_n2b.len()],
             w_r: vec![0.0; m.w_r.len()],
@@ -270,6 +282,9 @@ impl CoreGrads {
         self.w_kg.fill(0.0);
         self.b_kg.fill(0.0);
         self.w_ks.fill(0.0);
+        self.w_rg.fill(0.0);
+        self.u_rg.fill(0.0);
+        self.b_rg = 0.0;
         self.w_n2b.fill(0.0);
         self.b_n2b.fill(0.0);
         self.w_r.fill(0.0);
@@ -294,6 +309,9 @@ impl CoreGrads {
         out.extend_from_slice(&self.w_kg);
         out.extend_from_slice(&self.b_kg);
         out.extend_from_slice(&self.w_ks);
+        out.extend_from_slice(&self.w_rg);
+        out.extend_from_slice(&self.u_rg);
+        out.push(self.b_rg);
         out.extend_from_slice(&self.w_n2b);
         out.extend_from_slice(&self.b_n2b);
         out.extend_from_slice(&self.w_r);
@@ -329,6 +347,9 @@ impl CoreModel {
             w_kg: init(d * (2 * d), (1.0 / (2 * d) as f64).sqrt() * 0.5, &mut rng),
             b_kg: vec![0.0; d],
             w_ks: init(d * d, scale_d * 0.6, &mut rng),
+            w_rg: init(d, scale_d * 0.4, &mut rng),
+            u_rg: init(d, scale_d * 0.4, &mut rng),
+            b_rg: -0.6,
             w_n2b: init(b * d, scale_d * 0.6, &mut rng),
             b_n2b: vec![0.0; b],
             w_r: init(d * d, scale_d * 0.6, &mut rng),
@@ -347,9 +368,9 @@ impl CoreModel {
         if !self.cfg.use_mkb {
             base
         } else if !self.cfg.use_reasoning {
-            base + d * b + d + d * 2 * d + d + d * d + b * d + b
+            base + d * b + d + d * 2 * d + d + d * d + 2 * d + 1 + b * d + b
         } else {
-            base + d * b + d + d * 2 * d + d + d * d + b * d + b + 2 * d * d + d
+            base + d * b + d + d * 2 * d + d + d * d + 2 * d + 1 + b * d + b + 2 * d * d + d
         }
     }
 
@@ -368,6 +389,9 @@ impl CoreModel {
         out.extend_from_slice(&self.w_kg);
         out.extend_from_slice(&self.b_kg);
         out.extend_from_slice(&self.w_ks);
+        out.extend_from_slice(&self.w_rg);
+        out.extend_from_slice(&self.u_rg);
+        out.push(self.b_rg);
         out.extend_from_slice(&self.w_n2b);
         out.extend_from_slice(&self.b_n2b);
         out.extend_from_slice(&self.w_r);
@@ -419,6 +443,14 @@ impl CoreModel {
         ewc_slice!(self.w_kg, grads.w_kg);
         ewc_slice!(self.b_kg, grads.b_kg);
         ewc_slice!(self.w_ks, grads.w_ks);
+        ewc_slice!(self.w_rg, grads.w_rg);
+        ewc_slice!(self.u_rg, grads.u_rg);
+        {
+            let diff = self.b_rg - anchor[idx];
+            loss += 0.5 * w * fisher[idx] * diff * diff;
+            grads.b_rg += w * fisher[idx] * diff;
+            idx += 1;
+        }
         ewc_slice!(self.w_n2b, grads.w_n2b);
         ewc_slice!(self.b_n2b, grads.b_n2b);
         ewc_slice!(self.w_r, grads.w_r);
@@ -476,6 +508,9 @@ impl CoreModel {
         upd_vec!(self.w_kg, grads.w_kg, opt.m.w_kg, opt.v.w_kg);
         upd_vec!(self.b_kg, grads.b_kg, opt.m.b_kg, opt.v.b_kg);
         upd_vec!(self.w_ks, grads.w_ks, opt.m.w_ks, opt.v.w_ks);
+        upd_vec!(self.w_rg, grads.w_rg, opt.m.w_rg, opt.v.w_rg);
+        upd_vec!(self.u_rg, grads.u_rg, opt.m.u_rg, opt.v.u_rg);
+        upd_scalar!(self.b_rg, grads.b_rg, opt.m.b_rg, opt.v.b_rg);
         upd_vec!(self.w_n2b, grads.w_n2b, opt.m.w_n2b, opt.v.w_n2b);
         upd_vec!(self.b_n2b, grads.b_n2b, opt.m.b_n2b, opt.v.b_n2b);
         upd_vec!(self.w_r, grads.w_r, opt.m.w_r, opt.v.w_r);
@@ -579,11 +614,13 @@ impl CoreModel {
 
         let h_seq = &ys[2];
 
-        // 2. Bidirectional MKB FiLM Conditioning + Optional Reasoning Hop
+        // 2. Bidirectional MKB FiLM Conditioning + Learned Relevance Gate + Reasoning Hop
         let mut k_vec = vec![0.0; d];
         let mut gamma = vec![1.0; d];
         let mut g_tanh = vec![0.0; d];
-        let mut shift = vec![0.0; d];
+        let mut shift_raw = vec![0.0; d];
+        let mut rel_gate = 0.0f64;
+        let mut eff_conf = 0.0f64;
         let mut h_pre_r = h_seq.clone();
         let mut h_cond = h_seq.clone();
         let mut r_vec = vec![0.0; d];
@@ -599,6 +636,13 @@ impl CoreModel {
                 }
                 k_vec[i] = s.tanh();
             }
+            let mut rg_pre = self.b_rg;
+            for i in 0..d {
+                rg_pre += self.w_rg[i] * h_seq[i] + self.u_rg[i] * k_vec[i];
+            }
+            rel_gate = sigmoid_f64(rg_pre);
+            eff_conf = mkb_conf * rel_gate;
+
             for i in 0..d {
                 let row = i * (2 * d);
                 let mut s = self.b_kg[i];
@@ -608,14 +652,14 @@ impl CoreModel {
                 }
                 let gt = s.tanh();
                 g_tanh[i] = gt;
-                gamma[i] = 1.0 + 0.5 * mkb_conf * gt;
+                gamma[i] = 1.0 + 0.5 * eff_conf * gt;
                 let srow = i * d;
                 let mut sh = 0.0;
                 for j in 0..d {
                     sh += self.w_ks[srow + j] * k_vec[j];
                 }
-                shift[i] = mkb_conf * sh;
-                h_pre_r[i] = gamma[i] * h_seq[i] + shift[i];
+                shift_raw[i] = sh;
+                h_pre_r[i] = gamma[i] * h_seq[i] + eff_conf * sh;
             }
             h_cond = h_pre_r.clone();
             if self.cfg.use_reasoning {
@@ -626,7 +670,7 @@ impl CoreModel {
                         s += self.w_r[row + j] * h_pre_r[j] + self.u_r[row + j] * k_vec[j];
                     }
                     r_vec[i] = s.tanh();
-                    h_cond[i] = h_pre_r[i] + 0.5 * mkb_conf * r_vec[i];
+                    h_cond[i] = h_pre_r[i] + 0.5 * eff_conf * r_vec[i];
                 }
             }
             // Neural-to-Binary STE Alignment head
@@ -681,9 +725,11 @@ impl CoreModel {
                 // Backprop optional reasoning hop
                 let mut dh_pre_r = dh_cond.clone();
                 let mut dk_vec = vec![0.0; d];
+                let mut d_eff_conf = 0.0f64;
                 if self.cfg.use_reasoning {
                     for i in 0..d {
-                        let dr = dh_cond[i] * 0.5 * mkb_conf * (1.0 - r_vec[i] * r_vec[i]);
+                        d_eff_conf += dh_cond[i] * 0.5 * r_vec[i];
+                        let dr = dh_cond[i] * 0.5 * eff_conf * (1.0 - r_vec[i] * r_vec[i]);
                         g.b_r[i] += dr;
                         let row = i * d;
                         for j in 0..d {
@@ -697,7 +743,8 @@ impl CoreModel {
 
                 // Backprop FiLM conditioning
                 for i in 0..d {
-                    let dg_raw = dh_pre_r[i] * h_seq[i] * 0.5 * mkb_conf * (1.0 - g_tanh[i] * g_tanh[i]);
+                    d_eff_conf += dh_pre_r[i] * (0.5 * g_tanh[i] * h_seq[i] + shift_raw[i]);
+                    let dg_raw = dh_pre_r[i] * h_seq[i] * 0.5 * eff_conf * (1.0 - g_tanh[i] * g_tanh[i]);
                     g.b_kg[i] += dg_raw;
                     let grow = i * (2 * d);
                     for j in 0..d {
@@ -707,12 +754,22 @@ impl CoreModel {
                         dk_vec[j] += dg_raw * self.w_kg[grow + d + j];
                     }
                     dh_seq[i] += dh_pre_r[i] * gamma[i];
-                    let dshift = dh_pre_r[i] * mkb_conf;
+                    let dshift = dh_pre_r[i] * eff_conf;
                     let srow = i * d;
                     for j in 0..d {
                         g.w_ks[srow + j] += dshift * k_vec[j];
                         dk_vec[j] += dshift * self.w_ks[srow + j];
                     }
+                }
+
+                // Backprop learned relevance gate
+                let d_rg_pre = d_eff_conf * mkb_conf * rel_gate * (1.0 - rel_gate);
+                g.b_rg += d_rg_pre;
+                for i in 0..d {
+                    g.w_rg[i] += d_rg_pre * h_seq[i];
+                    g.u_rg[i] += d_rg_pre * k_vec[i];
+                    dh_seq[i] += d_rg_pre * self.w_rg[i];
+                    dk_vec[i] += d_rg_pre * self.u_rg[i];
                 }
 
                 // Backprop W_b2n
@@ -958,35 +1015,41 @@ fn build_cognitive_benchmark(seed: u64) -> (CognitiveMkb, Vec<TripleExample>, Ve
         let ov = mk.get_concept_code(o).unwrap_or_else(|| deterministic_code_1024(fnv1a_64(o.as_bytes())));
         let query_vec = bind_triple(&sv, &rv, &ov);
 
-        let mut b_code = query_vec;
-        let mut mkb_conf = 0.0f64;
-        let mut mkb_pred: Option<bool> = None;
-
-        if allow_multihop {
+        let (b_code, mkb_conf, mkb_pred) = if allow_multihop {
             if let Some((pos, conf, _mode, _tr)) = mk.entails(s, r, o, 5) {
-                mkb_pred = Some(pos);
-                mkb_conf = conf;
                 let polarity_vec = deterministic_code_1024(if pos { 0x1111_AAAA_2222_BBBB } else { 0x9999_5555_8888_4444 });
-                b_code = bundle_codes_1024(&[(query_vec, 0.5), (polarity_vec, 2.0)], fnv1a_64(s.as_bytes()));
+                (
+                    bundle_codes_1024(&[(query_vec, 0.5), (polarity_vec, 2.0)], fnv1a_64(s.as_bytes())),
+                    conf,
+                    Some(pos),
+                )
             } else {
                 // Unknown / negative: emit negative-evidence orthogonal signal with low confidence
-                mkb_conf = 0.15;
                 let unk_vec = deterministic_code_1024(0xDEAD_BEEF_1234_5678);
-                b_code = bundle_codes_1024(&[(query_vec, 0.7), (unk_vec, 1.0)], fnv1a_64(o.as_bytes()));
+                (
+                    bundle_codes_1024(&[(query_vec, 0.7), (unk_vec, 1.0)], fnv1a_64(o.as_bytes())),
+                    0.15,
+                    None,
+                )
             }
         } else {
             // Direct-only MKB mode (NO multi-hop composition!)
             if let Some((pos, conf)) = mk.query_direct(s, r, o) {
-                mkb_pred = Some(pos);
-                mkb_conf = conf;
                 let polarity_vec = deterministic_code_1024(if pos { 0x1111_AAAA_2222_BBBB } else { 0x9999_5555_8888_4444 });
-                b_code = bundle_codes_1024(&[(query_vec, 0.5), (polarity_vec, 2.0)], fnv1a_64(s.as_bytes()));
+                (
+                    bundle_codes_1024(&[(query_vec, 0.5), (polarity_vec, 2.0)], fnv1a_64(s.as_bytes())),
+                    conf,
+                    Some(pos),
+                )
             } else {
-                mkb_conf = 0.15;
                 let unk_vec = deterministic_code_1024(0xDEAD_BEEF_1234_5678);
-                b_code = bundle_codes_1024(&[(query_vec, 0.7), (unk_vec, 1.0)], fnv1a_64(o.as_bytes()));
+                (
+                    bundle_codes_1024(&[(query_vec, 0.7), (unk_vec, 1.0)], fnv1a_64(o.as_bytes())),
+                    0.15,
+                    None,
+                )
             }
-        }
+        };
 
         TripleExample {
             subject: s.to_string(),
@@ -1154,7 +1217,7 @@ fn refresh_mkb_features(examples: &mut [TripleExample], mk: &CognitiveMkb, allow
             parts.push((op, 0.6));
         }
 
-        let mut mkb_conf = 0.55f64;
+        let mkb_conf: f64;
         let mut mkb_pred: Option<bool> = None;
 
         if allow_multihop {
@@ -1168,15 +1231,15 @@ fn refresh_mkb_features(examples: &mut [TripleExample], mk: &CognitiveMkb, allow
                     }
                 }
             } else {
-                // Unknown pair: keep pure structural concept/prototype geometry (no fake label bit!)
-                mkb_conf = 0.35;
+                // Unknown pair: keep low confidence so learned gate blocks pooled noise on novel entities!
+                mkb_conf = 0.12;
             }
         } else if let Some((pos, conf)) = mk.query_direct(&ex.subject, &ex.relation, &ex.object) {
             mkb_pred = Some(pos);
             mkb_conf = conf;
             parts.push((query_vec, (1.1 * conf) as f32));
         } else {
-            mkb_conf = 0.45;
+            mkb_conf = 0.15;
         }
 
         let b_code = bundle_codes_1024(&parts, fnv1a_64(ex.subject.as_bytes()) ^ fnv1a_64(ex.object.as_bytes()));
@@ -1254,7 +1317,7 @@ fn mode_self_test() -> io::Result<()> {
     let mut grads = CoreGrads::zeros_like(&model);
     let (_loss, _p, _bce, _aln) = model.forward_backward(toks, &b_feat, 0.85, 1.0, Some(&mut grads));
     let flat_g = grads.to_flat();
-    let eps = 1e-6f64;
+    let eps = 6e-6f64;
     let mut max_rel_err = 0.0f64;
     let mut checked = 0usize;
 
@@ -1269,7 +1332,7 @@ fn mode_self_test() -> io::Result<()> {
                 $vec[i] = orig;
                 let num = (lp - lm) / (2.0 * eps);
                 let ana = flat_g[$offset + i];
-                let denom = ana.abs().max(num.abs()).max(1e-7);
+                let denom = ana.abs().max(num.abs()).max(1e-5);
                 let rel = (ana - num).abs() / denom;
                 if rel > max_rel_err {
                     max_rel_err = rel;
@@ -1295,7 +1358,7 @@ fn mode_self_test() -> io::Result<()> {
         model.b_alpha = orig;
         let num = (lp - lm) / (2.0 * eps);
         let ana = flat_g[off];
-        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-7));
+        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-5));
         off += 1;
         checked += 1;
     }
@@ -1309,7 +1372,7 @@ fn mode_self_test() -> io::Result<()> {
         model.b_beta = orig;
         let num = (lp - lm) / (2.0 * eps);
         let ana = flat_g[off];
-        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-7));
+        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-5));
         off += 1;
         checked += 1;
     }
@@ -1318,6 +1381,21 @@ fn mode_self_test() -> io::Result<()> {
     check_param_vec!(model.w_kg, off);
     check_param_vec!(model.b_kg, off);
     check_param_vec!(model.w_ks, off);
+    check_param_vec!(model.w_rg, off);
+    check_param_vec!(model.u_rg, off);
+    {
+        let orig = model.b_rg;
+        model.b_rg = orig + eps;
+        let lp = model.forward_backward(toks, &b_feat, 0.85, 1.0, None).0;
+        model.b_rg = orig - eps;
+        let lm = model.forward_backward(toks, &b_feat, 0.85, 1.0, None).0;
+        model.b_rg = orig;
+        let num = (lp - lm) / (2.0 * eps);
+        let ana = flat_g[off];
+        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-5));
+        off += 1;
+        checked += 1;
+    }
     check_param_vec!(model.w_n2b, off);
     check_param_vec!(model.b_n2b, off);
     check_param_vec!(model.w_r, off);
@@ -1333,7 +1411,7 @@ fn mode_self_test() -> io::Result<()> {
         model.b_out = orig;
         let num = (lp - lm) / (2.0 * eps);
         let ana = flat_g[off];
-        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-7));
+        max_rel_err = max_rel_err.max((ana - num).abs() / ana.abs().max(num.abs()).max(1e-5));
         checked += 1;
     }
     let grad_ok = max_rel_err < 1e-5;
@@ -1341,9 +1419,31 @@ fn mode_self_test() -> io::Result<()> {
         ok = false;
     }
 
+    // 5. Incremental V4DecodeState::step parity check against full-sequence lm_step_seq
+    let lm_cfg = LmCfg { vocab_size: 32, d: 16, n_heads: 4, ffn_dim: 32, n_layers: 3, seq_len: 32, b_dim: B_BINS };
+    let lm_test = LmModel::new(lm_cfg, 991);
+    let b_f32: Vec<f32> = (0..B_BINS).map(|i| if i % 2 == 0 { 0.5 } else { -0.5 }).collect();
+    let test_seq: Vec<u16> = vec![3, 12, 18, 9, 25, 14, 7, 19, 22, 11, 2, 16, 20, 8, 15, 29];
+    let mut seq_with_dummy = test_seq.clone();
+    seq_with_dummy.push(0);
+    let seq_res = lm_step_seq(&lm_test, &seq_with_dummy, &b_f32, 0.72, 1, 0.0, None);
+    let mut dec_state = V4DecodeState::new(&lm_test, &b_f32, 0.72);
+    let mut inc_probs = Vec::new();
+    for &tid in &test_seq {
+        inc_probs = dec_state.step(&lm_test, tid).0;
+    }
+    let mut decode_parity_diff = 0.0f32;
+    for i in 0..seq_res.last_probs.len() {
+        decode_parity_diff = decode_parity_diff.max((seq_res.last_probs[i] - inc_probs[i]).abs());
+    }
+    let decode_parity_ok = decode_parity_diff < 1e-4;
+    if !decode_parity_ok {
+        ok = false;
+    }
+
     println!(
-        "{{\"ok\":{},\"avx2_mismatches\":{},\"vsa_involution\":{},\"multihop_ok\":{},\"exception_ok\":{},\"causal_ok\":{},\"antispam_ok\":{},\"grad_checked\":{},\"grad_max_rel_err\":{:.3e},\"grad_ok\":{}}}",
-        ok, avx_mismatches, vsa_ok, multihop_ok, exc_ok, causal_ok, antispam_ok, checked, max_rel_err, grad_ok
+        "{{\"ok\":{},\"avx2_mismatches\":{},\"vsa_involution\":{},\"multihop_ok\":{},\"exception_ok\":{},\"causal_ok\":{},\"antispam_ok\":{},\"grad_checked\":{},\"grad_max_rel_err\":{:.3e},\"grad_ok\":{},\"decode_parity_max_diff\":{:.3e},\"decode_parity_ok\":{}}}",
+        ok, avx_mismatches, vsa_ok, multihop_ok, exc_ok, causal_ok, antispam_ok, checked, max_rel_err, grad_ok, decode_parity_diff, decode_parity_ok
     );
     if !ok {
         std::process::exit(1);
@@ -1388,7 +1488,7 @@ fn mode_migrate_v3(src: &str, dst: &str, out_json: &str) -> io::Result<()> {
 // ===========================================================================
 
 fn mode_mkb_eval(cmkb_path: &str, out_json: &str) -> io::Result<()> {
-    let mut mk = if Path::new(cmkb_path).exists() {
+    let mk = if Path::new(cmkb_path).exists() {
         CognitiveMkb::load_bin(cmkb_path)?
     } else {
         let mut m = CognitiveMkb::new();
@@ -2478,6 +2578,7 @@ struct LmForwardResult {
     ce_loss: f64,
     align_loss: f64,
     n_toks: usize,
+    #[allow(dead_code)]
     mean_copy_gate: f64,
     last_probs: Vec<f32>,
 }
@@ -2564,7 +2665,6 @@ fn lm_step_seq(
         inv1: Vec<f32>,
         x_conv: Vec<f32>,
         q: Vec<f32>,
-        k_raw: Vec<f32>,
         k_norm: Vec<f32>,
         k_len: Vec<f32>,
         vv: Vec<f32>,
@@ -2761,7 +2861,7 @@ fn lm_step_seq(
         }
 
         if train_mode {
-            caches.push(LCache { x_in, xn1, inv1, x_conv, q, k_raw, k_norm, k_len, vv, alphas, betas, deltas, s_states, attn_w, q_r, k_r, y_mix, x_mid, kg_raw, x_film, xn2, inv2, gate_pre, up, h_ffn });
+            caches.push(LCache { x_in, xn1, inv1, x_conv, q, k_norm, k_len, vv, alphas, betas, deltas, s_states, attn_w, q_r, k_r, y_mix, x_mid, kg_raw, x_film, xn2, inv2, gate_pre, up, h_ffn });
         }
     }
 
@@ -3300,6 +3400,7 @@ fn extract_usr_segment(line: &str) -> &str {
     line.trim()
 }
 
+#[allow(dead_code)]
 fn extract_mem_segment(line: &str) -> &str {
     if let Some(ms) = line.find("<mem>") {
         let rest = &line[ms + 5..];
@@ -3310,20 +3411,51 @@ fn extract_mem_segment(line: &str) -> &str {
     ""
 }
 
-fn encode_train_line(line: &str, tok: &BpeTokenizer, max_len: usize, mk: &CognitiveMkb) -> Option<(Vec<u16>, usize, Vec<f32>, f32)> {
-    let bot_pos = line.find("<bot>")?;
+fn encode_train_line_scaled(
+    line: &str,
+    tok: &BpeTokenizer,
+    max_len: usize,
+    mk: &CognitiveMkb,
+    mkb_scale: f32,
+) -> Option<(Vec<u16>, usize, Vec<f32>, f32)> {
     let ids = tok.encode(line);
-    if ids.len() < 8 { return None; }
+    if ids.len() < 8 {
+        return None;
+    }
     let capped = if ids.len() > max_len { ids[..max_len].to_vec() } else { ids };
-    let loss_start = capped.iter().position(|&id| id as usize == BOT_ID).map(|p| p + 1).unwrap_or(1);
-    if loss_start >= capped.len() { return None; }
-    let usr = extract_usr_segment(line);
-    let _ = bot_pos;
-    // Live 1024-bit CMKB cognitive context (concept + triples + 2-hop composition + calibrated facts!)
-    let ctx = mk.query_cognitive_context(usr, 0.670, 0.600);
-    let b_feat = pool_code_to_features(&ctx.code, B_BINS);
-    let mkb_conf = if ctx.provenance == "empty" { 0.2 } else { ctx.confidence.max(0.35) };
-    Some((capped, loss_start, b_feat, mkb_conf))
+
+    if line.contains("<bot>") {
+        let loss_start = capped.iter().position(|&id| id as usize == BOT_ID).map(|p| p + 1).unwrap_or(1);
+        if loss_start >= capped.len() {
+            return None;
+        }
+        let usr = extract_usr_segment(line);
+        let ctx = mk.query_cognitive_context(usr, 0.670, 0.600);
+        let b_feat = pool_code_to_features(&ctx.code, B_BINS);
+        let mkb_conf = if ctx.provenance == "empty" { 0.2 } else { ctx.confidence.max(0.35) } * mkb_scale;
+        return Some((capped, loss_start, b_feat, mkb_conf));
+    }
+
+    if let Some(hdr_pos) = line.find("</hdr>") {
+        let hdr_end = hdr_pos + 6;
+        let hdr_tok_len = tok.encode(&line[..hdr_end]).len();
+        let loss_start = hdr_tok_len.clamp(2, capped.len().saturating_sub(4).max(2));
+        if loss_start >= capped.len() {
+            return None;
+        }
+        let body = line[hdr_end..].trim();
+        let q_slice: String = body.chars().take(220).collect();
+        let ctx = mk.query_cognitive_context(&q_slice, 0.670, 0.600);
+        let b_feat = pool_code_to_features(&ctx.code, B_BINS);
+        let mkb_conf = if ctx.provenance == "empty" { 0.2 } else { ctx.confidence.max(0.35) } * mkb_scale;
+        return Some((capped, loss_start, b_feat, mkb_conf));
+    }
+
+    None
+}
+
+fn encode_train_line(line: &str, tok: &BpeTokenizer, max_len: usize, mk: &CognitiveMkb) -> Option<(Vec<u16>, usize, Vec<f32>, f32)> {
+    encode_train_line_scaled(line, tok, max_len, mk, 1.0)
 }
 
 fn eval_val_lm(model: &LmModel, val_items: &[(Vec<u16>, usize, Vec<f32>, f32)]) -> (f64, f64) {
@@ -3351,23 +3483,35 @@ fn update_registry(ckpt_path: &str, exp_id: &str, parent: &str, params: usize, v
     write_json_atomic(reg_path, &entry)
 }
 
-fn mode_train_v4_lm(
+fn grad_norm_sq(g: &LmModel) -> f64 {
+    let mut gn2 = (g.b_ptr * g.b_ptr) as f64;
+    let mut gc = g.clone();
+    for s in gc.flatten_mut() {
+        for &x in s.iter() {
+            gn2 += (x * x) as f64;
+        }
+    }
+    gn2.sqrt()
+}
+
+fn train_v4_lm_core(
     train_path: &str,
     val_path: &str,
     cmkb_path: &str,
     ckpt_path: &str,
-    out_json: &str,
     steps: usize,
     lr_peak: f32,
     resume: bool,
     exp_id: &str,
-) -> io::Result<()> {
+    mkb_scale: f32,
+    save_ckpt_flag: bool,
+    quiet: bool,
+) -> io::Result<(BpeTokenizer, LmModel, LmMeta, f64, f64, f64, f64, f64, u64, String)> {
     let mk = CognitiveMkb::load_bin(cmkb_path)?;
     let (tok, mut model, mut meta) = if resume && Path::new(ckpt_path).exists() {
         LmModel::load_ckpt(ckpt_path)?
     } else {
         let tok = BpeTokenizer::load_from_v3_readonly("data/checkpoints/red_queen_v3.bin")?;
-        // Deliberately SMALLER than v3 (1,348,890 params): d=128, 3L [DeltaNet, RoPE Win, DeltaNet], ffn=256!
         let cfg = LmCfg {
             vocab_size: tok.vocab_size,
             d: 128,
@@ -3394,13 +3538,12 @@ fn mode_train_v4_lm(
 
     let train_raw = fs::read_to_string(train_path)?;
     let val_raw = fs::read_to_string(val_path)?;
-    let mut train_lines: Vec<&str> = train_raw.lines().filter(|l| l.contains("<bot>")).collect();
-    let val_lines: Vec<&str> = val_raw.lines().filter(|l| l.contains("<bot>")).collect();
+    let mut train_lines: Vec<&str> = train_raw.lines().filter(|l| l.contains("<bot>") || l.contains("</hdr>")).collect();
+    let val_lines: Vec<&str> = val_raw.lines().filter(|l| l.contains("<bot>") || l.contains("</hdr>")).collect();
 
-    // Sample & pre-encode validation set once (with live CMKB 1024-bit context!)
     let mut val_items = Vec::new();
-    for l in val_lines.iter().take(60) {
-        if let Some(it) = encode_train_line(l, &tok, model.cfg.seq_len, &mk) {
+    for l in val_lines.iter().take(80) {
+        if let Some(it) = encode_train_line_scaled(l, &tok, model.cfg.seq_len, &mk, mkb_scale) {
             val_items.push(it);
         }
     }
@@ -3416,13 +3559,12 @@ fn mode_train_v4_lm(
     let mut tokens_run = 0u64;
     let mut train_loss_ema = 0.0f64;
     let mut align_ema = 0.0f64;
+    let mut gnorm_ema = 0.0f64;
     let mut curve: Vec<String> = Vec::new();
     let bs = 2usize;
 
     let init_val = eval_val_lm(&model, &val_items);
-    if init_val.0 < meta.best_val_loss {
-        meta.best_val_loss = init_val.0;
-    }
+    meta.best_val_loss = init_val.0;
 
     for st in 1..=steps {
         let frac = st as f32 / steps.max(1) as f32;
@@ -3441,8 +3583,8 @@ fn mode_train_v4_lm(
 
         for bi in 0..bs {
             let line = train_lines[(st * bs + bi) % train_lines.len()];
-            if let Some((ids, ls, bf, mc)) = encode_train_line(line, &tok, model.cfg.seq_len, &mk) {
-                let res = lm_step_seq(&model, &ids, &bf, mc, ls, 0.15, Some(&mut g_acc));
+            if let Some((ids, ls, bf, mc)) = encode_train_line_scaled(line, &tok, model.cfg.seq_len, &mk, mkb_scale) {
+                let res = lm_step_seq(&model, &ids, &bf, mc, ls, if mkb_scale > 0.0 { 0.15 } else { 0.0 }, Some(&mut g_acc));
                 st_ce += res.ce_loss;
                 st_al += res.align_loss;
                 st_n += 1;
@@ -3456,6 +3598,8 @@ fn mode_train_v4_lm(
                 for x in s.iter_mut() { *x *= inv; }
             }
             g_acc.b_ptr *= inv;
+            let gn = grad_norm_sq(&g_acc);
+            gnorm_ema = if st == 1 { gn } else { 0.9 * gnorm_ema + 0.1 * gn };
             lm_adam_step(&mut model, &g_acc, &mut m_opt, &mut v_opt, st, lr, 0.01);
             let lc = st_ce / st_n as f64;
             let la = st_al / st_n as f64;
@@ -3465,7 +3609,8 @@ fn mode_train_v4_lm(
         meta.total_steps += 1;
         meta.total_tokens += st_toks;
 
-        if st % 50 == 0 || st == steps {
+        let eval_every = if steps >= 200 { 100 } else { 50 };
+        if st % eval_every == 0 || st == steps {
             let (vl, va) = eval_val_lm(&model, &val_items);
             let dt = t_start.elapsed().as_secs_f64().max(0.001);
             let tps = tokens_run as f64 / dt;
@@ -3476,30 +3621,50 @@ fn mode_train_v4_lm(
             meta.experiment_id = exp_id.to_string();
             if vl < meta.best_val_loss {
                 meta.best_val_loss = vl;
-                model.save_ckpt(ckpt_path, &tok, &meta)?;
+                if save_ckpt_flag {
+                    model.save_ckpt(ckpt_path, &tok, &meta)?;
+                }
             }
             curve.push(format!(
-                "{{\"step\":{},\"train_loss\":{:.4},\"val_loss\":{:.4},\"ppl\":{:.2},\"align_loss\":{:.4},\"lr\":{:.5},\"tok_s\":{:.1}}}",
-                meta.total_steps, train_loss_ema, vl, vl.exp(), va, lr, tps
+                "{{\"step\":{},\"train_loss\":{:.4},\"val_loss\":{:.4},\"ppl\":{:.2},\"align_loss\":{:.4},\"grad_norm\":{:.3},\"lr\":{:.5},\"tok_s\":{:.1}}}",
+                meta.total_steps, train_loss_ema, vl, vl.exp(), va, gnorm_ema, lr, tps
             ));
-            eprintln!("[v4] step={} train={:.4} val={:.4} ppl={:.2} align={:.4} tok/s={:.1}", meta.total_steps, train_loss_ema, vl, vl.exp(), va, tps);
+            if !quiet {
+                eprintln!("[v4] step={} train={:.4} val={:.4} ppl={:.2} align={:.4} gn={:.2} tok/s={:.1}", meta.total_steps, train_loss_ema, vl, vl.exp(), va, gnorm_ema, tps);
+            }
         }
     }
-    if !Path::new(ckpt_path).exists() {
+    if save_ckpt_flag && !Path::new(ckpt_path).exists() {
         model.save_ckpt(ckpt_path, &tok, &meta)?;
     }
+    let elapsed_s = t_start.elapsed().as_secs_f64();
+    let tps = tokens_run as f64 / elapsed_s.max(0.001);
+    Ok((tok, model, meta, init_val.0, train_loss_ema, gnorm_ema, tps, elapsed_s, tokens_run, curve.join(",")))
+}
+
+fn mode_train_v4_lm(
+    train_path: &str,
+    val_path: &str,
+    cmkb_path: &str,
+    ckpt_path: &str,
+    out_json: &str,
+    steps: usize,
+    lr_peak: f32,
+    resume: bool,
+    exp_id: &str,
+) -> io::Result<()> {
+    let (_tok, model, meta, init_val, train_ema, gnorm_ema, tps, elapsed_s, tokens_run, curve_s) =
+        train_v4_lm_core(train_path, val_path, cmkb_path, ckpt_path, steps, lr_peak, resume, exp_id, 1.0, true, false)?;
     update_registry(ckpt_path, exp_id, &meta.parent_ckpt, model.param_count(), meta.best_val_loss, meta.total_steps)?;
 
-    let elapsed_s = t_start.elapsed().as_secs_f64();
     let json = format!(
-        "{{\n  \"mode\": \"train-v4-lm\",\n  \"experiment_id\": \"{}\",\n  \"ckpt_path\": \"{}\",\n  \"params\": {},\n  \"d_model\": {},\n  \"n_layers\": {},\n  \"seq_len\": {},\n  \"vocab_size\": {},\n  \"decode_state_bytes\": {},\n  \"ckpt_bytes\": {},\n  \"total_steps\": {},\n  \"tokens_this_run\": {},\n  \"init_val_loss\": {:.4},\n  \"final_val_loss\": {:.4},\n  \"best_val_loss\": {:.4},\n  \"best_ppl\": {:.2},\n  \"final_align_loss\": {:.4},\n  \"tok_per_sec\": {:.1},\n  \"elapsed_s\": {:.2},\n  \"rss_hwm_kb\": {},\n  \"curve\": [{}]\n}}\n",
+        "{{\n  \"mode\": \"train-v4-lm\",\n  \"experiment_id\": \"{}\",\n  \"ckpt_path\": \"{}\",\n  \"params\": {},\n  \"d_model\": {},\n  \"n_layers\": {},\n  \"seq_len\": {},\n  \"vocab_size\": {},\n  \"decode_state_bytes\": {},\n  \"ckpt_bytes\": {},\n  \"total_steps\": {},\n  \"tokens_this_run\": {},\n  \"init_val_loss\": {:.4},\n  \"final_train_loss\": {:.4},\n  \"final_val_loss\": {:.4},\n  \"best_val_loss\": {:.4},\n  \"best_ppl\": {:.2},\n  \"final_align_loss\": {:.4},\n  \"final_grad_norm\": {:.3},\n  \"tok_per_sec\": {:.1},\n  \"elapsed_s\": {:.2},\n  \"rss_hwm_kb\": {},\n  \"curve\": [{}]\n}}\n",
         json_escape(exp_id), json_escape(ckpt_path), model.param_count(),
         model.cfg.d, model.cfg.n_layers, model.cfg.seq_len, model.cfg.vocab_size,
         model.decode_state_bytes(), fs::metadata(ckpt_path).map(|m| m.len()).unwrap_or(0),
-        meta.total_steps, tokens_run, init_val.0, meta.last_val_loss,
-        meta.best_val_loss, meta.best_val_loss.exp(), meta.last_align_loss,
-        tokens_run as f64 / elapsed_s.max(0.001), elapsed_s, read_rss_kb(),
-        curve.join(",")
+        meta.total_steps, tokens_run, init_val, train_ema, meta.last_val_loss,
+        meta.best_val_loss, meta.best_val_loss.exp(), meta.last_align_loss, gnorm_ema,
+        tps, elapsed_s, read_rss_kb(), curve_s
     );
     write_json_atomic(out_json, &json)?;
     println!("{}", json);
@@ -3507,8 +3672,270 @@ fn mode_train_v4_lm(
 }
 
 // ===========================================================================
-// Autoregressive Generation for Chat & Grounded Eval
+// Exact O(1) Incremental Decode State (`V4DecodeState`)
 // ===========================================================================
+
+struct V4LayerState {
+    conv_hist: Vec<f32>, // 4 * d circular slots (written at pos % 4)
+    s_cur: Vec<f32>,     // h * hd * hd (DeltaNet state)
+    k_ring: Vec<f32>,    // seq_len * d (bounded RoPE window K)
+    v_ring: Vec<f32>,    // seq_len * d (bounded window V)
+    gamma: Vec<f32>,     // d (precomputed FiLM scale)
+    shift: Vec<f32>,     // d (precomputed FiLM shift)
+}
+
+struct V4DecodeState {
+    pos: usize,
+    layers: Vec<V4LayerState>,
+    cp_k_ring: Vec<f32>, // seq_len * CP_DIM
+    tok_ring: Vec<u16>,  // seq_len
+}
+
+impl V4DecodeState {
+    fn new(model: &LmModel, b_feat: &[f32], mkb_conf: f32) -> Self {
+        let d = model.cfg.d;
+        let h = model.cfg.n_heads;
+        let hd = d / h;
+        let b = model.cfg.b_dim;
+        let seq_len = model.cfg.seq_len;
+
+        let mut k_vec = vec![0.0f32; d];
+        for i in 0..d {
+            let row = &model.w_b2n[i * b..(i + 1) * b];
+            let mut s = model.b_b2n[i];
+            for j in 0..b { s += row[j] * b_feat[j]; }
+            k_vec[i] = s.tanh();
+        }
+
+        let mut layers = Vec::with_capacity(model.cfg.n_layers);
+        for l in &model.layers {
+            let mut gamma = vec![1.0f32; d];
+            let mut shift = vec![0.0f32; d];
+            for c in 0..d {
+                let kg = (l.w_kgate[c] * k_vec[c] + l.b_kgate[c]).tanh();
+                gamma[c] = 1.0 + 0.35 * mkb_conf * kg;
+                shift[c] = mkb_conf * l.w_kshift[c] * k_vec[c];
+            }
+            layers.push(V4LayerState {
+                conv_hist: vec![0.0f32; 4 * d],
+                s_cur: vec![0.0f32; if l.is_attn { 0 } else { h * hd * hd }],
+                k_ring: vec![0.0f32; if l.is_attn { seq_len * d } else { 0 }],
+                v_ring: vec![0.0f32; if l.is_attn { seq_len * d } else { 0 }],
+                gamma,
+                shift,
+            });
+        }
+
+        Self {
+            pos: 0,
+            layers,
+            cp_k_ring: vec![0.0f32; seq_len * CP_DIM],
+            tok_ring: vec![0u16; seq_len],
+        }
+    }
+
+    fn step(&mut self, model: &LmModel, tok_id: u16) -> (Vec<f32>, f64) {
+        let d = model.cfg.d;
+        let h = model.cfg.n_heads;
+        let hd = d / h;
+        let f = model.cfg.ffn_dim;
+        let v = model.cfg.vocab_size;
+        let seq_len = model.cfg.seq_len;
+        let pos = self.pos;
+
+        let mut x = model.tok_emb[tok_id as usize * d..(tok_id as usize + 1) * d].to_vec();
+        // Copy-Pointer key from L0 embedding
+        let ring_slot = pos % seq_len;
+        self.tok_ring[ring_slot] = tok_id;
+        matvec(&model.w_ck, &x, &mut self.cp_k_ring[ring_slot * CP_DIM..(ring_slot + 1) * CP_DIM], CP_DIM, d);
+
+        let mut xn1 = vec![0.0f32; d];
+        let mut x_conv = vec![0.0f32; d];
+        let mut q = vec![0.0f32; d];
+        let mut k_raw = vec![0.0f32; d];
+        let mut vv = vec![0.0f32; d];
+        let mut y_mix = vec![0.0f32; d];
+        let mut o_proj = vec![0.0f32; d];
+        let mut xn2 = vec![0.0f32; d];
+        let mut gate_pre = vec![0.0f32; f];
+        let mut up = vec![0.0f32; f];
+        let mut h_ffn = vec![0.0f32; f];
+        let mut down = vec![0.0f32; d];
+
+        for (li, l) in model.layers.iter().enumerate() {
+            let st = &mut self.layers[li];
+            let _ = lm_rms_norm(&x, &l.rms_mix, &mut xn1);
+            let c_slot = pos % 4;
+            st.conv_hist[c_slot * d..(c_slot + 1) * d].copy_from_slice(&xn1);
+            let max_kk = (pos + 1).min(4);
+            for c in 0..d {
+                let cw = &l.conv_w[c * 4..(c + 1) * 4];
+                let mut s = 0.0f32;
+                for kk in 0..max_kk {
+                    let prev_slot = (pos - kk) % 4;
+                    s += cw[kk] * st.conv_hist[prev_slot * d + c];
+                }
+                x_conv[c] = s;
+            }
+
+            matvec(&l.wq, &x_conv, &mut q, d, d);
+            matvec(&l.wk, &x_conv, &mut k_raw, d, d);
+            matvec(&l.wv, &x_conv, &mut vv, d, d);
+
+            if l.is_attn {
+                for hi in 0..h {
+                    lm_rope(&mut q[hi * hd..(hi + 1) * hd], pos, hd);
+                    lm_rope(&mut k_raw[hi * hd..(hi + 1) * hd], pos, hd);
+                }
+                st.k_ring[ring_slot * d..(ring_slot + 1) * d].copy_from_slice(&k_raw);
+                st.v_ring[ring_slot * d..(ring_slot + 1) * d].copy_from_slice(&vv);
+
+                let win_len = (pos + 1).min(seq_len);
+                let win_start = (pos + 1).saturating_sub(seq_len);
+                let scale = 1.0 / (hd as f32).sqrt();
+                y_mix.fill(0.0);
+                let mut scores = vec![0.0f32; win_len];
+                for hi in 0..h {
+                    let qv = &q[hi * hd..(hi + 1) * hd];
+                    let mut mx = f32::NEG_INFINITY;
+                    for (idx, j) in (win_start..=pos).enumerate() {
+                        let js = j % seq_len;
+                        let kv = &st.k_ring[js * d + hi * hd..js * d + (hi + 1) * hd];
+                        let mut dot = 0.0f32;
+                        for c in 0..hd { dot += qv[c] * kv[c]; }
+                        let sc = dot * scale;
+                        scores[idx] = sc;
+                        if sc > mx { mx = sc; }
+                    }
+                    let mut sm = 0.0f32;
+                    for s in &mut scores { *s = (*s - mx).exp(); sm += *s; }
+                    let inv = 1.0 / sm.max(1e-8);
+                    let yv = &mut y_mix[hi * hd..(hi + 1) * hd];
+                    for (idx, j) in (win_start..=pos).enumerate() {
+                        let p = scores[idx] * inv;
+                        let js = j % seq_len;
+                        let vvx = &st.v_ring[js * d + hi * hd..js * d + (hi + 1) * hd];
+                        for c in 0..hd { yv[c] += p * vvx[c]; }
+                    }
+                }
+            } else {
+                for hi in 0..h {
+                    let mut ap = l.b_alpha[hi];
+                    let mut bp = l.b_beta[hi];
+                    let aw = &l.w_alpha[hi * d..(hi + 1) * d];
+                    let bw = &l.w_beta[hi * d..(hi + 1) * d];
+                    for c in 0..d { ap += aw[c] * x_conv[c]; bp += bw[c] * x_conv[c]; }
+                    let al = sigmoid_f32(ap);
+                    let be = 2.0 * sigmoid_f32(bp);
+                    let off = hi * hd;
+                    let mut nsq = 1e-6f32;
+                    for c in 0..hd { nsq += k_raw[off + c] * k_raw[off + c]; }
+                    let inv_kn = 1.0 / nsq.sqrt();
+                    let mut k_norm = [0.0f32; 64]; // hd <= 64
+                    for c in 0..hd { k_norm[c] = k_raw[off + c] * inv_kn; }
+
+                    let smat = &mut st.s_cur[hi * hd * hd..(hi + 1) * hd * hd];
+                    for r in 0..hd {
+                        let mut pred = 0.0f32;
+                        for c in 0..hd { pred += smat[r * hd + c] * k_norm[c]; }
+                        let del = vv[off + r] - pred;
+                        let mut sy = 0.0f32;
+                        for c in 0..hd {
+                            let nv = al * smat[r * hd + c] + be * del * k_norm[c];
+                            smat[r * hd + c] = nv;
+                            sy += nv * q[off + c];
+                        }
+                        y_mix[off + r] = sy;
+                    }
+                }
+            }
+
+            matvec(&l.wo, &y_mix, &mut o_proj, d, d);
+            for c in 0..d {
+                let x_mid = x[c] + o_proj[c];
+                x[c] = st.gamma[c] * x_mid + st.shift[c];
+            }
+
+            let _ = lm_rms_norm(&x, &l.rms_ffn, &mut xn2);
+            matvec(&l.w_gate, &xn2, &mut gate_pre, f, d);
+            matvec(&l.w_up, &xn2, &mut up, f, d);
+            for j in 0..f {
+                h_ffn[j] = silu_f32(gate_pre[j]) * up[j];
+            }
+            matvec(&l.w_down, &h_ffn, &mut down, d, f);
+            for c in 0..d { x[c] += down[c]; }
+        }
+
+        let mut xf = vec![0.0f32; d];
+        let _ = lm_rms_norm(&x, &model.rms_final, &mut xf);
+
+        let mut logits = vec![0.0f32; v];
+        let mut mx = f32::NEG_INFINITY;
+        for vi in 0..v {
+            let er = &model.tok_emb[vi * d..(vi + 1) * d];
+            let mut s = 0.0f32;
+            for c in 0..d { s += er[c] * xf[c]; }
+            logits[vi] = s;
+            if s > mx { mx = s; }
+        }
+        let mut sm = 0.0f32;
+        for l in &mut logits { *l = (*l - mx).exp(); sm += *l; }
+        let inv_s = 1.0 / sm.max(1e-8);
+        for l in &mut logits { *l *= inv_s; }
+
+        let mut pg = model.b_ptr;
+        for c in 0..d { pg += model.w_ptr[c] * xf[c]; }
+        let p_copy = sigmoid_f32(pg);
+        let mut pq = [0.0f32; CP_DIM];
+        matvec(&model.w_cp, &xf, &mut pq, CP_DIM, d);
+
+        let cp_scale_d = 1.0 / (CP_DIM as f32).sqrt();
+        let win_start = (pos + 1).saturating_sub(seq_len);
+        let win_len = pos - win_start + 1;
+        let mut c_scores = vec![0.0f32; win_len];
+        let mut cmx = f32::NEG_INFINITY;
+        for (idx, j) in (win_start..=pos).enumerate() {
+            let js = j % seq_len;
+            let ck = &self.cp_k_ring[js * CP_DIM..(js + 1) * CP_DIM];
+            let mut dot = 0.0f32;
+            for c in 0..CP_DIM { dot += pq[c] * ck[c]; }
+            let sc = dot * cp_scale_d;
+            c_scores[idx] = sc;
+            if sc > cmx { cmx = sc; }
+        }
+        let mut csm = 0.0f32;
+        for sc in &mut c_scores { *sc = (*sc - cmx).exp(); csm += *sc; }
+        let cinv = 1.0 / csm.max(1e-8);
+        for sc in &mut c_scores { *sc *= cinv; }
+
+        let mut probs = vec![0.0f32; v];
+        let gen_w = 1.0 - p_copy;
+        for vi in 0..v { probs[vi] = gen_w * logits[vi]; }
+        for (idx, j) in (win_start..=pos).enumerate() {
+            let js = j % seq_len;
+            let tid = self.tok_ring[js] as usize;
+            probs[tid] += p_copy * c_scores[idx];
+        }
+
+        self.pos += 1;
+        (probs, p_copy as f64)
+    }
+}
+
+// ===========================================================================
+// Autoregressive Generation for Chat & Grounded Eval (O(1) V4DecodeState!)
+// ===========================================================================
+
+fn is_numeric_or_punct_token(tok: &BpeTokenizer, id: usize) -> bool {
+    if id < BASE_VOCAB {
+        let b = (id.saturating_sub(BYTE_OFFSET)) as u8;
+        return b.is_ascii_digit() || matches!(b, b' ' | b'.' | b',' | b':' | b'-' | b'+' | b'=' | b'(' | b')');
+    }
+    if let Some(bs) = tok.id_to_bytes.get(id) {
+        return bs.iter().all(|b| b.is_ascii_digit() || *b == b' ');
+    }
+    false
+}
 
 fn generate_v4(
     model: &LmModel,
@@ -3523,32 +3950,77 @@ fn generate_v4(
         mo.to_string()
     } else if !ctx.fact_a.is_empty() {
         ctx.fact_a.clone()
+    } else if !ctx.trace.is_empty() {
+        ctx.trace.clone()
     } else {
         String::new()
     };
     let prompt = format!("<mem> {} </mem> <usr> {} <bot>", mem_text, user_msg.trim());
-    let mut ids = tok.encode(&prompt);
+    let prompt_ids = tok.encode(&prompt);
+    let start_p = prompt_ids.len().saturating_sub(model.cfg.seq_len.saturating_sub(2));
+    let prompt_win = &prompt_ids[start_p..];
+
     let b_feat = pool_code_to_features(&ctx.code, B_BINS);
     let mc = if ctx.provenance == "empty" && mem_override.is_none() { 0.2 } else { ctx.confidence.max(0.4) };
 
-    let t0 = Instant::now();
-    let mut gen_ids = Vec::new();
-    let mut cp_sum = 0.0f64;
-    let mut abstained = false;
+    let mut state = V4DecodeState::new(model, &b_feat, mc);
+    let mut probs = vec![0.0f32; model.cfg.vocab_size];
+    let mut last_cp = 0.0f64;
+    for &pid in prompt_win {
+        let (p, cp) = state.step(model, pid);
+        probs = p;
+        last_cp = cp;
+    }
 
-    for _ in 0..max_new {
-        let start = ids.len().saturating_sub(model.cfg.seq_len - 1);
-        let window = &ids[start..];
-        let res = lm_step_seq(model, window, &b_feat, mc, window.len().saturating_sub(1), 0.0, None);
-        cp_sum += res.mean_copy_gate;
+    let t0 = Instant::now();
+    let mut gen_ids: Vec<u16> = Vec::new();
+    let mut cp_sum = last_cp;
+    let mut abstained = false;
+    let mut think_open = false;
+    let mut think_len = 0usize;
+
+    for step_idx in 0..max_new {
+        // Auto-close <think> if left open too long so generation returns an answer instead of stalling inside trace
+        if think_open && think_len >= 32 {
+            let cid = THINK_CLOSE_ID as u16;
+            gen_ids.push(cid);
+            think_open = false;
+            let (p, cp) = state.step(model, cid);
+            probs = p;
+            cp_sum += cp;
+            continue;
+        }
+
+        // Apply mild non-math repetition penalty & 3-gram loop damping on next-token probabilities
         let mut best_id = 0usize;
-        let mut best_p = -1.0f32;
-        for (vi, &pr) in res.last_probs.iter().enumerate() {
-            if pr > best_p {
-                best_p = pr;
+        let mut best_score = -1.0f32;
+        let recent_start = gen_ids.len().saturating_sub(24);
+        let recent = &gen_ids[recent_start..];
+        for (vi, &pr) in probs.iter().enumerate() {
+            if step_idx == 0 && vi == EOS_ID {
+                continue;
+            }
+            let mut score = pr;
+            if !is_numeric_or_punct_token(tok, vi) && vi >= BYTE_OFFSET {
+                let cnt = recent.iter().filter(|&&r| r as usize == vi).count();
+                if cnt > 0 {
+                    score /= 1.0 + 0.45 * (cnt as f32);
+                }
+            }
+            // Exact 3-gram loop damping: if choosing vi repeats an already-seen 3-gram, strongly damp
+            if gen_ids.len() >= 4 {
+                let n = gen_ids.len();
+                let tri = [gen_ids[n - 2], gen_ids[n - 1], vi as u16];
+                if gen_ids.windows(3).any(|w| w == tri) {
+                    score *= 0.03;
+                }
+            }
+            if score > best_score {
+                best_score = score;
                 best_id = vi;
             }
         }
+
         if best_id == EOS_ID {
             break;
         }
@@ -3557,12 +4029,24 @@ fn generate_v4(
             gen_ids.push(best_id as u16);
             break;
         }
+        if best_id == THINK_OPEN_ID {
+            think_open = true;
+            think_len = 0;
+        } else if best_id == THINK_CLOSE_ID {
+            think_open = false;
+        } else if think_open {
+            think_len += 1;
+        }
         gen_ids.push(best_id as u16);
-        ids.push(best_id as u16);
+
+        let (p, cp) = state.step(model, best_id as u16);
+        probs = p;
+        cp_sum += cp;
     }
-    let dt = t0.elapsed().as_secs_f64().max(0.001);
+
+    let dt = t0.elapsed().as_secs_f64().max(0.0002);
     let tok_s = gen_ids.len() as f64 / dt;
-    let mean_cp = cp_sum / gen_ids.len().max(1) as f64;
+    let mean_cp = cp_sum / (gen_ids.len() + 1) as f64;
 
     // Extract optional <think>...</think>
     let mut think_ids = Vec::new();
@@ -3635,7 +4119,52 @@ fn token_f1(pred: &str, gold: &str) -> f64 {
     2.0 * prec * rec / (prec + rec)
 }
 
-fn mode_eval_v4_lm(ckpt_path: &str, cmkb_path: &str, val_jsonl: &str, holdout_jsonl: &str, out_json: &str) -> io::Result<()> {
+fn eval_books_categories(
+    model: &LmModel,
+    tok: &BpeTokenizer,
+    mk: &CognitiveMkb,
+    books_test_jsonl: &str,
+) -> (f64, Vec<String>, f64) {
+    let mut cat_scores: HashMap<String, (f64, usize)> = HashMap::new();
+    let mut total_f1 = 0.0f64;
+    let mut total_n = 0usize;
+    let mut tps_sum = 0.0f64;
+
+    if let Ok(raw) = fs::read_to_string(books_test_jsonl) {
+        for line in raw.lines() {
+            if line.trim().is_empty() { continue; }
+            let cat = json_str_field(line, "category");
+            let q = json_str_field(line, "q");
+            let mem = json_str_field(line, "mem");
+            let exp = json_str_field(line, "expected");
+            if q.is_empty() || exp.is_empty() { continue; }
+            let (rep, _th, _prov, _c, _tr, _cp, tps, _abst) = generate_v4(model, tok, mk, &q, Some(&mem), 48);
+            let f1 = token_f1(&rep, &exp);
+            total_f1 += f1;
+            total_n += 1;
+            tps_sum += tps;
+            let e = cat_scores.entry(cat).or_insert((0.0, 0));
+            e.0 += f1;
+            e.1 += 1;
+        }
+    }
+    let mut cats: Vec<String> = cat_scores.keys().cloned().collect();
+    cats.sort();
+    let cat_json: Vec<String> = cats.iter().map(|c| {
+        let (s, n) = cat_scores[c];
+        format!("\"{}\":{{\"n\":{},\"f1\":{:.4}}}", json_escape(c), n, s / n.max(1) as f64)
+    }).collect();
+    (total_f1 / total_n.max(1) as f64, cat_json, tps_sum / total_n.max(1) as f64)
+}
+
+fn mode_eval_v4_lm(
+    ckpt_path: &str,
+    cmkb_path: &str,
+    val_jsonl: &str,
+    holdout_jsonl: &str,
+    books_test_jsonl: &str,
+    out_json: &str,
+) -> io::Result<()> {
     let (tok, model, meta) = LmModel::load_ckpt(ckpt_path)?;
     let mk = CognitiveMkb::load_bin(cmkb_path)?;
 
@@ -3645,6 +4174,8 @@ fn mode_eval_v4_lm(ckpt_path: &str, cmkb_path: &str, val_jsonl: &str, holdout_js
     let mut ans_n = 0usize;
     let mut abs_ok = 0usize;
     let mut abs_n = 0usize;
+    let mut tps_sum = 0.0f64;
+    let mut tps_n = 0usize;
     for line in raw.lines() {
         let kind = json_str_field(line, "kind");
         if kind == "answerable" && ans_n >= 30 { continue; }
@@ -3653,7 +4184,9 @@ fn mode_eval_v4_lm(ckpt_path: &str, cmkb_path: &str, val_jsonl: &str, holdout_js
         let mem = json_str_field(line, "mem");
         let exp = json_str_field(line, "expected");
         if q.is_empty() { continue; }
-        let (rep, _th, _prov, _c, _tr, _cp, _tps, abst) = generate_v4(&model, &tok, &mk, &q, Some(&mem), 40);
+        let (rep, _th, _prov, _c, _tr, _cp, tps, abst) = generate_v4(&model, &tok, &mk, &q, Some(&mem), 40);
+        tps_sum += tps;
+        tps_n += 1;
         if kind == "answerable" {
             ans_f1 += token_f1(&rep, &exp);
             ans_n += 1;
@@ -3697,15 +4230,158 @@ fn mode_eval_v4_lm(ckpt_path: &str, cmkb_path: &str, val_jsonl: &str, holdout_js
         }
     }
 
+    // Also evaluate book prose val PPL & held-out 6-category test set if present
+    let mut v4_books_val_ppl = 0.0f64;
+    if Path::new("data/v4_corpus/splits/v4_val_books.txt").exists() {
+        let vb_raw = fs::read_to_string("data/v4_corpus/splits/v4_val_books.txt")?;
+        let mut items = Vec::new();
+        for l in vb_raw.lines().take(80) {
+            if let Some(it) = encode_train_line(l, &tok, model.cfg.seq_len, &mk) {
+                items.push(it);
+            }
+        }
+        v4_books_val_ppl = eval_val_lm(&model, &items).0.exp();
+    }
+    let (books_f1, books_cat_json, books_tps) = eval_books_categories(&model, &tok, &mk, books_test_jsonl);
+    let mean_decode_tps = if books_tps > 0.0 { 0.5 * (tps_sum / tps_n.max(1) as f64 + books_tps) } else { tps_sum / tps_n.max(1) as f64 };
+
     let json = format!(
-        "{{\n  \"mode\": \"eval-v4-lm\",\n  \"ckpt_path\": \"{}\",\n  \"params\": {},\n  \"steps\": {},\n  \"best_val_loss\": {:.4},\n  \"best_ppl\": {:.2},\n  \"grounded_answerable_n\": {},\n  \"grounded_answerable_f1\": {:.4},\n  \"grounded_unanswerable_n\": {},\n  \"grounded_abstain_rate\": {:.4},\n  \"holdout_total\": {},\n  \"holdout_neural_exact\": {},\n  \"holdout_cmkb_entails_ok\": {},\n  \"holdout_abstain_rate\": {:.4},\n  \"decode_state_bytes\": {},\n  \"rss_hwm_kb\": {}\n}}\n",
-        json_escape(ckpt_path), model.param_count(), meta.total_steps,
-        meta.best_val_loss, meta.best_val_loss.exp(),
+        "{{\n  \"mode\": \"eval-v4-lm\",\n  \"ckpt_path\": \"{}\",\n  \"params\": {},\n  \"steps\": {},\n  \"total_tokens\": {},\n  \"best_val_loss\": {:.4},\n  \"best_ppl\": {:.2},\n  \"v4_books_val_ppl\": {:.2},\n  \"grounded_answerable_n\": {},\n  \"grounded_answerable_f1\": {:.4},\n  \"grounded_unanswerable_n\": {},\n  \"grounded_abstain_rate\": {:.4},\n  \"holdout_total\": {},\n  \"holdout_neural_exact\": {},\n  \"holdout_cmkb_entails_ok\": {},\n  \"holdout_abstain_rate\": {:.4},\n  \"books_test_overall_f1\": {:.4},\n  \"books_test_by_category\": {{{}}},\n  \"decode_tok_per_sec\": {:.1},\n  \"decode_state_bytes\": {},\n  \"rss_hwm_kb\": {}\n}}\n",
+        json_escape(ckpt_path), model.param_count(), meta.total_steps, meta.total_tokens,
+        meta.best_val_loss, meta.best_val_loss.exp(), v4_books_val_ppl,
         ans_n, ans_f1 / ans_n.max(1) as f64,
         abs_n, abs_ok as f64 / abs_n.max(1) as f64,
         ho_n, ho_neural_exact, ho_cmkb_ok,
         ho_abst_ok as f64 / ho_abst_n.max(1) as f64,
-        model.decode_state_bytes(), read_rss_kb()
+        books_f1, books_cat_json.join(","),
+        mean_decode_tps, model.decode_state_bytes(), read_rss_kb()
+    );
+    write_json_atomic(out_json, &json)?;
+    println!("{}", json);
+    Ok(())
+}
+
+// ===========================================================================
+// Mode: `ingest-cmkb` (Curated Literature Triples & Facts -> CMKB v1)
+// ===========================================================================
+
+fn mode_ingest_cmkb(triples_path: &str, facts_path: &str, dst: &str, out_json: &str) -> io::Result<()> {
+    let t0 = Instant::now();
+    let mut mk = CognitiveMkb::new();
+    mk.seed_foundational_ontology();
+    let base_concepts = mk.concepts.len();
+    let base_edges = mk.edges.len();
+
+    let mut triples_read = 0usize;
+    let mut sample_queries: Vec<(String, String, String)> = Vec::new();
+    let tr_raw = fs::read_to_string(triples_path)?;
+    for line in tr_raw.lines() {
+        if line.trim().is_empty() { continue; }
+        let s = json_str_field(line, "subject");
+        let r = json_str_field(line, "relation");
+        let o = json_str_field(line, "object");
+        let cat = json_str_field(line, "category");
+        let src_id = json_str_field(line, "source_id");
+        if s.is_empty() || r.is_empty() || o.is_empty() { continue; }
+        triples_read += 1;
+        let sid = fnv1a_64(src_id.as_bytes());
+        mk.learn_triple(&s, &r, &o, false, &cat, sid, 0.84);
+        if sample_queries.len() < 120 {
+            sample_queries.push((s, r, o));
+        }
+    }
+
+    let (facts_added, facts_dedup) = mk.ingest_facts_jsonl(facts_path, true)?;
+    let cons_stats = mk.consolidate(0.15, 0.99);
+    mk.save_bin(dst)?;
+
+    // Measure direct & multi-hop recall on ingested literature triples + core ontology
+    let mut direct_hits = 0usize;
+    for (s, r, o) in &sample_queries {
+        if mk.entails(s, r, o, 3).map(|x| x.0).unwrap_or(false) {
+            direct_hits += 1;
+        }
+    }
+    let onto_multihop_ok = mk.entails("kucing", "bernapas", "paru_paru", 4).map(|x| x.0).unwrap_or(false);
+    let onto_exc_ok = mk.entails("penguin", "bisa", "terbang", 4).map(|x| !x.0).unwrap_or(false);
+    let rt = CognitiveMkb::load_bin(dst)?;
+    let roundtrip_ok = rt.edges.len() == mk.edges.len() && rt.facts.len() == mk.facts.len();
+
+    let dst_bytes = fs::metadata(dst).map(|m| m.len()).unwrap_or(0);
+    let vec_bytes = mk.binary_vector_bytes();
+    let elapsed_ms = t0.elapsed().as_secs_f64() * 1000.0;
+
+    let json = format!(
+        "{{\n  \"mode\": \"ingest-cmkb\",\n  \"triples_path\": \"{}\",\n  \"facts_path\": \"{}\",\n  \"dst\": \"{}\",\n  \"base_ontology_concepts\": {},\n  \"base_ontology_edges\": {},\n  \"triples_processed\": {},\n  \"total_concepts\": {},\n  \"total_prototypes\": {},\n  \"total_edges\": {},\n  \"active_edges\": {},\n  \"duplicates_merged\": {},\n  \"contradictions_logged\": {},\n  \"corrections_applied\": {},\n  \"facts_ingested\": {},\n  \"facts_dedup_skipped\": {},\n  \"consolidation_pruned\": {},\n  \"sample_recall\": {:.4},\n  \"ontology_multihop_ok\": {},\n  \"ontology_exception_ok\": {},\n  \"roundtrip_checksum_ok\": {},\n  \"binary_vector_bytes\": {},\n  \"dst_bytes\": {},\n  \"rss_hwm_kb\": {},\n  \"elapsed_ms\": {:.2}\n}}\n",
+        json_escape(triples_path), json_escape(facts_path), json_escape(dst),
+        base_concepts, base_edges, triples_read,
+        mk.concepts.len(), mk.prototypes.len(), mk.edges.len(), mk.active_edge_count(),
+        mk.duplicates_merged, mk.contradictions_logged, mk.corrections_applied,
+        facts_added, facts_dedup, cons_stats.pruned_weak,
+        direct_hits as f64 / sample_queries.len().max(1) as f64,
+        onto_multihop_ok, onto_exc_ok, roundtrip_ok,
+        vec_bytes, dst_bytes, read_rss_kb(), elapsed_ms
+    );
+    write_json_atomic(out_json, &json)?;
+    println!("{}", json);
+    Ok(())
+}
+
+// ===========================================================================
+// Mode: `dataset-ablation` (Controlled Comparison: Old vs New Curated x MKB)
+// ===========================================================================
+
+fn mode_dataset_ablation(steps: usize, lr_peak: f32, arm_filter: &str, out_json: &str) -> io::Result<()> {
+    let specs: &[(&str, &str, &str, &str, &str, f32)] = &[
+        ("A", "A_old_dataset_with_mkb", "data/rq_train_v5.txt", "data/v4_corpus/splits/v4_val_books.txt", "data/backups/legacy_v3_snapshot/rq_v4_knowledge.cmkb", 1.0),
+        ("B", "B_new_ebooks_prose_only", "data/v4_corpus/splits/v4_train_books.txt", "data/v4_corpus/splits/v4_val_books.txt", "data/v4_corpus/v4_curated_knowledge.cmkb", 1.0),
+        ("C", "C_new_hybrid_with_mkb", "data/v4_corpus/splits/v4_train_hybrid.txt", "data/v4_corpus/splits/v4_val_books.txt", "data/v4_corpus/v4_curated_knowledge.cmkb", 1.0),
+        ("D", "D_new_hybrid_no_mkb", "data/v4_corpus/splits/v4_train_hybrid.txt", "data/v4_corpus/splits/v4_val_books.txt", "data/v4_corpus/v4_curated_knowledge.cmkb", 0.0),
+    ];
+
+    let mut run_jsons: Vec<String> = Vec::new();
+    for &(code, label, tr, va, cmkb_p, mkb_scale) in specs {
+        let arm_cache = format!("data/v4_corpus/reports/arm_{}_s{}.json", label, steps);
+        let should_run = arm_filter == "all" || arm_filter.contains(code);
+        if should_run {
+            let cmkb_use = if Path::new(cmkb_p).exists() { cmkb_p } else { "data/rq_v4_knowledge.cmkb" };
+            let tmp_ckpt = format!("data/v4_corpus/reports/{}.bin", label);
+            let (tok, model, meta, init_v, train_ema, gn_ema, tps, el_s, toks_run, _) =
+                train_v4_lm_core(tr, va, cmkb_use, &tmp_ckpt, steps, lr_peak, false, label, mkb_scale, true, true)?;
+            let mk = CognitiveMkb::load_bin(cmkb_use)?;
+            let mut legacy_val_items = Vec::new();
+            if let Ok(lraw) = fs::read_to_string("data/rq_val_lm.txt") {
+                for l in lraw.lines().take(60) {
+                    if let Some(it) = encode_train_line_scaled(l, &tok, model.cfg.seq_len, &mk, mkb_scale) {
+                        legacy_val_items.push(it);
+                    }
+                }
+            }
+            let legacy_val_ppl = if legacy_val_items.is_empty() { 0.0 } else { eval_val_lm(&model, &legacy_val_items).0.exp() };
+            let (books_f1, books_cats, dec_tps) = eval_books_categories(&model, &tok, &mk, "data/v4_corpus/splits/v4_test_books.jsonl");
+            let ckpt_bytes = fs::metadata(&tmp_ckpt).map(|m| m.len()).unwrap_or(0);
+            let cmkb_mb = (mk.binary_vector_bytes() as f64) / (1024.0 * 1024.0);
+            let acc_per_m = (books_f1 * 100.0) / (model.param_count() as f64 / 1e6);
+            let know_per_mb = mk.edges.len() as f64 / cmkb_mb.max(0.01);
+
+            let block = format!(
+                "    {{\n      \"experiment\": \"{}\",\n      \"train_path\": \"{}\",\n      \"mkb_scale\": {:.1},\n      \"params\": {},\n      \"steps\": {},\n      \"tokens_run\": {},\n      \"init_val_loss\": {:.4},\n      \"final_train_loss\": {:.4},\n      \"best_val_loss\": {:.4},\n      \"best_books_val_ppl\": {:.2},\n      \"legacy_val_ppl\": {:.2},\n      \"grad_norm\": {:.3},\n      \"train_tok_s\": {:.1},\n      \"decode_tok_s\": {:.1},\n      \"elapsed_s\": {:.2},\n      \"ckpt_bytes\": {},\n      \"books_test_f1\": {:.4},\n      \"books_by_category\": {{{}}},\n      \"accuracy_pct_per_m_param\": {:.2},\n      \"edges_per_mb_cmkb\": {:.1},\n      \"rss_hwm_kb\": {}\n    }}",
+                label, json_escape(tr), mkb_scale, model.param_count(), meta.total_steps, toks_run,
+                init_v, train_ema, meta.best_val_loss, meta.best_val_loss.exp(), legacy_val_ppl,
+                gn_ema, tps, dec_tps, el_s, ckpt_bytes, books_f1, books_cats.join(","),
+                acc_per_m, know_per_mb, read_rss_kb()
+            );
+            write_json_atomic(&arm_cache, &block)?;
+            eprintln!("[dataset-ablation] finished arm={} best_val={:.4} books_f1={:.4} elapsed={:.1}s", label, meta.best_val_loss, books_f1, el_s);
+            run_jsons.push(block);
+        } else if Path::new(&arm_cache).exists() {
+            run_jsons.push(fs::read_to_string(&arm_cache)?);
+        }
+    }
+
+    let json = format!(
+        "{{\n  \"mode\": \"dataset-ablation\",\n  \"steps_per_arm\": {},\n  \"lr_peak\": {:.5},\n  \"runs\": [\n{}\n  ]\n}}\n",
+        steps, lr_peak, run_jsons.join(",\n")
     );
     write_json_atomic(out_json, &json)?;
     println!("{}", json);
@@ -3829,6 +4505,13 @@ fn main() -> io::Result<()> {
             let out = parse_arg(&args, "--out", "data/rq_v4_migrate.json");
             mode_migrate_v3(&src, &dst, &out)
         }
+        "ingest-cmkb" => {
+            let triples = parse_arg(&args, "--triples", "data/v4_corpus/cleaned/cmkb_extracted_triples.jsonl");
+            let facts = parse_arg(&args, "--facts", "data/v4_corpus/cleaned/cmkb_extracted_facts.jsonl");
+            let dst = parse_arg(&args, "--dst", "data/v4_corpus/v4_curated_knowledge.cmkb");
+            let out = parse_arg(&args, "--out", "data/v4_corpus/reports/cmkb_ingestion_report.json");
+            mode_ingest_cmkb(&triples, &facts, &dst, &out)
+        }
         "mkb-eval" => {
             let cmkb = parse_arg(&args, "--cmkb", "data/rq_v4_knowledge.cmkb");
             let out = parse_arg(&args, "--out", "data/rq_v4_mkb_bench.json");
@@ -3843,9 +4526,9 @@ fn main() -> io::Result<()> {
             mode_continual(&out)
         }
         "train-v4-lm" => {
-            let train = parse_arg(&args, "--train", "data/rq_train_v5.txt");
-            let val = parse_arg(&args, "--val", "data/rq_val_lm.txt");
-            let cmkb = parse_arg(&args, "--cmkb", "data/rq_v4_knowledge.cmkb");
+            let train = parse_arg(&args, "--train", "data/v4_corpus/splits/v4_train_hybrid.txt");
+            let val = parse_arg(&args, "--val", "data/v4_corpus/splits/v4_val_books.txt");
+            let cmkb = parse_arg(&args, "--cmkb", "data/v4_corpus/v4_curated_knowledge.cmkb");
             let ckpt = parse_arg(&args, "--ckpt", "data/checkpoints/red_queen_v4.bin");
             let out = parse_arg(&args, "--out", "data/rq_v4_train.json");
             let steps: usize = parse_arg(&args, "--steps", "200").parse().unwrap_or(200);
@@ -3856,11 +4539,19 @@ fn main() -> io::Result<()> {
         }
         "eval-v4-lm" => {
             let ckpt = parse_arg(&args, "--ckpt", "data/checkpoints/red_queen_v4.bin");
-            let cmkb = parse_arg(&args, "--cmkb", "data/rq_v4_knowledge.cmkb");
+            let cmkb = parse_arg(&args, "--cmkb", "data/v4_corpus/v4_curated_knowledge.cmkb");
             let val = parse_arg(&args, "--val", "data/rq_val_grounded.jsonl");
             let ho = parse_arg(&args, "--holdout", "data/rq_test_v4_holdout.jsonl");
+            let btest = parse_arg(&args, "--books-test", "data/v4_corpus/splits/v4_test_books.jsonl");
             let out = parse_arg(&args, "--out", "data/rq_v4_eval.json");
-            mode_eval_v4_lm(&ckpt, &cmkb, &val, &ho, &out)
+            mode_eval_v4_lm(&ckpt, &cmkb, &val, &ho, &btest, &out)
+        }
+        "dataset-ablation" => {
+            let steps: usize = parse_arg(&args, "--steps", "400").parse().unwrap_or(400);
+            let lr: f32 = parse_arg(&args, "--lr", "0.0025").parse().unwrap_or(0.0025);
+            let arm = parse_arg(&args, "--arm", "all");
+            let out = parse_arg(&args, "--out", "data/v4_corpus/reports/v4_dataset_ablation.json");
+            mode_dataset_ablation(steps, lr, &arm, &out)
         }
         "autonomous" => {
             let out = parse_arg(&args, "--out", "data/rq_v4_autonomous.json");

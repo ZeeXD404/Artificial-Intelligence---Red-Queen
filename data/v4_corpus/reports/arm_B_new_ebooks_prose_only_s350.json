@@ -1,0 +1,23 @@
+    {
+      "experiment": "B_new_ebooks_prose_only",
+      "train_path": "data/v4_corpus/splits/v4_train_books.txt",
+      "mkb_scale": 1.0,
+      "params": 652121,
+      "steps": 350,
+      "tokens_run": 111392,
+      "init_val_loss": 5.5668,
+      "final_train_loss": 4.2743,
+      "best_val_loss": 4.0999,
+      "best_books_val_ppl": 60.33,
+      "legacy_val_ppl": 73.81,
+      "grad_norm": 78.785,
+      "train_tok_s": 598.5,
+      "decode_tok_s": 1140.4,
+      "elapsed_s": 186.11,
+      "ckpt_bytes": 2611673,
+      "books_test_f1": 0.1000,
+      "books_by_category": {"Humanities":{"n":12,"f1":0.0424},"Language & Linguistics":{"n":12,"f1":0.1465},"Logic & Reasoning":{"n":12,"f1":0.1500},"Mathematics":{"n":12,"f1":0.1133},"Science":{"n":12,"f1":0.0858},"Technical Knowledge":{"n":12,"f1":0.0622}},
+      "accuracy_pct_per_m_param": 15.34,
+      "edges_per_mb_cmkb": 1861.5,
+      "rss_hwm_kb": 82660
+    }

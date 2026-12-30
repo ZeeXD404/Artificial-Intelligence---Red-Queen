@@ -1,0 +1,991 @@
+{
+  "allowed_licenses": [
+    "CC BY 4.0",
+    "CC BY-SA 4.0",
+    "Public Domain (US)",
+    "Synthetic Verification Fixture (Internal)",
+    "arXiv.org perpetual non-exclusive license"
+  ],
+  "sources": [
+    {
+      "doc_id": "pg33283",
+      "title": "Calculus Made Easy",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/ebooks/33283.epub.noimages",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg33504",
+      "title": "Opticks",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/33504/pg33504.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg14474",
+      "title": "The Chemical History of a Candle",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/14474/pg14474-images.html",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg14725",
+      "title": "Treatise on Light",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/14725/pg14725.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg30155",
+      "title": "Relativity: The Special and General Theory",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/30155/pg30155.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg2009",
+      "title": "On the Origin of Species",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/2009/pg2009.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg28696",
+      "title": "Symbolic Logic",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/28696/pg28696.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg27942",
+      "title": "A System of Logic, Ratiocinative and Inductive",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/27942/pg27942.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg5827",
+      "title": "The Problems of Philosophy",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/ebooks/5827.epub.noimages",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg59",
+      "title": "Discourse on the Method",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/59/pg59.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg8438",
+      "title": "The Nicomachean Ethics",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/8438/pg8438.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg1497",
+      "title": "The Republic",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/1497/pg1497.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg37134",
+      "title": "The Elements of Style",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/37134/pg37134.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg4238",
+      "title": "On the Economy of Machinery and Manufactures",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/4238/pg4238.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg3300",
+      "title": "The Wealth of Nations",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pg10615",
+      "title": "An Essay Concerning Humane Understanding Vol 1",
+      "license": "Public Domain (US)",
+      "url": "https://www.gutenberg.org/cache/epub/10615/pg10615.txt",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_954af09556",
+      "title": "Linear Algebra/Systems of Linear Equations",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Systems_of_Linear_Equations",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_5daea6eaac",
+      "title": "Linear Algebra/Vector Spaces",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Linear_Algebra/Vector_Spaces",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_db2ea42fb1",
+      "title": "Calculus/Chain Rule",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Calculus/Chain_Rule",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_f715401206",
+      "title": "Calculus/Product and Quotient Rules",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Calculus/Product_and_Quotient_Rules",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_efb82c0786",
+      "title": "Discrete Mathematics/Set theory",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Discrete_Mathematics/Set_theory",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_6be3af442a",
+      "title": "Discrete Mathematics/Logic",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Discrete_Mathematics/Logic",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_95a2529dd3",
+      "title": "Discrete Mathematics/Number theory",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Discrete_Mathematics/Number_theory",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_6640eda6d5",
+      "title": "Discrete Mathematics/Modular arithmetic",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Discrete_Mathematics/Modular_arithmetic",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_bef65a7c75",
+      "title": "Data Structures/Arrays",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Arrays",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_5c74062047",
+      "title": "Data Structures/Stacks and Queues",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Stacks_and_Queues",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_8c801f3e3e",
+      "title": "Data Structures/Trees",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Trees",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_c8c723a341",
+      "title": "Data Structures/Hash Tables",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Hash_Tables",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_892974e598",
+      "title": "Data Structures/Graphs",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Data_Structures/Graphs",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_b8d0379093",
+      "title": "Algorithms/Dynamic Programming",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Algorithms/Dynamic_Programming",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_05371d3b58",
+      "title": "Algorithms/Divide and Conquer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Algorithms/Divide_and_Conquer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_9f9764aef4",
+      "title": "Operating System Design/Memory Management",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Operating_System_Design/Memory_Management",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_c514e46223",
+      "title": "Cryptography",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Cryptography",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_1adbad3366",
+      "title": "Introduction to Software Engineering/Architecture/Design",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/Introduction_to_Software_Engineering/Architecture/Design",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wb_9c53919471",
+      "title": "English in Use/Syntax",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikibooks.org/wiki/English_in_Use/Syntax",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_620144006b",
+      "title": "Bahasa Indonesia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Bahasa_Indonesia",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_dd4ee00df6",
+      "title": "Tata bahasa",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Tata_bahasa",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_bef9491c2d",
+      "title": "Sintaksis",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sintaksis",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_293f03f9e4",
+      "title": "Semantika (linguistika)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Semantik",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_b1459dee86",
+      "title": "Morfologi (linguistik)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Morfologi_%28linguistik%29",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_3a7347f655",
+      "title": "Linguistik",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Linguistik",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_b1952fa690",
+      "title": "Fonologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Fonologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_9946c21b36",
+      "title": "Pragmatik",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Pragmatik",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_6cdbf83bb6",
+      "title": "Kalimat",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Kalimat",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_a69682fdc9",
+      "title": "Ejaan Bahasa Indonesia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Ejaan_Bahasa_Indonesia",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_459ad542a7",
+      "title": "Linguistics",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Linguistics",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_a7830f9d4a",
+      "title": "Syntax",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Syntax",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_c0562b5a8a",
+      "title": "Semantics",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Semantics",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_93dde87b5b",
+      "title": "Morphology (linguistics)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Morphology_%28linguistics%29",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_509efbe942",
+      "title": "Matematika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Matematika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_d8b86e150a",
+      "title": "Aritmetika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Aritmetika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_934e401410",
+      "title": "Aljabar",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Aljabar",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_194ac24e28",
+      "title": "Aljabar linear",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Aljabar_linear",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_dbf6adc1cd",
+      "title": "Geometri",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Geometri",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_e0b7dd99f6",
+      "title": "Kalkulus",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Kalkulus",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_a123ecddb4",
+      "title": "Teori bilangan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Teori_bilangan",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_8581e038d5",
+      "title": "Peluang",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Probabilitas",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_d3c5c39d15",
+      "title": "Statistika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Statistika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_7db3a49e9b",
+      "title": "Pembuktian matematika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Pembuktian_matematika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_9bacbb901d",
+      "title": "Teori graf",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Teori_graf",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_2f8d00c236",
+      "title": "Number theory",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Number_theory",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_396a655fbf",
+      "title": "Probability theory",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Probability_theory",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_3e33d52f4f",
+      "title": "Fisika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Fisika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_59a7f425fa",
+      "title": "Kimia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Kimia",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_8edc77cb29",
+      "title": "Biologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Biologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_0fbdfe35b1",
+      "title": "Astronomi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Astronomi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_be50e8db32",
+      "title": "Ilmu komputer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Ilmu_komputer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_bdc7e3535c",
+      "title": "Geologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Geologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_00db71b44c",
+      "title": "Metode ilmiah",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Metode_ilmiah",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_e4e473e313",
+      "title": "Termodinamika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Termodinamika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_696ee426b0",
+      "title": "Evolusi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Evolusi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_383ccac1a2",
+      "title": "Elektromagnetisme",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Elektromagnetisme",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_598de4276a",
+      "title": "Genetika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Genetika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_9b75bc0339",
+      "title": "Logika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Logika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_0121b96430",
+      "title": "Logika matematika",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Logika_matematika",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_dd77d952bc",
+      "title": "Penalaran deduktif",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Penalaran_deduktif",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_dc0aadedf5",
+      "title": "Penalaran induktif",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Penalaran_induktif",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_e6d0fa8102",
+      "title": "Penalaran abduktif",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Penalaran_abduktif",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_f34573551b",
+      "title": "Silogisme",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Silogisme",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_01b1c12cc9",
+      "title": "Kausalitas",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Kausalitas",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_94e9427a6f",
+      "title": "Berpikir kritis",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Berpikir_kritis",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_9f1cec406c",
+      "title": "Propositional logic",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Propositional_logic",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_e250088ad4",
+      "title": "First-order logic",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/First-order_logic",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_50126a0ec8",
+      "title": "Sejarah",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sejarah",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_73a85579d1",
+      "title": "Sejarah Indonesia",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sejarah_Indonesia",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_b5f2a6e7b6",
+      "title": "Filsafat",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Filsafat",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_1c30bd15a3",
+      "title": "Epistemologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Epistemologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_21beaed569",
+      "title": "Psikologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Psikologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_417ac28b5d",
+      "title": "Ekonomi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Ekonomi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_608cd03f23",
+      "title": "Sosiologi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sosiologi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_3bfdae909f",
+      "title": "Sastra",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sastra",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_58e47a4259",
+      "title": "Algoritma",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Algoritma",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_08ca5cd974",
+      "title": "Struktur data",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Struktur_data",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_28546aa679",
+      "title": "Sistem operasi",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Sistem_operasi",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_edbe4b4b11",
+      "title": "Arsitektur komputer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Arsitektur_komputer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_fbdcf1e86c",
+      "title": "Jaringan komputer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Jaringan_komputer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_ab50c71548",
+      "title": "Keamanan komputer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Keamanan_komputer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_577381ec8f",
+      "title": "Pemrograman komputer",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Pemrograman_komputer",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_57aacf574f",
+      "title": "Kecerdasan buatan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Kecerdasan_buatan",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_3f9be42d17",
+      "title": "Jaringan saraf tiruan",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Jaringan_saraf_tiruan",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_289a63d98b",
+      "title": "Bahasa pemrograman",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Bahasa_pemrograman",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_816b235327",
+      "title": "Pangkalan data",
+      "license": "CC BY-SA 4.0",
+      "url": "https://id.wikipedia.org/wiki/Basis_data",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_990d0020d6",
+      "title": "Algorithm",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Algorithm",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_93a7f64de4",
+      "title": "Operating system",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Operating_system",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "wp_39dc700bd9",
+      "title": "Computer architecture",
+      "license": "CC BY-SA 4.0",
+      "url": "https://en.wikipedia.org/wiki/Computer_architecture",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_fec0c15902",
+      "title": "Incompleteness for stably consistent formal systems",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2001.07592v7",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_603859afd5",
+      "title": "Noisy Deductive Reasoning: How Humans Construct Math, and How Math Constructs Universes",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2012.08298v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_a7e27a61c1",
+      "title": "The Limits of Morality in Strategic Games",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1901.08467v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_30085612dd",
+      "title": "From Gödel's Incompleteness Theorem to the completeness of bot beliefs (Extended abstract)",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2303.14338v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_72357f8503",
+      "title": "Algebraic, Topological, and Mereological Foundations of Existential Granules",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2308.16157v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_e274e6f694",
+      "title": "Knowledge as Fruits of Ignorance: A global Free Energy Principle of our way of thinking",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2206.05684v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_497f301bd3",
+      "title": "Truth Set Algebra: A New Way to Prove Undefinability",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2208.04422v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_4a74275fda",
+      "title": "Static Knowledge vs. Dynamic Argumentation: A Dual Theory Based on Kripke Semantics",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2209.13082v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_cc7ac2c369",
+      "title": "Sciama's argument on life in a random universe: Distinguishing apples from oranges",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2306.14934v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_043d94e250",
+      "title": "Theorem Proving in Dependently-Typed Higher-Order Logic -- Extended Preprint",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2305.15382v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_e9d3d899bb",
+      "title": "Automating Reasoning with Standpoint Logic via Nested Sequents",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2205.02749v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_f418b9ab15",
+      "title": "Uniform and Modular Sequent Systems for Description Logics",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2206.09020v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_f121eacb2e",
+      "title": "On Kinds of Indiscernibility in Logic and Metaphysics",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1106.3862v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_db60869788",
+      "title": "Tableau-based decision procedure for the multi-agent epistemic logic with all coalitional operators for common and distributed knowledge",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1201.5346v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_4421d37855",
+      "title": "The hardest logic puzzle ever becomes even tougher",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1206.1926v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_d6010f1017",
+      "title": "A note on belief structures and S-approximation spaces",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1805.10672v4",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_76d9da3e39",
+      "title": "Probability Logic",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1910.06624v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_5b347d32d9",
+      "title": "Automating Agential Reasoning: Proof-Calculi and Syntactic Decidability for STIT Logics",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1908.11360v4",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_c02650b433",
+      "title": "Refuting Strong AI: Why Consciousness Cannot Be Algorithmic",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1906.10177v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_9ff5fdc54e",
+      "title": "A Logic for Conditional Local Strategic Reasoning",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2102.06148v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_b51881b63a",
+      "title": "The Arc of the Data Scientific Universe",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2102.10050v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_5bfe5d825f",
+      "title": "An asymptotic analysis of probabilistic logic programming, with implications for expressing projective families of distributions",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2102.08777v3",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_6b50f66a13",
+      "title": "Preferential Structures for Comparative Probabilistic Reasoning",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2104.02287v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_ae18b7ba7e",
+      "title": "Why is AI hard and Physics simple?",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2104.00008v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_40e58e3d83",
+      "title": "Truth and Subjunctive Theories of Knowledge: No Luck?",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2103.13332v3",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_bbb17d915c",
+      "title": "The Slodderwetenschap (Sloppy Science) of Stochastic Parrots -- A Plea for Science to NOT take the Route Advocated by Gebru and Bender",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/2101.10098v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_e17efd2823",
+      "title": "A finite axiomatization of conditional independence and inclusion dependencies",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1309.4927v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_8a2b89f1f4",
+      "title": "Towards common-sense reasoning via conditional simulation: legacies of Turing in Artificial Intelligence",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1212.4799v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_04f56a334b",
+      "title": "Reasoning about Unreliable Actions",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1202.0255v2",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "arxiv_7b49aed710",
+      "title": "Morita Equivalence",
+      "license": "arXiv.org perpetual non-exclusive license",
+      "url": "http://arxiv.org/abs/1506.04675v1",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "pdf_verify_01",
+      "title": "Red Queen V4 PDF Parser Verification Text",
+      "license": "Synthetic Verification Fixture (Internal)",
+      "url": "local://v4_corpus/raw/v4_pdf_verification_note.pdf",
+      "status": "VERIFIED"
+    },
+    {
+      "doc_id": "qc_probe_corrupt_ocr",
+      "title": "Corrupted OCR Sample",
+      "license": "Public Domain (US)",
+      "url": "local://qc_probe/corrupt_ocr",
+      "status": "QUARANTINED"
+    },
+    {
+      "doc_id": "qc_probe_bad_license",
+      "title": "Unlicensed Proprietary Book Probe",
+      "license": "All Rights Reserved (Rejected)",
+      "url": "local://qc_probe/restricted",
+      "status": "QUARANTINED"
+    },
+    {
+      "doc_id": "qc_probe_spam_repeat",
+      "title": "Spam Repetition Probe",
+      "license": "CC BY 4.0",
+      "url": "local://qc_probe/spam",
+      "status": "QUARANTINED"
+    },
+    {
+      "doc_id": "qc_probe_empty",
+      "title": "Empty Document Probe",
+      "license": "Public Domain (US)",
+      "url": "local://qc_probe/empty",
+      "status": "QUARANTINED"
+    }
+  ]
+}
