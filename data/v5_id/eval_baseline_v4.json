@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "steps": 2400,
+  "total_tokens": 604188,
+  "val_id_loss": 4.6180,
+  "val_id_ppl": 101.29,
+  "val_casual_loss": 4.6313,
+  "val_casual_ppl": 102.64,
+  "val_think_loss": 4.8197,
+  "val_think_ppl": 123.92,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 8,
+  "think_holdout_acc": 0.1600,
+  "think_trace_rate": 0.0000,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 0,
+  "idk_abstain_rate": 0.0000,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"b  ka b,  o bo o, b bb o n ob n, o ro , bar bn b ka oo ka, no , ,, kabar o","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1510.5},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"gas gi e s gas  s, la ss si s d , sd s e, p se  las  es ps gi, d, , ee d p,","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1535.4},
+    {"prompt":"berapa 24 + 19?","think":"","reply":"1  2   11 12 19 1 21  22 29 2 9  91 99 92  9   + 1 + 2 +","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1696.0},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"","reply":"dari dari lebih dari it dari dan dari di dari jika dari C dari paling dari  dari  dari the dari to dari pen dari An dari dari in dari ra dari dari dari dari","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1669.2},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"apa bahasa s  apa dalam bahasaan bahasa  bahasa bahasas dalame bahasa dalams bahasaal s s y bahasa  bahasa apa s wh dalam    ss and why s  dalam","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1518.1},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"secara secara, secara man s mans s secaraen secarakan ss ak si s, sen manak man, man secaras itu secara itu, aks en su s a s in s","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1563.3}
+  ]
+}

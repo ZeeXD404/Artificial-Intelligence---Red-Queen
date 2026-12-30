@@ -106,6 +106,8 @@ const RQ4_BIN = path.join(__dirname, 'core', 'target', 'release', 'red_queen_v4'
 const RQ4_CKPT = path.join(__dirname, 'data', 'checkpoints', 'red_queen_v4.bin');
 const RQ4_CMKB = path.join(__dirname, 'data', 'v4_corpus', 'v4_curated_knowledge.cmkb');
 const RQ4_REG = path.join(__dirname, 'data', 'checkpoints', 'registry.json');
+const RQ5_BIN = path.join(__dirname, 'core', 'target', 'release', 'rq_v5');
+const RQ5_CKPT = path.join(__dirname, 'data', 'checkpoints', 'rq_v05.bin');
 const RQ_TAU_H = '0.670';
 const RQ_TAU_IDF = '0.600';
 const DATA_PATH = path.join(__dirname, 'data', 'lab_results.json');
@@ -124,7 +126,7 @@ function ensureExecutable(binPath: string): void {
   }
 }
 
-for (const bin of [MKB_BIN, NEURAL_BIN, LM_BIN, BPE_BIN, RQ_BIN, RQ4_BIN, path.join(__dirname, 'core', 'target', 'release', 'red_queen_bench')]) {
+for (const bin of [RQ5_BIN, MKB_BIN, NEURAL_BIN, LM_BIN, BPE_BIN, RQ_BIN, RQ4_BIN, path.join(__dirname, 'core', 'target', 'release', 'red_queen_bench')]) {
   ensureExecutable(bin);
 }
 
@@ -242,205 +244,194 @@ app.get('/api/lab/v4-status', (_req, res) => {
   }
 });
 
-// Return trained local Red Queen / Hybrid+MKB LM checkpoint status & training history
-app.get('/api/lab/lm-status', async (req, res) => {
-  const reqModel = String(req.query?.model ?? 'rq');
-  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : reqModel === 'rq4' ? 'rq4' : 'rq';
-
-  if (modelKey === 'rq4' && fs.existsSync(RQ4_CKPT)) {
+// Return trained local Rq-V.0.5 (11.00M hybrid) checkpoint status & training history
+app.get('/api/lab/lm-status', async (_req, res) => {
+  if (fs.existsSync(RQ5_BIN) && fs.existsSync(RQ5_CKPT)) {
     try {
-      const reg = safeReadJson(RQ4_REG) as { active_v4?: { params?: number; bytes?: number; steps?: number; best_val_loss?: number; best_ppl?: number } } | null;
-      const t0 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train.json')) as { tokens_this_run?: number } | null;
-      const t1 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r1.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const t2 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r2.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const t3c = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const t4 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r4.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const t5 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r5.json')) as { decode_state_bytes?: number; tok_per_sec?: number; tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
-      const exactTotalTokens =
-        (t0?.tokens_this_run ?? 0) +
-        (t1?.tokens_this_run ?? 0) +
-        (t2?.tokens_this_run ?? 0) +
-        (t3c?.tokens_this_run ?? 0) +
-        (t4?.tokens_this_run ?? 0) +
-        (t5?.tokens_this_run ?? 0);
+      const { stdout } = await execFileAsync(RQ5_BIN, ['--mode', 'status', '--ckpt', RQ5_CKPT], { timeout: 10000 });
+      const st = JSON.parse(stdout);
+      const rq5Dir = path.join(__dirname, 'data', 'rq_v05');
+      const stepMap = new Map<number, { step: number; train_loss: number; val_loss: number; ppl: number }>();
+      if (fs.existsSync(rq5Dir)) {
+        const trainFiles = fs.readdirSync(rq5Dir).filter((f) => /^train_.*\.json$/.test(f)).sort();
+        for (const tf of trainFiles) {
+          const parsedTrain = safeReadJson(path.join(rq5Dir, tf)) as {
+            curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }>;
+          } | null;
+          for (const pt of parsedTrain?.curve ?? []) {
+            if (typeof pt?.step === 'number') {
+              stepMap.set(pt.step, pt);
+            }
+          }
+        }
+      }
+      const history = Array.from(stepMap.values())
+        .sort((a, b) => a.step - b.step)
+        .map((pt) => ({
+          totalStep: pt.step,
+          trainLoss: pt.train_loss,
+          valLoss: pt.val_loss,
+          valPpl: pt.ppl,
+        }));
+
+      let rq5Eval: unknown = null;
+      if (fs.existsSync(rq5Dir)) {
+        const evalFiles = fs
+          .readdirSync(rq5Dir)
+          .filter((f) => /^eval_.*\.json$/.test(f))
+          .map((f) => ({ f, mtime: fs.statSync(path.join(rq5Dir, f)).mtimeMs }))
+          .sort((a, b) => b.mtime - a.mtime);
+        if (evalFiles.length > 0) {
+          rq5Eval = safeReadJson(path.join(rq5Dir, evalFiles[0].f));
+        }
+      }
+
       const ing = safeReadJson(path.join(__dirname, 'data', 'v4_corpus', 'reports', 'cmkb_ingestion_report.json')) as { facts_ingested?: number; dst_bytes?: number } | null;
-      const evalLatest = safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r5.json'));
-      const history = [...(t1?.curve ?? []), ...(t2?.curve ?? []), ...(t3c?.curve ?? []), ...(t4?.curve ?? []), ...(t5?.curve ?? [])].map((pt) => ({
-        totalStep: pt.step,
-        trainLoss: pt.train_loss,
-        valLoss: pt.val_loss,
-        valPpl: pt.ppl,
-      }));
       res.json({
         exists: true,
-        modelId: 'rq4',
-        tokenizer: 'byte-bpe-digits',
-        vocab: 1024,
-        dModel: 128,
-        nLayers: 3,
-        nHeads: 4,
+        modelId: 'rq5',
+        name: 'Rq-V.0.5',
+        tokenizer: 'id-byte-bpe-4k',
+        vocab: st.vocab,
+        dModel: st.dModel,
+        nLayers: st.nLayers,
+        nHeads: st.nHeads,
+        loopPasses: st.loopPasses,
+        engramBuckets: st.engramBuckets,
+        engramDim: st.engramDim,
+        nExperts: st.nExperts,
+        topK: st.topK,
+        seqLen: st.seqLen,
         mkbDim: 1024,
-        decodeStateBytes: t5?.decode_state_bytes ?? 218432,
         mkbFacts: ing?.facts_ingested ?? 1318,
         mkbIndexBytes: ing?.dst_bytes ?? 1626318,
-        params: reg?.active_v4?.params ?? 652121,
-        ckptBytes: reg?.active_v4?.bytes ?? 2611664,
-        q4EstBytes: Math.round((reg?.active_v4?.params ?? 652121) * 0.55),
-        totalSteps: reg?.active_v4?.steps ?? 2400,
-        totalTokensSeen: exactTotalTokens || 604188,
-        valLoss: reg?.active_v4?.best_val_loss ?? 4.1875,
-        valPpl: reg?.active_v4?.best_ppl ?? 65.85,
-        bestValLoss: reg?.active_v4?.best_val_loss ?? 4.1875,
-        bestValPpl: reg?.active_v4?.best_ppl ?? 65.85,
-        trainTokPerSec: t5?.tok_per_sec ?? 590.6,
-        tauHamming: Number(RQ_TAU_H),
-        tauIdf: Number(RQ_TAU_IDF),
-        v4Eval: evalLatest,
+        decodeStateBytes: st.decodeStateBytes,
+        params: st.params,
+        embParams: st.embParams,
+        engramParams: st.engramParams,
+        mixerParams: st.mixerParams,
+        moeBridgeParams: st.moeBridgeParams,
+        ckptBytes: st.ckptBytes,
+        q4EstBytes: Math.round(st.params * 0.55),
+        totalSteps: st.totalSteps,
+        totalTokensSeen: st.totalTokensSeen,
+        trainLoss: st.trainLoss,
+        valLoss: st.valLoss,
+        valPpl: st.valPpl,
+        bestValPpl: st.valPpl,
+        trainTokPerSec: st.trainTokPerSec,
+        rq5Eval,
         history,
-        rq4Available: true,
-        rqAvailable: fs.existsSync(RQ_BIN) && fs.existsSync(RQ_CKPT),
-        bpeAvailable: fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT),
-        wordAvailable: fs.existsSync(LM_BIN) && fs.existsSync(LM_CKPT),
       });
       return;
     } catch (err) {
-      console.error('[lab/lm-status:rq4]', err);
-      res.status(500).json({ error: 'Gagal membaca checkpoint Red Queen v4.' });
+      console.error('[lab/lm-status:rq5]', err);
+      res.status(500).json({ error: 'Gagal membaca checkpoint Rq-V.0.5.' });
       return;
     }
   }
-
-  if (modelKey === 'rq' && fs.existsSync(RQ_BIN) && fs.existsSync(RQ_CKPT)) {
-    try {
-      await ensureRqFactsIndex();
-      const { stdout } = await execFileAsync(
-        RQ_BIN,
-        ['--mode', 'status', '--ckpt', RQ_CKPT, '--facts', RQ_FACTS],
-        { timeout: 5000 }
-      );
-      const status = JSON.parse(stdout);
-      const logData = fs.existsSync(RQ_LOG) ? JSON.parse(fs.readFileSync(RQ_LOG, 'utf-8')) : null;
-      const evalData = fs.existsSync(RQ_EVAL) ? JSON.parse(fs.readFileSync(RQ_EVAL, 'utf-8')) : null;
-      res.json({
-        exists: true,
-        modelId: 'rq',
-        tokenizer: 'byte-bpe-digits',
-        vocab: status.vocab,
-        dModel: status.dModel,
-        nLayers: status.nLayers,
-        nHeads: status.nHeads,
-        mkbDim: status.mkbDim,
-        decodeStateBytes: status.decodeStateBytes,
-        mkbFacts: status.mkbFacts,
-        mkbIndexBytes: status.mkbIndexBytes,
-        params: status.params,
-        ckptBytes: status.ckptBytes,
-        q4EstBytes: status.q4EstBytes,
-        totalSteps: status.totalSteps,
-        totalTokensSeen: status.totalTokensSeen,
-        trainLoss: status.trainLoss,
-        valLoss: status.bestValLoss,
-        valPpl: status.bestValPpl,
-        bestValLoss: status.bestValLoss,
-        bestValPpl: status.bestValPpl,
-        trainTokPerSec: status.trainTokPerSec,
-        mkbBalance: status.mkbBalance,
-        tauHamming: Number(RQ_TAU_H),
-        tauIdf: Number(RQ_TAU_IDF),
-        evalSummary: evalData,
-        history: logData?.history ?? [],
-        rqAvailable: true,
-        bpeAvailable: fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT),
-        wordAvailable: fs.existsSync(LM_BIN) && fs.existsSync(LM_CKPT),
-      });
-      return;
-    } catch (err) {
-      res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca checkpoint Red Queen.' });
-      return;
-    }
-  }
-
-  if (modelKey === 'bpe' && fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT)) {
-    try {
-      const { stdout } = await execFileAsync(BPE_BIN, ['--mode', 'status', '--ckpt', BPE_CKPT], {
-        timeout: 5000,
-      });
-      const status = JSON.parse(stdout);
-      const logData = fs.existsSync(BPE_TRAIN_LOG) ? JSON.parse(fs.readFileSync(BPE_TRAIN_LOG, 'utf-8')) : null;
-      res.json({
-        exists: true,
-        modelId: 'bpe',
-        tokenizer: 'byte-bpe',
-        vocab: status.vocabSize,
-        dModel: status.dModel,
-        nLayers: status.nLayers,
-        nHeads: status.nHeads,
-        mkbDim: status.mkbDim,
-        seqLen: status.seqLen,
-        params: status.params,
-        ckptBytes: status.ckptBytes,
-        q4EstBytes: status.estInt4Bytes,
-        totalSteps: status.totalSteps,
-        totalTokensSeen: status.totalTokensSeen,
-        trainLoss: status.trainLoss,
-        valLoss: logData?.eval48ValLoss ?? status.bestValLoss,
-        valPpl: logData?.eval48ValPpl ?? status.bestValPpl,
-        bestValLoss: status.bestValLoss,
-        bestValPpl: status.bestValPpl,
-        bpb: logData?.eval48Bpb ?? null,
-        valIdFormalLoss: logData?.eval48IdFormalLoss ?? status.valIdFormal,
-        valIdFormalPpl: logData?.eval48IdFormalPpl ?? null,
-        valIdSlangLoss: logData?.eval48IdSlangLoss ?? status.valIdSlang,
-        valIdSlangPpl: logData?.eval48IdSlangPpl ?? null,
-        valEnLoss: logData?.eval48EnLoss ?? status.valEn,
-        valEnPpl: logData?.eval48EnPpl ?? null,
-        trainCorpusBytes: logData?.trainCorpusBytes ?? null,
-        trainCorpusLines: logData?.trainCorpusLines ?? null,
-        trainTokPerSec: status.trainTokPerSec,
-        mkbBalance: status.mkbBalance,
-        unkRate: 0,
-        history: logData?.history ?? [],
-        rqAvailable: fs.existsSync(RQ_BIN) && fs.existsSync(RQ_CKPT),
-        bpeAvailable: true,
-        wordAvailable: fs.existsSync(LM_BIN) && fs.existsSync(LM_CKPT),
-      });
-      return;
-    } catch (err) {
-      res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca checkpoint BPE.' });
-      return;
-    }
-  }
-
-  if (!fs.existsSync(LM_BIN) || !fs.existsSync(LM_CKPT)) {
-    res.json({ exists: false, bpeAvailable: false, wordAvailable: false });
-    return;
-  }
-  try {
-    const { stdout } = await execFileAsync(LM_BIN, ['--mode', 'status', '--ckpt', LM_CKPT], {
-      timeout: 5000,
-    });
-    const status = JSON.parse(stdout);
-    const trainLog = fs.existsSync(LM_TRAIN_LOG) ? JSON.parse(fs.readFileSync(LM_TRAIN_LOG, 'utf-8')) : null;
-    res.json({
-      ...status,
-      modelId: 'word',
-      tokenizer: 'word',
-      history: trainLog?.history ?? [],
-      bpeAvailable: fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT),
-      wordAvailable: true,
-    });
-  } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca checkpoint.' });
-  }
+  res.json({ exists: false, modelId: 'rq5' });
 });
 
-// Live autoregressive chat inference using real trained Rust Red Queen / Hybrid+MKB checkpoints
+interface WikiSummaryResult {
+  title: string;
+  snippet: string;
+  url: string;
+}
+
+const TRIVIAL_GREETING_RE = /^(halo|hai|hi|hey|tes|test|p|yo|oi|ok|oke|makasih|thanks|terima kasih|apa kabar)[!?. ]*$/i;
+const SLANG_QUERY_RE = /\b(bahasa gaul|slang|arti kata gaul|maksudnya .* apa sih|spill)\b/i;
+const ID_STOPWORDS = new Set([
+  'apa', 'siapa', 'kapan', 'dimana', 'mana', 'berapa', 'bagaimana', 'kenapa', 'mengapa',
+  'yang', 'dan', 'atau', 'dari', 'untuk', 'pada', 'dengan', 'dalam', 'adalah', 'itu',
+  'ini', 'akan', 'bisa', 'dapat', 'kata', 'arti', 'tolong', 'jelaskan', 'sebutkan',
+  'penemu', 'pencipta', 'presiden', 'ibukota', 'kota', 'negara', 'tahun', 'tentang',
+]);
+
+async function fetchWikipediaIdSummary(rawQuery: string): Promise<WikiSummaryResult | null> {
+  if (SLANG_QUERY_RE.test(rawQuery)) return null;
+  const cleaned = rawQuery
+    .replace(/^(apa itu|siapa|apa arti kata|arti kata|jelaskan|sebutkan|di mana|kapan|berapa|tolong jelaskan)\s+/i, '')
+    .replace(/\b(dalam bahasa gaul|dalam bahasa indonesia|secara singkat|dong|nih|ya|sih)\b/gi, ' ')
+    .replace(/[?!.,;:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80);
+  if (cleaned.length < 3) return null;
+  const keywords = cleaned
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((w) => w.length >= 3 && !ID_STOPWORDS.has(w));
+  const headers = { 'User-Agent': 'RedQueenLab/5.0 (educational research)' };
+  try {
+    const searchUrl = `https://id.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleaned)}&srlimit=4&format=json`;
+    const srRes = await fetch(searchUrl, { headers, signal: AbortSignal.timeout(3500) });
+    if (!srRes.ok) return null;
+    const srJson = (await srRes.json()) as { query?: { search?: Array<{ title?: string; snippet?: string }> } };
+    const rawCandidates = srJson.query?.search ?? [];
+    const candidates = [...rawCandidates].sort((a, b) => {
+      const ta = String(a.title ?? '').toLowerCase();
+      const tb = String(b.title ?? '').toLowerCase();
+      const scoreTitle = (t: string) => {
+        if (keywords.length === 0) return 0;
+        const hits = keywords.filter((kw) => t.includes(kw)).length;
+        const exactMatch = keywords.some((kw) => t === kw) ? 2 : 0;
+        const extraPenalty = t.split(/\s+/).length > keywords.length ? -0.25 : 0;
+        return hits + exactMatch + extraPenalty;
+      };
+      return scoreTitle(tb) - scoreTitle(ta);
+    });
+    for (const cand of candidates) {
+      const topTitle = cand.title?.trim();
+      if (!topTitle) continue;
+      const sumUrl = `https://id.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topTitle.replace(/ /g, '_'))}`;
+      const sumRes = await fetch(sumUrl, { headers, signal: AbortSignal.timeout(3500) });
+      if (!sumRes.ok) continue;
+      const sumJson = (await sumRes.json()) as {
+        title?: string;
+        extract?: string;
+        type?: string;
+        content_urls?: { desktop?: { page?: string } };
+      };
+      if (sumJson.type === 'disambiguation') continue;
+      const extract = String(sumJson.extract ?? '').replace(/\s+/g, ' ').trim();
+      if (extract.length < 25) continue;
+      // Reject off-topic TV shows / homonyms when none of the query's content keywords match title/lead extract
+      const leadCheck = `${topTitle} ${extract.slice(0, 180)}`.toLowerCase();
+      if (keywords.length > 0 && !keywords.some((kw) => leadCheck.includes(kw))) {
+        continue;
+      }
+      let snippet = extract.slice(0, 360);
+      if (extract.length > 360) {
+        const lastPeriod = snippet.lastIndexOf('. ');
+        if (lastPeriod >= 140) {
+          snippet = snippet.slice(0, lastPeriod + 1);
+        } else {
+          const lastSpace = snippet.lastIndexOf(' ');
+          if (lastSpace >= 120) snippet = snippet.slice(0, lastSpace);
+        }
+      }
+      const rawPageUrl = String(sumJson.content_urls?.desktop?.page ?? '');
+      const safeUrl = rawPageUrl.startsWith('https://id.wikipedia.org/')
+        ? rawPageUrl
+        : `https://id.wikipedia.org/wiki/${encodeURIComponent(topTitle.replace(/ /g, '_'))}`;
+      return {
+        title: String(sumJson.title ?? topTitle).slice(0, 120),
+        snippet,
+        url: safeUrl,
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+// Live autoregressive chat inference using Rq-V.0.5 (11.00M hybrid Rust engine)
 app.post('/api/lab/chat', async (req, res) => {
   const release = acquireSubprocessGate(req, res);
   if (!release) return;
   try {
-  const reqModel = String(req.body?.model ?? 'rq');
-  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : reqModel === 'rq4' ? 'rq4' : 'rq';
   const rawMessages = Array.isArray(req.body?.messages) ? req.body.messages : [];
   const cleanTurns = rawMessages
     .slice(-6)
@@ -458,188 +449,107 @@ app.post('/api/lab/chat', async (req, res) => {
   }
 
   const tempNum = Number(req.body?.temp);
-  const temp = Number.isFinite(tempNum) ? Math.max(0, Math.min(1.5, tempNum)) : 0.15;
-  const topK = validateNumericBound(req.body?.topK, 1, 32, 12);
-  const maxTokens = validateNumericBound(req.body?.maxTokens, 16, 224, 160);
+  const temp = Number.isFinite(tempNum) ? Math.max(0, Math.min(1.5, tempNum)) : 0.35;
+  const topK = validateNumericBound(req.body?.topK, 1, 32, 16);
+  const maxTokens = validateNumericBound(req.body?.maxTokens, 16, 128, 72);
   const seed = validateNumericBound(req.body?.seed, 1, 999999, Math.floor(Math.random() * 100000) + 1);
+  const rawThinking = String(req.body?.thinking ?? 'auto');
+  const thinkingMode = ['auto', 'on', 'off'].includes(rawThinking) ? rawThinking : 'auto';
 
-  if (modelKey === 'rq4') {
-    if (!fs.existsSync(RQ4_BIN) || !fs.existsSync(RQ4_CKPT) || !fs.existsSync(RQ4_CMKB)) {
-      res.status(503).json({ error: 'Checkpoint Red Queen v4 belum tersedia.' });
-      return;
-    }
-    const lastUsr = cleanTurns[cleanTurns.length - 1];
-    const t0 = performance.now();
-    try {
-      const { stdout } = await execFileAsync(
-        RQ4_BIN,
-        ['--mode', 'chat', '--ckpt', RQ4_CKPT, '--cmkb', RQ4_CMKB, '--prompt', lastUsr.text, '--max-new', String(Math.min(maxTokens, 96))],
-        { timeout: 15000, maxBuffer: 2 * 1024 * 1024 }
-      );
-      const latencyMs = performance.now() - t0;
-      const parsed = JSON.parse(stdout);
-      res.json({
-        modelId: 'rq4',
-        reply: parsed.reply ?? '',
-        abstained: Boolean(parsed.abstained),
-        thinkTrace: parsed.thinkTrace ?? '',
-        meanCopyGate: parsed.meanCopyGate ?? 0,
-        mkbHit: parsed.mkbProvenance !== 'empty',
-        mkbProvenance: parsed.mkbProvenance ?? 'empty',
-        mkbConfidence: parsed.mkbConfidence ?? 0,
-        mkbTrace: parsed.mkbTrace ?? '',
-        mkbDomain: parsed.mkbProvenance ?? '',
-        mkbSim: parsed.mkbConfidence ?? 0,
-        mkbZ: 0,
-        mkbIdf: 0,
-        mkbFactQ: '',
-        mkbFactA: parsed.mkbTrace ?? '',
-        decodeStateBytes: parsed.decodeStateBytes ?? 218432,
-        latencyMs,
-        tokPerSec: parsed.decodeTokPerSec ?? 0,
-        unknownInputTokens: 0,
-        mkbSignature64: '',
-        promptTokens: [],
-        top5FirstToken: [],
-      });
-      return;
-    } catch (err) {
-      console.error('[lab/chat:rq4]', err);
-      res.status(500).json({ error: 'Inferensi Red Queen v4 gagal.' });
-      return;
-    }
-  }
-
-  if (modelKey === 'rq') {
-    if (!fs.existsSync(RQ_BIN) || !fs.existsSync(RQ_CKPT)) {
-      res.status(503).json({ error: 'Checkpoint Rust red_queen_v3.bin belum tersedia.' });
-      return;
-    }
-    await ensureRqFactsIndex();
-    const lastUsr = cleanTurns[cleanTurns.length - 1];
-    const prior = cleanTurns.slice(0, -1).map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`);
-    const rqArgs = [
-      '--mode', 'chat',
-      '--ckpt', RQ_CKPT,
-      '--facts', RQ_FACTS,
-      '--tau-h', RQ_TAU_H,
-      '--tau-idf', RQ_TAU_IDF,
-      '--prompt', lastUsr.text,
-      '--temp', temp.toFixed(2),
-      '--top-k', String(topK),
-      '--max-new', String(maxTokens),
-      '--rep', '1.12',
-      '--seed', String(seed),
-    ];
-    const includeHistory = req.body?.includeHistory === true;
-    if (includeHistory && prior.length > 0) {
-      rqArgs.push('--history', prior.join('|||'));
-    }
-    const t0 = performance.now();
-    try {
-      const { stdout } = await execFileAsync(RQ_BIN, rqArgs, { timeout: 10000, maxBuffer: 2 * 1024 * 1024 });
-      const latencyMs = performance.now() - t0;
-      const parsed = JSON.parse(stdout);
-      res.json({
-        modelId: 'rq',
-        reply: parsed.reply ?? '',
-        abstained: Boolean(parsed.abstained),
-        thinkTrace: parsed.thinkTrace ?? '',
-        meanCopyGate: parsed.meanCopyGate ?? 0,
-        mkbHit: Boolean(parsed.mkbHit),
-        mkbDomain: parsed.mkbDomain ?? '',
-        mkbSim: parsed.mkbSim ?? 0,
-        mkbZ: parsed.mkbZ ?? 0,
-        mkbIdf: parsed.mkbIdf ?? 0,
-        mkbFactQ: parsed.mkbFactQ ?? '',
-        mkbFactA: parsed.mkbFactA ?? '',
-        meanEntropy: parsed.meanEntropy ?? 0,
-        decodeStateBytes: parsed.decodeStateBytes ?? 444032,
-        latencyMs,
-        tokPerSec: parsed.decodeTokPerSec ?? 0,
-        unknownInputTokens: 0,
-        mkbSignature64: parsed.mkbBits ?? '',
-        mkbHex: parsed.mkbHex ?? '',
-        promptTokens: parsed.promptTokens ?? [],
-        top5FirstToken: parsed.topNext ?? [],
-      });
-      return;
-    } catch (err) {
-      console.error('[lab/chat:rq]', err);
-      res.status(500).json({ error: 'Inferensi Red Queen v3 gagal.' });
-      return;
-    }
-  }
-
-  if (modelKey === 'bpe') {
-    if (!fs.existsSync(BPE_BIN) || !fs.existsSync(BPE_CKPT)) {
-      res.status(503).json({ error: 'Checkpoint Rust hybrid_mkb_bpe.bin belum tersedia.' });
-      return;
-    }
-    const lastUsr = cleanTurns[cleanTurns.length - 1];
-    const prior = cleanTurns.slice(0, -1).map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`);
-    const t0 = performance.now();
-    try {
-      const { stdout } = await execFileAsync(
-        BPE_BIN,
-        [
-          '--mode', 'chat',
-          '--ckpt', BPE_CKPT,
-          '--prompt', lastUsr.text,
-          '--history', prior.join('|||'),
-          '--temp', temp.toFixed(2),
-          '--top-k', String(topK),
-          '--max-new', String(maxTokens),
-          '--rep', '1.15',
-          '--seed', String(seed),
-        ],
-        { timeout: 10000, maxBuffer: 2 * 1024 * 1024 }
-      );
-      const latencyMs = performance.now() - t0;
-      const parsed = JSON.parse(stdout);
-      res.json({
-        modelId: 'bpe',
-        reply: parsed.reply ?? '',
-        latencyMs,
-        tokPerSec: parsed.decodeTokPerSec ?? 0,
-        unknownInputTokens: 0,
-        mkbSignature64: parsed.mkbBits ?? '',
-        mkbHex: parsed.mkbHex ?? '',
-        promptTokens: parsed.promptTokens ?? [],
-        top5FirstToken: parsed.topNext ?? [],
-      });
-      return;
-    } catch (err) {
-      console.error('[lab/chat:bpe]', err);
-      res.status(500).json({ error: 'Inferensi model Byte-BPE gagal.' });
-      return;
-    }
-  }
-
-  if (!fs.existsSync(LM_BIN) || !fs.existsSync(LM_CKPT)) {
-    res.status(503).json({ error: 'Checkpoint Rust hybrid_mkb_lm.bin belum tersedia.' });
+  if (!fs.existsSync(RQ5_BIN) || !fs.existsSync(RQ5_CKPT) || !fs.existsSync(RQ4_CMKB)) {
+    res.status(503).json({ error: 'Checkpoint Rq-V.0.5 belum tersedia.' });
     return;
   }
-  const prompt = cleanTurns.map((t: { role: string; text: string }) => `<${t.role}> ${t.text}`).join(' ') + ' <bot>';
+  const lastUsr = cleanTurns[cleanTurns.length - 1];
+  const historyCtx = cleanTurns.length > 1
+    ? cleanTurns
+        .slice(0, -1)
+        .slice(-4)
+        .map((m: { role: string; text: string }) => `${m.role === 'usr' ? 'U' : 'B'}: ${m.text.slice(0, 75)}`)
+        .join(' | ')
+        .slice(0, 180)
+    : '';
+  const t0 = performance.now();
   try {
-    const { stdout } = await execFileAsync(
-      LM_BIN,
-      [
-        '--mode', 'chat',
-        '--ckpt', LM_CKPT,
-        '--prompt', prompt,
-        '--temp', temp.toFixed(2),
-        '--top-k', String(topK),
-        '--max-tokens', String(maxTokens),
-        '--seed', String(seed),
-      ],
-      { timeout: 10000, maxBuffer: 2 * 1024 * 1024 }
-    );
-    const parsed = JSON.parse(stdout);
-    res.json({ ...parsed, modelId: 'word', promptTokens: [] });
+    const baseArgs = [
+      '--mode', 'chat',
+      '--ckpt', RQ5_CKPT,
+      '--cmkb', RQ4_CMKB,
+      '--prompt', lastUsr.text,
+      '--thinking', thinkingMode,
+      '--temp', temp.toFixed(2),
+      '--top-k', String(topK),
+      '--seed', String(seed),
+      '--max-new', String(Math.min(maxTokens, 96)),
+    ];
+    if (historyCtx) {
+      baseArgs.push('--history', historyCtx);
+    }
+    const { stdout } = await execFileAsync(RQ5_BIN, baseArgs, {
+      timeout: 30000,
+      maxBuffer: 2 * 1024 * 1024,
+    });
+    let parsed = JSON.parse(stdout);
+    let wikiInfo: WikiSummaryResult | null = null;
+    if (parsed.abstained && lastUsr.text.trim().length >= 4 && !TRIVIAL_GREETING_RE.test(lastUsr.text.trim())) {
+      wikiInfo = await fetchWikipediaIdSummary(lastUsr.text);
+      if (wikiInfo) {
+        const retryArgs = [
+          '--mode', 'chat',
+          '--ckpt', RQ5_CKPT,
+          '--cmkb', RQ4_CMKB,
+          '--prompt', lastUsr.text,
+          '--thinking', 'auto',
+          '--temp', Math.min(temp, 0.25).toFixed(2),
+          '--top-k', String(topK),
+          '--seed', String(seed),
+          '--max-new', String(Math.min(maxTokens, 96)),
+          '--mem', wikiInfo.snippet.length > 280
+            ? wikiInfo.snippet.slice(0, 280).replace(/\s+\S*$/, '')
+            : wikiInfo.snippet,
+        ];
+        const retryRes = await execFileAsync(
+          RQ5_BIN,
+          retryArgs,
+          { timeout: 30000, maxBuffer: 2 * 1024 * 1024 }
+        );
+        parsed = JSON.parse(retryRes.stdout);
+      }
+    }
+    const latencyMs = performance.now() - t0;
+    res.json({
+      modelId: 'rq5',
+      reply: parsed.reply ?? '',
+      abstained: Boolean(parsed.abstained),
+      thinkTrace: parsed.thinkTrace ?? '',
+      meanCopyGate: parsed.meanCopyGate ?? 0,
+      mkbHit: parsed.mkbProvenance !== 'empty',
+      mkbProvenance: parsed.mkbProvenance ?? 'empty',
+      mkbConfidence: parsed.mkbConfidence ?? 0,
+      mkbTrace: parsed.mkbTrace ?? '',
+      mkbDomain: parsed.mkbProvenance ?? '',
+      mkbSim: parsed.mkbConfidence ?? 0,
+      mkbZ: 0,
+      mkbIdf: 0,
+      mkbFactQ: '',
+      mkbFactA: parsed.mkbTrace ?? '',
+      webGrounded: Boolean(wikiInfo),
+      webSourceTitle: wikiInfo?.title ?? '',
+      webSourceUrl: wikiInfo?.url ?? '',
+      webSnippet: wikiInfo?.snippet ?? '',
+      decodeStateBytes: parsed.decodeStateBytes ?? 1067016,
+      latencyMs,
+      tokPerSec: parsed.decodeTokPerSec ?? 0,
+      unknownInputTokens: 0,
+      mkbSignature64: '',
+      promptTokens: [],
+      top5FirstToken: [],
+    });
+    return;
   } catch (err) {
-    console.error('[lab/chat:word]', err);
-    res.status(500).json({ error: 'Inferensi model Word gagal.' });
+    console.error('[lab/chat:rq5]', err);
+    res.status(500).json({ error: 'Inferensi Rq-V.0.5 gagal.' });
+    return;
   }
   } finally {
     release();

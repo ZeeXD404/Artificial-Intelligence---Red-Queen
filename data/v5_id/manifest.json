@@ -1,0 +1,23 @@
+{
+  "lorth_casual_tr_raw": 1035,
+  "lorth_casual_va": 171,
+  "alpaca_id_tr": 19805,
+  "kbbi_defs_tr": 8440,
+  "baku_pairs_raw": 1453,
+  "kamus_alay_pairs_tr": 5500,
+  "kamus_alay_ctx_tr": 3020,
+  "facqa_id_tr": 1822,
+  "social_emot_smsa_tr": 5500,
+  "wiki_id_tr": 534,
+  "think_cot_tr": 11880,
+  "idk_abstain_tr": 3740,
+  "train_total_lines": 65428,
+  "train_bytes": 12044220,
+  "val_id_lines": 541,
+  "val_id_casual_lines": 211,
+  "val_think_lines": 180,
+  "pct_chat_id": 39.4,
+  "pct_slang_kbbi_discourse": 39.6,
+  "pct_think_cot": 18.2,
+  "pct_idk_abstain": 5.7
+}

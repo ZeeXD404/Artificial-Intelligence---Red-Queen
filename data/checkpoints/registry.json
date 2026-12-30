@@ -1,16 +1,26 @@
 {
-  "active_v4": {
-    "experiment_id": "rq4-curated-r5",
-    "path": "data/checkpoints/red_queen_v4.bin",
-    "parent": "none (fresh v4)",
-    "params": 652121,
-    "bytes": 2611664,
-    "steps": 2400,
-    "best_val_loss": 4.1875,
-    "best_ppl": 65.85
+  "active_model": {
+    "name": "Rq-V.0.5",
+    "experiment_id": "rq-v0.5-sft15",
+    "architecture": "Engram O(1) N-gram Hash Memory + 3:1 Vector-Gated DeltaNet (RWKV-7/GDN) & RoPE Attn (seq_len=192) + 2-Pass Looped Depth Core (6 eff. layers) + Sparse Micro-MoE SwiGLU (6x top-2, aux-loss-free) + CMKB 1024b FiLM + Copy-Pointer",
+    "tokenizer": "indonesian-byte-bpe-4096",
+    "path": "data/checkpoints/rq_v05.bin",
+    "params": 11002701,
+    "emb_params": 1048576,
+    "engram_params": 3793408,
+    "mixer_params": 1253132,
+    "moe_bridge_params": 4907585,
+    "bytes": 44034005,
+    "steps": 2494,
+    "total_tokens": 1378592,
+    "val_id_loss": 4.6447,
+    "val_id_ppl": 104.03,
+    "val_casual_ppl": 280.18,
+    "val_think_ppl": 8.47,
+    "think_trace_rate": 1.0,
+    "think_acc": 0.2,
+    "idk_rate": 1.0,
+    "decode_tok_per_sec": 776.3
   },
-  "preserved_legacy": [
-    "data/checkpoints/red_queen_v3.bin",
-    "data/checkpoints/red_queen_v2.bin"
-  ]
+  "preserved_legacy": []
 }

@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id_clean.bin",
+  "params": 652121,
+  "steps": 2550,
+  "total_tokens": 1924138,
+  "val_id_loss": 2.5208,
+  "val_id_ppl": 12.44,
+  "val_casual_loss": 2.5268,
+  "val_casual_ppl": 12.51,
+  "val_think_loss": 1.1201,
+  "val_think_ppl": 3.07,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 7,
+  "think_holdout_acc": 0.1400,
+  "think_trace_rate": 0.9800,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 20,
+  "idk_abstain_rate": 0.5000,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"Salah satu kabar kayak dari kacor yang berarti dari hal ini adalah \"Sosis dan Senat yang dari Sufosi Mereka dan \"Provis Presiden\" dan","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1534.7},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"Kalau potongan yang disegi dari spesiat yang bersih.","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1607.7},
+    {"prompt":"berapa 24 + 19?","think":"satuan 1+2=8 u=8 c=0; puluhan 2+2+0=6","reply":"88.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1744.4},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"tanya=paling pendek -> ujung kanan; pas1=Budi>Budi; pas2=Budi>Cra; ujung=Budi","reply":"Budi.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1749.8},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":3256.6},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"1. Tembang 2. Baga 2. Harang 7. Prak 8. Mereka 9. Gili 3. Kata 4. Noga","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1528.9}
+  ]
+}

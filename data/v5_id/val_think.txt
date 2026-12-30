@@ -1,0 +1,180 @@
+<mem> </mem> <usr> berapa 5 + 3? <bot> <think> 5+3=8 </think> 8. <eos>
+<mem> </mem> <usr> berapa 3 x 3? <bot> <think> 3*3=9 </think> 9. <eos>
+<mem> </mem> <usr> berapa 9 - 0 - 0? <bot> <think> 9-0-0=9 </think> 9. <eos>
+<mem> </mem> <usr> mana lebih kecil antara 59 dan 6? <bot> <think> pad 59 vs 06: 5>0; kanan=6 </think> 6. <eos>
+<mem> </mem> <usr> berapa 7 x 8? <bot> <think> 7*5=35; 7*3=21; satuan 5+1=6 u=6 c=0; puluhan 3+2+0=5 </think> 56. <eos>
+<mem> </mem> <usr> berapa 3 + 7 + 1? <bot> <think> 3+7+1=11 </think> 11. <eos>
+<mem> </mem> <usr> berapa 10 x 2? <bot> <think> 10*2=20 </think> 20. <eos>
+<mem> </mem> <usr> berapa 10 x 9? <bot> <think> 10*9=90 </think> 90. <eos>
+<mem> </mem> <usr> jika Budi lebih tua dari Gita dan Gita lebih tua dari Joko, siapa yang paling muda? <bot> <think> tanya=paling muda -> ujung kanan; pas1=Budi>Gita; pas2=Gita>Joko; ujung=Joko </think> Joko. <eos>
+<mem> </mem> <usr> berapa 8 - 0 - 1? <bot> <think> 8-0-1=7 </think> 7. <eos>
+<mem> </mem> <usr> jika Eka lebih tua dari Hadi dan Hadi lebih tua dari Kira, siapa yang paling muda? <bot> <think> tanya=paling muda -> ujung kanan; pas1=Eka>Hadi; pas2=Hadi>Kira; ujung=Kira </think> Kira. <eos>
+<mem> </mem> <usr> berapa 80 + 49? <bot> <think> satuan 0+9=9 u=9 c=0; puluhan 8+4+0=12 </think> 129. <eos>
+<mem> </mem> <usr> hitung 90 dikurangi 63 <bot> <think> satuan 10-3=7 pinjam 1; puluhan 9-6-1=2 </think> 27. <eos>
+<mem> </mem> <usr> berapa 4 x 5? <bot> <think> 4*5=20 </think> 20. <eos>
+<mem> </mem> <usr> jika suatu benda logam maka pasti menghantarkan panas. diketahui aluminium adalah logam. apa kesimpulannya? <bot> <think> modus ponens: aluminium = logam -> menghantarkan panas </think> aluminium pasti menghantarkan panas. <eos>
+<mem> </mem> <usr> berapa 3 x 9? <bot> <think> 3*5=15; 3*4=12; satuan 5+2=7 u=7 c=0; puluhan 1+1+0=2 </think> 27. <eos>
+<mem> </mem> <usr> jika Fajar lebih ringan dari Yogi dan Yogi lebih ringan dari Tono, siapa yang paling berat? <bot> <think> tanya=paling berat -> ujung kiri; pas1=Tono>Yogi; pas2=Yogi>Fajar; ujung=Tono </think> Tono. <eos>
+<mem> </mem> <usr> berapa 71 - 61? <bot> <think> satuan 1-1=0 pinjam 0; puluhan 7-6-0=1 </think> 10. <eos>
+<mem> </mem> <usr> mana lebih kecil antara 10 dan 7? <bot> <think> pad 10 vs 07: 1>0; kanan=7 </think> 7. <eos>
+<mem> </mem> <usr> jika hujan maka jalan basah. jalan tidak basah. apakah sedang hujan? <bot> <think> modus tollens: jalan tidak basah -> tidak hujan </think> Tidak, tidak hujan. <eos>
+<mem> </mem> <usr> berapa 82 + 64? <bot> <think> satuan 2+4=6 u=6 c=0; puluhan 8+6+0=14 </think> 146. <eos>
+<mem> </mem> <usr> bandingkan 7 vs 22 <bot> <think> pad 07 vs 22: 0<2; kanan=22 </think> 22. <eos>
+<mem> </mem> <usr> berapa 7 x 6? <bot> <think> 7*5=35; 7*1=7; satuan 5+7=12 u=2 c=1; puluhan 3+0+1=4 </think> 42. <eos>
+<mem> </mem> <usr> jika baterai habis maka ponsel mati. ponsel menyala. apakah sedang baterai habis? <bot> <think> modus tollens: ponsel menyala -> tidak baterai habis </think> Tidak, tidak baterai habis. <eos>
+<mem> </mem> <usr> hitung 11 dikali 7 <bot> <think> 11*5=55; 11*2=22; satuan 5+2=7 u=7 c=0; puluhan 5+2+0=7 </think> 77. <eos>
+<mem> </mem> <usr> semua logam menghantarkan listrik. kayu kering bukan logam. apakah kayu kering pasti logam? <bot> <think> premis: kayu kering bukan logam; syarat tidak terpenuhi </think> Tidak, kayu kering bukan logam. <eos>
+<mem> </mem> <usr> berapa 70 + 48? <bot> <think> satuan 0+8=8 u=8 c=0; puluhan 7+4+0=11 </think> 118. <eos>
+<mem> </mem> <usr> hitung 4 dikali 10 <bot> <think> 4*10=40 </think> 40. <eos>
+<mem> </mem> <usr> mana lebih besar antara 73 dan 75? <bot> <think> pad 73 vs 75: 7=7, 3<5; kanan=75 </think> 75. <eos>
+<mem> </mem> <usr> jika Dina lebih tua dari Hadi dan Hadi lebih tua dari Tono, siapa yang paling tua? <bot> <think> tanya=paling tua -> ujung kiri; pas1=Dina>Hadi; pas2=Hadi>Tono; ujung=Dina </think> Dina. <eos>
+<mem> </mem> <usr> jika Hadi lebih berat dari Zara, Zara lebih berat dari Gita, dan Gita lebih berat dari Fajar, siapa yang paling ringan? <bot> <think> tanya=paling ringan -> ujung kanan; pas1=Hadi>Zara; pas2=Zara>Gita; pas3=Gita>Fajar; ujung=Fajar </think> Fajar. <eos>
+<mem> </mem> <usr> jika Cici lebih berat dari Oki dan Oki lebih berat dari Wati, siapa yang paling ringan? <bot> <think> tanya=paling ringan -> ujung kanan; pas1=Cici>Oki; pas2=Oki>Wati; ujung=Wati </think> Wati. <eos>
+<mem> </mem> <usr> berapa 2 x 3? <bot> <think> 2*3=6 </think> 6. <eos>
+<mem> </mem> <usr> jika Joko lebih pendek dari Nino dan Nino lebih pendek dari Putri, siapa yang paling tinggi? <bot> <think> tanya=paling tinggi -> ujung kiri; pas1=Putri>Nino; pas2=Nino>Joko; ujung=Putri </think> Putri. <eos>
+<mem> </mem> <usr> berapa 9 x 3? <bot> <think> 9*3=27 </think> 27. <eos>
+<mem> </mem> <usr> hitung (13 + 8) lalu kurangi 16 <bot> <think> tahap 1: 13+8=21; tahap 2: 21-16=5 </think> 5. <eos>
+<mem> </mem> <usr> mana lebih besar antara 22 dan 27? <bot> <think> pad 22 vs 27: 2=2, 2<7; kanan=27 </think> 27. <eos>
+<mem> </mem> <usr> berapa 6 + 8? <bot> <think> 6+8=14 </think> 14. <eos>
+<mem> </mem> <usr> berapa 9 - 5? <bot> <think> 9-5=4 </think> 4. <eos>
+<mem> </mem> <usr> hitung 66 dikurangi 19 <bot> <think> satuan 16-9=7 pinjam 1; puluhan 6-1-1=4 </think> 47. <eos>
+<mem> </mem> <usr> berapa 11 - 5? <bot> <think> 11-5=6 </think> 6. <eos>
+<mem> </mem> <usr> berapa 8 - 2? <bot> <think> 8-2=6 </think> 6. <eos>
+<mem> </mem> <usr> berapa 9 x 12? <bot> <think> 9*10=90; 9*2=18; satuan 0+8=8 u=8 c=0; puluhan 9+1+0=10 </think> 108. <eos>
+<mem> </mem> <usr> berapa 8 + 5 + 1? <bot> <think> 8+5+1=14 </think> 14. <eos>
+<mem> </mem> <usr> jika Cici lebih besar dari Mira dan Mira lebih besar dari Joko, siapa yang paling kecil? <bot> <think> tanya=paling kecil -> ujung kanan; pas1=Cici>Mira; pas2=Mira>Joko; ujung=Joko </think> Joko. <eos>
+<mem> </mem> <usr> berapa 87 + 11? <bot> <think> satuan 7+1=8 u=8 c=0; puluhan 8+1+0=9 </think> 98. <eos>
+<mem> </mem> <usr> jika Lina lebih lambat dari Budi dan Budi lebih lambat dari Indra, siapa yang paling cepat? <bot> <think> tanya=paling cepat -> ujung kiri; pas1=Indra>Budi; pas2=Budi>Lina; ujung=Indra </think> Indra. <eos>
+<mem> </mem> <usr> berapa 19 + 88? <bot> <think> satuan 9+8=17 u=7 c=1; puluhan 1+8+1=10 </think> 107. <eos>
+<mem> </mem> <usr> semua prima genap habis dibagi dua. angka 9 bukan prima genap. apakah angka 9 pasti prima genap? <bot> <think> premis: angka 9 bukan prima genap; syarat tidak terpenuhi </think> Tidak, angka 9 bukan prima genap. <eos>
+<mem> </mem> <usr> hitung 88 dikurangi 49 <bot> <think> satuan 18-9=9 pinjam 1; puluhan 8-4-1=3 </think> 39. <eos>
+<mem> </mem> <usr> jika Fajar lebih berat dari Rani dan Rani lebih berat dari Tono, siapa yang paling berat? <bot> <think> tanya=paling berat -> ujung kiri; pas1=Fajar>Rani; pas2=Rani>Tono; ujung=Fajar </think> Fajar. <eos>
+<mem> </mem> <usr> berapa 60 + 34? <bot> <think> satuan 0+4=4 u=4 c=0; puluhan 6+3+0=9 </think> 94. <eos>
+<mem> </mem> <usr> berapa 5 - 2? <bot> <think> 5-2=3 </think> 3. <eos>
+<mem> </mem> <usr> jika Kira lebih cepat dari Fajar dan Fajar lebih cepat dari Indra, siapa yang paling lambat? <bot> <think> tanya=paling lambat -> ujung kanan; pas1=Kira>Fajar; pas2=Fajar>Indra; ujung=Indra </think> Indra. <eos>
+<mem> </mem> <usr> berapa 7 x 7? <bot> <think> 7*5=35; 7*2=14; satuan 5+4=9 u=9 c=0; puluhan 3+1+0=4 </think> 49. <eos>
+<mem> </mem> <usr> berapa 32 + 91? <bot> <think> satuan 2+1=3 u=3 c=0; puluhan 3+9+0=12 </think> 123. <eos>
+<mem> </mem> <usr> jika Oki lebih besar dari Yogi dan Yogi lebih besar dari Dina, siapa yang paling kecil? <bot> <think> tanya=paling kecil -> ujung kanan; pas1=Oki>Yogi; pas2=Yogi>Dina; ujung=Dina </think> Dina. <eos>
+<mem> </mem> <usr> hitung (20 + 12) lalu kurangi 18 <bot> <think> tahap 1: 20+12=32; tahap 2: 32-18=14 </think> 14. <eos>
+<mem> </mem> <usr> berapa 8 x 7? <bot> <think> 8*5=40; 8*2=16; satuan 0+6=6 u=6 c=0; puluhan 4+1+0=5 </think> 56. <eos>
+<mem> </mem> <usr> berapa 26 - 17? <bot> <think> satuan 16-7=9 pinjam 1; puluhan 2-1-1=0 </think> 9. <eos>
+<mem> </mem> <usr> berapa 3 + 2 + 1? <bot> <think> 3+2+1=6 </think> 6. <eos>
+<mem> </mem> <usr> berapa 26 - 13? <bot> <think> satuan 6-3=3 pinjam 0; puluhan 2-1-0=1 </think> 13. <eos>
+<mem> </mem> <usr> berapa 67 + 62? <bot> <think> satuan 7+2=9 u=9 c=0; puluhan 6+6+0=12 </think> 129. <eos>
+<mem> </mem> <usr> berapa 6 x 11? <bot> <think> 6*10=60; 6*1=6; satuan 0+6=6 u=6 c=0; puluhan 6+0+0=6 </think> 66. <eos>
+<mem> </mem> <usr> jika Nino lebih besar dari Budi dan Budi lebih besar dari Oki, siapa yang paling besar? <bot> <think> tanya=paling besar -> ujung kiri; pas1=Nino>Budi; pas2=Budi>Oki; ujung=Nino </think> Nino. <eos>
+<mem> </mem> <usr> jika Zara lebih berat dari Rani, Rani lebih berat dari Sari, dan Sari lebih berat dari Kira, siapa yang paling berat? <bot> <think> tanya=paling berat -> ujung kiri; pas1=Zara>Rani; pas2=Rani>Sari; pas3=Sari>Kira; ujung=Zara </think> Zara. <eos>
+<mem> </mem> <usr> jika Oki lebih tinggi dari Tono dan Tono lebih tinggi dari Mira, siapa yang paling tinggi? <bot> <think> tanya=paling tinggi -> ujung kiri; pas1=Oki>Tono; pas2=Tono>Mira; ujung=Oki </think> Oki. <eos>
+<mem> </mem> <usr> berapa 12 + 89? <bot> <think> satuan 2+9=11 u=1 c=1; puluhan 1+8+1=10 </think> 101. <eos>
+<mem> </mem> <usr> mana lebih kecil antara 96 dan 8? <bot> <think> pad 96 vs 08: 9>0; kanan=8 </think> 8. <eos>
+<mem> </mem> <usr> mana lebih besar antara 10 dan 11? <bot> <think> pad 10 vs 11: 1=1, 0<1; kanan=11 </think> 11. <eos>
+<mem> </mem> <usr> jika Sari lebih besar dari Wati, Wati lebih besar dari Mira, dan Mira lebih besar dari Putri, siapa yang paling kecil? <bot> <think> tanya=paling kecil -> ujung kanan; pas1=Sari>Wati; pas2=Wati>Mira; pas3=Mira>Putri; ujung=Putri </think> Putri. <eos>
+<mem> </mem> <usr> berapa 74 - 34? <bot> <think> satuan 4-4=0 pinjam 0; puluhan 7-3-0=4 </think> 40. <eos>
+<mem> </mem> <usr> berapa 11 x 9? <bot> <think> 11*5=55; 11*4=44; satuan 5+4=9 u=9 c=0; puluhan 5+4+0=9 </think> 99. <eos>
+<mem> </mem> <usr> berapa 48 - 19? <bot> <think> satuan 18-9=9 pinjam 1; puluhan 4-1-1=2 </think> 29. <eos>
+<mem> </mem> <usr> hitung (20 + 16) lalu kurangi 7 <bot> <think> tahap 1: 20+16=36; tahap 2: 36-7=29 </think> 29. <eos>
+<mem> </mem> <usr> jika lampu mati maka ruangan gelap. ruangan terang. apakah sedang lampu mati? <bot> <think> modus tollens: ruangan terang -> tidak lampu mati </think> Tidak, tidak lampu mati. <eos>
+<mem> </mem> <usr> berapa 18 - 9? <bot> <think> 18-9=9 </think> 9. <eos>
+<mem> </mem> <usr> berapa 11 x 11? <bot> <think> 11*10=110; 11*1=11; satuan 0+1=1 u=1 c=0; puluhan 11+1+0=12 </think> 121. <eos>
+<mem> </mem> <usr> jika Andi lebih berat dari Zara dan Zara lebih berat dari Gita, siapa yang paling ringan? <bot> <think> tanya=paling ringan -> ujung kanan; pas1=Andi>Zara; pas2=Zara>Gita; ujung=Gita </think> Gita. <eos>
+<mem> </mem> <usr> berapa 8 - 3 - 0? <bot> <think> 8-3-0=5 </think> 5. <eos>
+<mem> </mem> <usr> berapa 7 x 11? <bot> <think> 7*10=70; 7*1=7; satuan 0+7=7 u=7 c=0; puluhan 7+0+0=7 </think> 77. <eos>
+<mem> </mem> <usr> berapa 13 + 27? <bot> <think> satuan 3+7=10 u=0 c=1; puluhan 1+2+1=4 </think> 40. <eos>
+<mem> </mem> <usr> jika suhu di bawah nol maka air membeku. air tetap cair. apakah sedang suhu di bawah nol? <bot> <think> modus tollens: air tetap cair -> tidak suhu di bawah nol </think> Tidak, tidak suhu di bawah nol. <eos>
+<mem> </mem> <usr> hitung 10 dikali 11 <bot> <think> 10*11=110 </think> 110. <eos>
+<mem> </mem> <usr> berapa 5 x 6? <bot> <think> 5*5=25; 5*1=5; satuan 5+5=10 u=0 c=1; puluhan 2+0+1=3 </think> 30. <eos>
+<mem> </mem> <usr> jika Tono lebih besar dari Dina, Dina lebih besar dari Fajar, dan Fajar lebih besar dari Budi, siapa yang paling kecil? <bot> <think> tanya=paling kecil -> ujung kanan; pas1=Tono>Dina; pas2=Dina>Fajar; pas3=Fajar>Budi; ujung=Budi </think> Budi. <eos>
+<mem> </mem> <usr> berapa 89 - 68? <bot> <think> satuan 9-8=1 pinjam 0; puluhan 8-6-0=2 </think> 21. <eos>
+<mem> </mem> <usr> hitung (29 + 22) lalu kurangi 36 <bot> <think> tahap 1: 29+22=51; tahap 2: 51-36=15 </think> 15. <eos>
+<mem> </mem> <usr> jika Indra lebih besar dari Wati dan Wati lebih besar dari Hadi, siapa yang paling kecil? <bot> <think> tanya=paling kecil -> ujung kanan; pas1=Indra>Wati; pas2=Wati>Hadi; ujung=Hadi </think> Hadi. <eos>
+<mem> </mem> <usr> mana lebih besar antara 70 dan 76? <bot> <think> pad 70 vs 76: 7=7, 0<6; kanan=76 </think> 76. <eos>
+<mem> </mem> <usr> bandingkan 13 vs 14 <bot> <think> pad 13 vs 14: 1=1, 3<4; kanan=14 </think> 14. <eos>
+<mem> </mem> <usr> hitung (27 + 7) lalu kurangi 19 <bot> <think> tahap 1: 27+7=34; tahap 2: 34-19=15 </think> 15. <eos>
+<mem> </mem> <usr> jika Nino lebih tua dari Oki dan Oki lebih tua dari Lina, siapa yang paling tua? <bot> <think> tanya=paling tua -> ujung kiri; pas1=Nino>Oki; pas2=Oki>Lina; ujung=Nino </think> Nino. <eos>
+<mem> </mem> <usr> jika Joko lebih muda dari Yogi dan Yogi lebih muda dari Budi, siapa yang paling tua? <bot> <think> tanya=paling tua -> ujung kiri; pas1=Budi>Yogi; pas2=Yogi>Joko; ujung=Budi </think> Budi. <eos>
+<mem> </mem> <usr> berapa 96 - 37? <bot> <think> satuan 16-7=9 pinjam 1; puluhan 9-3-1=5 </think> 59. <eos>
+<mem> </mem> <usr> berapa 7 + 0? <bot> <think> 7+0=7 </think> 7. <eos>
+<mem> </mem> <usr> berapa 23 + 26? <bot> <think> satuan 3+6=9 u=9 c=0; puluhan 2+2+0=4 </think> 49. <eos>
+<mem> </mem> <usr> jika Dina lebih berat dari Putri dan Putri lebih berat dari Tono, siapa yang paling berat? <bot> <think> tanya=paling berat -> ujung kiri; pas1=Dina>Putri; pas2=Putri>Tono; ujung=Dina </think> Dina. <eos>
+<mem> </mem> <usr> jika kode bebas bug sintaks maka program terkompilasi. program gagal kompilasi. apakah sedang kode bebas bug sintaks? <bot> <think> modus tollens: program gagal kompilasi -> tidak kode bebas bug sintaks </think> Tidak, tidak kode bebas bug sintaks. <eos>
+<mem> </mem> <usr> mana lebih besar antara 17 dan 14? <bot> <think> pad 17 vs 14: 1=1, 7>4; kiri=17 </think> 17. <eos>
+<mem> </mem> <usr> hitung (23 + 23) lalu kurangi 36 <bot> <think> tahap 1: 23+23=46; tahap 2: 46-36=10 </think> 10. <eos>
+<mem> </mem> <usr> berapa 6 - 2 - 0? <bot> <think> 6-2-0=4 </think> 4. <eos>
+<mem> </mem> <usr> berapa 9 x 8? <bot> <think> 9*5=45; 9*3=27; satuan 5+7=12 u=2 c=1; puluhan 4+2+1=7 </think> 72. <eos>
+<mem> </mem> <usr> berapa 8 - 4 - 1? <bot> <think> 8-4-1=3 </think> 3. <eos>
+<mem> </mem> <usr> berapa 95 - 30? <bot> <think> satuan 5-0=5 pinjam 0; puluhan 9-3-0=6 </think> 65. <eos>
+<mem> </mem> <usr> berapa 6 - 2 - 1? <bot> <think> 6-2-1=3 </think> 3. <eos>
+<mem> </mem> <usr> mana lebih besar antara 37 dan 39? <bot> <think> pad 37 vs 39: 3=3, 7<9; kanan=39 </think> 39. <eos>
+<mem> </mem> <usr> jika Wati lebih cepat dari Sari dan Sari lebih cepat dari Fajar, siapa yang paling cepat? <bot> <think> tanya=paling cepat -> ujung kiri; pas1=Wati>Sari; pas2=Sari>Fajar; ujung=Wati </think> Wati. <eos>
+<mem> </mem> <usr> berapa 14 - 8? <bot> <think> 14-8=6 </think> 6. <eos>
+<mem> </mem> <usr> berapa 34 - 21? <bot> <think> satuan 4-1=3 pinjam 0; puluhan 3-2-0=1 </think> 13. <eos>
+<mem> </mem> <usr> semua planet mengorbit bintang. komet bukan planet. apakah komet pasti planet? <bot> <think> premis: komet bukan planet; syarat tidak terpenuhi </think> Tidak, komet bukan planet. <eos>
+<mem> </mem> <usr> jika Gita lebih cepat dari Tono dan Tono lebih cepat dari Budi, siapa yang paling lambat? <bot> <think> tanya=paling lambat -> ujung kanan; pas1=Gita>Tono; pas2=Tono>Budi; ujung=Budi </think> Budi. <eos>
+<mem> </mem> <usr> hitung (12 + 24) lalu kurangi 32 <bot> <think> tahap 1: 12+24=36; tahap 2: 36-32=4 </think> 4. <eos>
+<mem> </mem> <usr> berapa 8 + 9? <bot> <think> 8+9=17 </think> 17. <eos>
+<mem> </mem> <usr> berapa 78 + 69? <bot> <think> satuan 8+9=17 u=7 c=1; puluhan 7+6+1=14 </think> 147. <eos>
+<mem> </mem> <usr> hitung hasil 38 + 76 <bot> <think> satuan 8+6=14 u=4 c=1; puluhan 3+7+1=11 </think> 114. <eos>
+<mem> </mem> <usr> hitung hasil 34 + 22 <bot> <think> satuan 4+2=6 u=6 c=0; puluhan 3+2+0=5 </think> 56. <eos>
+<mem> </mem> <usr> jika Tono lebih berat dari Eka dan Eka lebih berat dari Budi, siapa yang paling ringan? <bot> <think> tanya=paling ringan -> ujung kanan; pas1=Tono>Eka; pas2=Eka>Budi; ujung=Budi </think> Budi. <eos>
+<mem> </mem> <usr> berapa 6 + 8 + 1? <bot> <think> 6+8+1=15 </think> 15. <eos>
+<mem> </mem> <usr> berapa 9 - 7 - 1? <bot> <think> 9-7-1=1 </think> 1. <eos>
+<mem> Negara yang diurutkan berdasarkan jumlah orang yang berbicara bahasa Spanyol sebagai bahasa utama adalah: 1. Meksiko 2. Spanyol 3. Chile 4. Bolivia </mem> <usr> Terangkan idiom dengan bahasa yang lebih sederhana. Teman saya menyepelekan sesuatu yang sebenarnya terlalu sulit baginya. <bot> <idk> <eos>
+<mem> Menurut Sudardjo, lahan di kawasan hutan produksi Tangketada, Kabupaten Kolaka, yang telah diolah dan siap ditanami kelapa sawit awal tahun depan meliputi 9.567, 51 hektar dari target seluas 10.000 hektar areal kebun petani setempat yang akan menjadi plasma. Kebun intinya direncanakan 23.000 hektar yang calon lokasinya juga berstatus kawasan hutan produksi. </mem> <usr> Pada tahun berapakah, Teguh Karya lahir? <bot> <idk> <eos>
+<mem> </mem> <usr> Apakah kalimat berikut merupakan kalimat interogatif, deklaratif, imperatif atau ekspresif? Apa yang sedang kamu cari? <bot> <idk> <eos>
+<mem> </mem> <usr> kapan hujan turun di kota xylar besok pagi? <bot> <idk> <eos>
+<mem> </mem> <usr> apa arti kata gaul kakakgh? <bot> <idk> <eos>
+<mem> "Cyberattack Strikes Major Company, Compromising Millions of Users' Data" </mem> <usr> Name two foods that are high in protein. <bot> <idk> <eos>
+<mem> </mem> <usr> Dimanakah International Rice Conference 2005 berlangsung? <bot> <idk> <eos>
+<mem> Nada teks yang diberikan menyampaikan kekhawatiran atau kecemasan. </mem> <usr> Identifikasi jenis kuadri lateral yang terbentuk oleh titik-titik (1,2), (3,4), (5,10), dan (7,6). <bot> <idk> <eos>
+<mem> </mem> <usr> berapa harga tiket roket ke jupiter tahun 2095? <bot> <idk> <eos>
+<mem> Lawan politik Koizumi, Katsuya Okada ( Ketua Partai Demokratik Jepang / DJP ), mengatakan perekonomian tidak akan bisa berubah dengan reformasi Pos Jepang. Ada banyak isu yang harus diatasi seperti proses berkurangnya jumlah penduduk usia produktif. </mem> <usr> Kapan Peraturan Menteri Keuangan No 95 / PMK / 02/2005 tentang Pajak Ekspor Komoditas Batu Bara dikeluarkan? <bot> <idk> <eos>
+<mem> Dia telah melakukan banyak kebaikan. </mem> <usr> Tulislah sebuah kalimat yang menekankan pentingnya manajemen waktu. <bot> <idk> <eos>
+<mem> Matahari itu terbenam juga! Demikian Bill Emmott menuliskan lewat bukunya berjudul " The Sun Also Sets " pada 1989. Buku itu ditulis karena pada awal 1990 - an, perekonomian Jepang sudah melesu. Indeks saham Nikkei, harga rata-rata 225 perusahaan blue chips Jepang tak pernah lagi menyentuh angka 21.000 poin, dan kini paling tinggi 12.000 poin. </mem> <usr> kapan Presiden Timor Leste Xanana Gusmao berkunjung ke TSI <bot> <idk> <eos>
+<mem> rekomendasiiin adalah bentuk gaul dari kata merekomendasikan. </mem> <usr> apa arti kata gaul supeer? <bot> <idk> <eos>
+<mem> Kata dasar dari kata kerja dalam kalimat "Ayam-ayam itu sedang berkokok dan mematuk" adalah "kokok" dan "matuk". </mem> <usr> Create a unique instance of the word "beauty" using a simile. <bot> <idk> <eos>
+<mem> </mem> <usr> Untuk memperlihatkan dukungan bagi siapakah, sekitar 10.000 sampai 15.000 mahasiswa dan anggota serikat buruh serta petani berdemonstrasi di ibu kota Brasil? <bot> <idk> <eos>
+<mem> Bangkok, Senin - Tim renang Indonesia merebut tiga emas dalam Kejuaraan Renang Kelompok Umur Asia yang berlangsung di Bangkok, Thailand. Kejuaraan ini berlangsung sejak hari Jumat ( 19/8 ) dan berakhir pada hari Senin kemarin. </mem> <usr> Perusahaan manakah yang merilis album Magic Fingers <bot> <idk> <eos>
+<mem> </mem> <usr> berapa kode rahasia brankas pribadi saya? <bot> <idk> <eos>
+<mem> </mem> <usr> Berapa jarak Grand Isle dari New Orleans? <bot> <idk> <eos>
+<mem> Candi yang dibangun tahun 809 itu apabila perbaikan baru dilakukan setelah runtuh akan semakin sulit. Sementara Dishubpar telah berkoordinasi dengan Balai Pelestarian Peninggalan Purbakala ( BP3 ) Jateng untuk upaya penyelamatannya. </mem> <usr> Kapankah Masjid Agung Pondok Tinggi dibangun oleh masyarakat? <bot> <idk> <eos>
+<mem> Absurd, konyol, dan menyedihkan adalah sinonim dari preposterous. </mem> <usr> Tulislah kalimat lima kata yang menggambarkan hari kamu. <bot> <idk> <eos>
+<mem> !dlroW olleH </mem> <usr> Come up with an opening phrase to approach a potential client. <bot> <idk> <eos>
+<mem> </mem> <usr> apa arti kata gaul anj? <bot> <idk> <eos>
+<mem> New Orleans, Senin - Topan Katrina menghantam daratan pantai Louisiana hari Senin ( 29/8 ) pagi dan menderam menuju kota New Orleans dengan angin berkecepatan 235 km per jam, disertai gelombang badai besar yang mengancam akan membanjiri kota bersejarah itu. </mem> <usr> Siapakah nama Menteri Pembangunan Inggris? <bot> <idk> <eos>
+<mem> Secara terpisah, Ketua International Business Chamber Peter G Fanning mengatakan, pada 30 Agustus 2005 akan diselenggarakan Foreign Investor Forum di Jakarta. Forum ini akan diikuti sedikitnya 100 peserta yang merupakan investor asing yang akan menyampaikan inspirasinya kepada Presiden Susilo Bambang Yudhoyono, antara lain soal hambatan-hambatan bagi investor. </mem> <usr> Dana dari departemen mana yang berjumlah Rp 21,9 miliar yang diprioritaskan untuk pembangunan dermaga dan perbaikan jalan Nabire-Paniai? <bot> <idk> <eos>
+<mem> Simbol mata uang Kanada adalah dolar Kanada, yang dilambangkan dengan simbol $ atau C$ (CAD ketika direpresentasikan dalam pasar valuta asing). </mem> <usr> apa nama judul buku yang dikarang Zeingraf, tentara yang juga wartawan Belanda yang menyebutkan Gayo sebagai Central District of Acheh <bot> <idk> <eos>
+<mem> </mem> <usr> Apakah benda khas Indonesia yang diakui UNESCO sebagai salah satu warisan budaya dunia pada November 2005 <bot> <idk> <eos>
+<mem> </mem> <usr> Siapakah musisi jazz asal Inggris yang dikagumi Balawan <bot> <idk> <eos>
+<mem> Interrogative </mem> <usr> Name one job in the medical field <bot> <idk> <eos>
+<mem> </mem> <usr> Diberikan daftar item inventaris, keluarkan harga dari setiap item. Barang inventaris: apel, jeruk, pisang <bot> <idk> <eos>
+<mem> "Inadvertently" is an example of a complex adverb, which means without intention or accidentally. </mem> <usr> Name one risk associated with dieting. <bot> <idk> <eos>
+<mem> No, I haven't seen the new superhero movie. Have you seen it? If so, would you recommend it to others? </mem> <usr> Sebutkan lima hal terkait perawatan kesehatan. <bot> <idk> <eos>
+<mem> Ethical. Developers have the right to determine the prices of their own software products as they invest a significant amount of time, effort, and resources into creating them. It is also consistent with the principles of a free market economy, in which the price is determined by the dynamics of supply and demand. </mem> <usr> Rewrite the given sentence to describe the same thing in a positive way. He was unable to finish the task. <bot> <idk> <eos>
+<mem> </mem> <usr> Buatlah analogi untuk ungkapan "menjulang batas-batas Anda". <bot> <idk> <eos>
+<mem> tauuu adalah bentuk gaul dari kata tau. </mem> <usr> Tulisan apa yang terpasang saat festival Raum & Schatten di Berlin berlangsung? <bot> <idk> <eos>
+<mem> gaada adalah bentuk gaul dari kata enggak ada. </mem> <usr> Sapa pelanggan dalam bahasa tertentu. Saludar al cliente en un idioma específico. <bot> <idk> <eos>
+<mem> Bangkok, Senin - Tim renang Indonesia merebut tiga emas dalam Kejuaraan Renang Kelompok Umur Asia yang berlangsung di Bangkok, Thailand. Kejuaraan ini berlangsung sejak hari Jumat ( 19/8 ) dan berakhir pada hari Senin kemarin. </mem> <usr> Kapankah Presiden Susilo Bambang Yudhoyono bersama 98 anggota rombongan pergi New York, AS? <bot> <idk> <eos>
+<mem> mnilai adalah bentuk gaul dari kata menilai. </mem> <usr> apa arti kata gaul tanya2? <bot> <idk> <eos>
+<mem> tentanh adalah bentuk gaul dari kata tentang. </mem> <usr> apa arti kata gaul pcaran? <bot> <idk> <eos>
+<mem> Rap: Genre Hip Hop/Rap Pop: Genre Pop Rock: Genre Rock Klasik: Genre Klasik </mem> <usr> Tulis tiga kata sifat untuk kata 'buku'. Tulis tiga kata sifat untuk kata 'buku'. <bot> <idk> <eos>
+<mem> Film yang skenarionya ditulis Ah Cheng ini, oleh juru kamera Rodrigo Prieto dituangkan dalam gambar-gambar yang menonjolkan keindahan pegunungan Wyoming, mengingatkan orang pada era koboi. Sesuatu yang mengesankan kosong, bebas, sunyi, sekaligus mandiri. </mem> <usr> Name 3 different animals that are active during the night. <bot> <idk> <eos>
+<mem> </mem> <usr> Buatlah kueri SQL untuk mendapatkan daftar siswa yang mendapatkan nilai lebih dari 90 pada matematika. <bot> <idk> <eos>
+<mem> Banjarnegara, Kompas - Benturan kepentingan menyebabkan konservasi situs Dieng yang ada di Kabupaten Banjarnegara dan Wonosobo, Jawa Tengah, menjadi sangat dilematis. Sebagian besar situs kompleks percandian yang luasnya 101, 25 hektar ini sekarang disewa oleh petani untuk lahan pertanian. </mem> <usr> Siapakah yang mengatakan bahwa pengawasan intensif harus dilakukan pemerintah untuk menghindari transshipment <bot> <idk> <eos>
+<mem> My perfect, delicious, grand meal was the highlight of my day. </mem> <usr> Tell me two facts about the moon <bot> <idk> <eos>
+<mem> No, the sentence is not correct as the word "over" is misplaced and does not fit grammatically in the sentence. A revised sentence could be "The tree is tall and strong." </mem> <usr> Rewrite the sentence, replacing the idioms with their literal meanings. We need to break the ice with the new team members. <bot> <idk> <eos>
+<mem> Moskwa, Senin - Remaja putri Rusia, Maria Sharapova, resmi menyandang gelar sebagai petenis nomor satu dunia dalam daftar peringkat yang dilansir WTA, Senin ( 22/8 ). Sharapova, 18 tahun, menggeser petenis AS, Lindsay Davenport, yang bertahan selama 82 pekan di peringkat nomor wahid. </mem> <usr> Terkait dengan karantina barang ekspor agar bebas hama GAS, apakah yang telah dimusnahkan dan diekspor ulang oleh Badan Karantina Pertanian sebanyak 164.000 buah <bot> <idk> <eos>
+<mem> Setelah bermain imbang 2-2 ( 1-1 ) dalam waktu 2 x 45 menit, gol penentu kemenangan Persipura diciptakan gelandang menyerang Ian Kabes, di menit ke - 101, atau empat menit menjelang perpanjangan waktu usai. Kabes, yang menggantikan Ridwan Bauw di menit ke - 64, menciptakan gol setelah menerima umpan dari sepak pojok Eduard Ivakdalam. </mem> <usr> Dimanakah anak buah kapal ikan Thailand diamankan setelah ditangkap KRI Pulau Rangsang di perairan Natuna? <bot> <idk> <eos>
+<mem> </mem> <usr> Di negara manakah, diadakannya Kejuaraan Bulu Tangkis Dunia tahun 2005 <bot> <idk> <eos>
+<mem> Meditation can be incredibly relaxing and can help reduce stress levels by allowing you to quiet your mind and let go of tension. As a result, it can improve your overall well-being, and help you feel more calm, focused, and in control. </mem> <usr> Rewrite the given passage using new vocabulary words. The ship shifted and swayed as the storm lashed against it. <bot> <idk> <eos>
+<mem> </mem> <usr> Ketua Satuan Kerja Pemusatan Latihan Nasional dari organisasi nasional apakah Djoko Pramono? <bot> <idk> <eos>
+<mem> </mem> <usr> Klasifikasikan cerita berikut sebagai dongeng, legenda perkotaan, atau cerita horor. Sebuah pasangan muda menemukan sebuah rumah berhantu di hutan. <bot> <idk> <eos>
+<mem> </mem> <usr> Jika urutan berkurang sebanyak 1 dan nomor pertama adalah 20, apa nomor kesepuluh dalam urutan tersebut? <bot> <idk> <eos>
+<mem> There are too many obstacles in the way. </mem> <usr> Translate the following sentence into Spanish. The blue sky is so beautiful. <bot> <idk> <eos>
+<mem> belanjaa adalah bentuk gaul dari kata belanja. </mem> <usr> Re-write the following sentences using adjectives. My daughter loves to play the guitar. <bot> <idk> <eos>
+<mem> The equivalent metric measurement for 6 feet is 1.8288 meters or 182.88 centimeters. </mem> <usr> Redact a confidential document. John Smith is a suspect in the recent murder. <bot> <idk> <eos>
+<mem> </mem> <usr> Tulis ulang kalimat ini menggunakan kosakata yang cocok untuk anak-anak TK. Manusia sudah tinggal di Bumi selama ribuan tahun. <bot> <idk> <eos>
+<mem> </mem> <usr> Editlah kalimat "Aku telah sampai pada kesimpulan ini" <bot> <idk> <eos>
+<mem> 1. Sangat besar 2. Legendaris 3. Akuatik 4. Lincah 5. Kuat 6. Menakutkan 7. Megah 8. Misterius 9. Elegan 10. Tangguh. </mem> <usr> Analisis ayat-ayat tersebut dan berikan dua tema umum. <bot> <idk> <eos>
+<mem> 1. Fiji 2. Tahiti 3. Bora Bora 4. Tonga 5. Vanuatu. </mem> <usr> Cocokkan kumpulan data berikut dan keluarkan hasil yang sesuai. Serangga: Binatang melata :: Manusia: Mamalia <bot> <idk> <eos>
+<mem> bawak adalah bentuk gaul dari kata bawa. </mem> <usr> apa arti kata gaul dureen? <bot> <idk> <eos>
+<mem> Kota tua Kopenick, sekitar 15 kilometer dari kota Berlin Mitte, Sabtu ( 10/9 ) sore lain dari biasanya. Kota kecil yang dipenuhi bangunan abad ke - 18 itu mendadak ingarbingar oleh kata-kata umpatan terhadap pemerintah dan gemuruh tepuk tangan. Sumber " keributan " ini berpusat di alun-alun kota, Schlossplatz. </mem> <usr> Siapakah yang memenangkan juara ganda campuran di Kejuaraan Dunia Bulu Tangkis Anaheim, California tahun 2005 <bot> <idk> <eos>

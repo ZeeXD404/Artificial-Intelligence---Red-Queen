@@ -1,0 +1,1 @@
+{"params":11002701,"steps":2354,"total_tokens":1301213,"val_id_loss":4.5499,"val_id_ppl":94.63,"val_casual_loss":5.5296,"val_casual_ppl":252.05,"val_think_loss":2.0513,"val_think_ppl":7.78,"think_n":30,"think_exact":10,"think_acc":0.3333,"think_trace_rate":1.0000,"idk_n":20,"idk_ok":19,"idk_rate":0.9500,"decode_tok_per_sec":515.8}

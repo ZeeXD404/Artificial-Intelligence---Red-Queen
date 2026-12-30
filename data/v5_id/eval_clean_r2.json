@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id_clean.bin",
+  "params": 652121,
+  "steps": 1200,
+  "total_tokens": 838000,
+  "val_id_loss": 2.9883,
+  "val_id_ppl": 19.85,
+  "val_casual_loss": 2.9884,
+  "val_casual_ppl": 19.85,
+  "val_think_loss": 1.3081,
+  "val_think_ppl": 3.70,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 4,
+  "think_holdout_acc": 0.0800,
+  "think_trace_rate": 1.0000,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 25,
+  "idk_abstain_rate": 0.6250,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":1359.9},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"Maaf, tapi tidak memiliki sambil di mana yang diberikan adalah Memi dan santai dan terjadi dan dienang diperangkan pergas dengan persukaan ke atas penyarakan dan","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1608.7},
+    {"prompt":"berapa 24 + 19?","think":"satuan 9+9=11 u=1 c=1; puluhan 1+1+0=10","reply":"199.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1802.4},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"tanya=paling tinggi -> ujung kiri; pas1=Cra>Crara>Budi; ujung=Cra","reply":"Cra.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1638.2},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":3121.2},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"1. Potar 3. Gak 3. Merba 4. Kar 10.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1744.0}
+  ]
+}

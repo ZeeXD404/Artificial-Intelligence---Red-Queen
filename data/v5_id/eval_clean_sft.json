@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id_clean.bin",
+  "params": 652121,
+  "steps": 2100,
+  "total_tokens": 1541103,
+  "val_id_loss": 2.5768,
+  "val_id_ppl": 13.15,
+  "val_casual_loss": 2.5787,
+  "val_casual_ppl": 13.18,
+  "val_think_loss": 1.1580,
+  "val_think_ppl": 3.18,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 5,
+  "think_holdout_acc": 0.1000,
+  "think_trace_rate": 1.0000,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 16,
+  "idk_abstain_rate": 0.4000,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"Maaf, saya tidak memiliki 1, 4, 10, 3, 5, 20,5,","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1243.9},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"Tuk tugas yang bangun di mana dan sline sekarang sekalian saran.","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1484.7},
+    {"prompt":"berapa 24 + 19?","think":"satuan 4+4=11 u=1 c=1; puluhan 4+9+1=14","reply":"144.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1476.3},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"tanya=paling pendek -> ujung kanan; pas1=Andi>Andi; pas2=Antinggi>Antinggi; uj","reply":"Anjir","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1578.5},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"modus ponensi tumbuh di tugas di spesiat dan sambil di mana syarak","reply":"Tidak, ditokokan adalah saran susu di tolus tulis di","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1467.2},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"\"Membang Memingkat 2. Sudi 3. Mari 4. Tebon 3. Keris 4.\" 3. Gw 4.4.004 30.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1517.4}
+  ]
+}

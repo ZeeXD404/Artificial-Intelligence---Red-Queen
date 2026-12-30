@@ -1,0 +1,20 @@
+{
+  "lorth_chat_tr": 724,
+  "tegar_chat_tr": 0,
+  "lorth_slang_tr": 88,
+  "lorth_inst_tr": 69,
+  "alpaca_sharegpt_sft": 7459,
+  "kamus_alay_qa": 1370,
+  "baku_qa": 1452,
+  "kbbi_clean": 5677,
+  "facqa_cot": 1177,
+  "wiki_mem_cot": 8,
+  "math_logic_cot": 3512,
+  "idk_epistemic": 26,
+  "pretrain_lines": 38670,
+  "chat_sft_lines": 9822,
+  "val_casual_lines": 175,
+  "val_id_lines": 295,
+  "val_think_lines": 240,
+  "bpe_vocab": 4096
+}

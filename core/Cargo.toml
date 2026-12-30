@@ -31,6 +31,10 @@ path = "src/bin/red_queen_lm.rs"
 name = "red_queen_v4"
 path = "src/bin/red_queen_v4.rs"
 
+[[bin]]
+name = "rq_v5"
+path = "src/bin/rq_v5.rs"
+
 [profile.release]
 opt-level = 3
 lto = "thin"

@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id.bin",
+  "params": 652121,
+  "steps": 2850,
+  "total_tokens": 918513,
+  "val_id_loss": 4.4295,
+  "val_id_ppl": 83.89,
+  "val_casual_loss": 4.4380,
+  "val_casual_ppl": 84.61,
+  "val_think_loss": 3.3265,
+  "val_think_ppl": 27.84,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 8,
+  "think_holdout_acc": 0.1600,
+  "think_trace_rate": 0.0000,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 11,
+  "idk_abstain_rate": 0.2750,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"b ka kaka hal ka ? kao ka bka o bo oo n ka ro ka n hal? K halo halb bb o ? bih ka ih oro obar ka","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1510.2},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"( n (s (p (( d (et ( (d e la (gu (um (la p pp lad s de (es (e net la( pum pd dum","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1461.1},
+    {"prompt":"berapa 24 + 19?","think":"","reply":"1","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1807.8},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"","reply":"dan","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1851.2},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"kata","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1210.1},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"man manjelas manak itu s mankan manskan sot manot s sjelas skan ituakkan ( manman itu manitu itukan ak mansecara ss (s jelas (ot (man (kan","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1244.8}
+  ]
+}

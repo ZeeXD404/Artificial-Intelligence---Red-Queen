@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id_clean.bin",
+  "params": 652121,
+  "steps": 600,
+  "total_tokens": 421483,
+  "val_id_loss": 3.5230,
+  "val_id_ppl": 33.89,
+  "val_casual_loss": 3.5304,
+  "val_casual_ppl": 34.14,
+  "val_think_loss": 1.4957,
+  "val_think_ppl": 4.46,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 3,
+  "think_holdout_acc": 0.0600,
+  "think_trace_rate": 0.6200,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 40,
+  "idk_abstain_rate": 1.0000,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":2882.6},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"Keb","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1733.5},
+    {"prompt":"berapa 24 + 19?","think":"satuan 1+1=1 u=1 c=0; puluhan 1+4+0=11","reply":"110.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1753.2},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"tanya=paling Budi -> ujung kanan; pas1=Anra>Anra; ujung=An","reply":"Budi.","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1748.0},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":3073.6},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"","abstained":true,"mkb":"empty","conf":0.000,"tok_s":3145.3}
+  ]
+}

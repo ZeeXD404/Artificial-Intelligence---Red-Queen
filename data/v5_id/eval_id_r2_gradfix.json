@@ -1,0 +1,28 @@
+{
+  "mode": "eval-id-v5",
+  "ckpt_path": "data/checkpoints/red_queen_v4_id.bin",
+  "params": 652121,
+  "steps": 2850,
+  "total_tokens": 918513,
+  "val_id_loss": 4.4065,
+  "val_id_ppl": 81.98,
+  "val_casual_loss": 4.4177,
+  "val_casual_ppl": 82.90,
+  "val_think_loss": 2.9598,
+  "val_think_ppl": 19.29,
+  "think_holdout_n": 50,
+  "think_holdout_exact": 6,
+  "think_holdout_acc": 0.1200,
+  "think_trace_rate": 0.0800,
+  "idk_holdout_n": 40,
+  "idk_abstain_ok": 20,
+  "idk_abstain_rate": 0.5000,
+  "probes": [
+    {"prompt":"halo bro apa kabar nih?","think":"","reply":"kaka ka o kab ka? kao b bo oka bka n kan oo no hal obar kahal karo kaih ob nka u kau ouka halro o","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1389.8},
+    {"prompt":"gue lagi stres banget tugas numpuk, saran dong","think":"","reply":"ong bang pp gas pgas gas, ume laum gi bang, bangd bang , ong, n, pump n p, gas , d, ,, gi, sd,, la num,","abstained":false,"mkb":"triple_direct","conf":0.750,"tok_s":1458.6},
+    {"prompt":"berapa 24 + 19?","think":"4 44 1 4 9 49 94 2 4  99 14 -4449442 92 244","reply":"","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1793.2},
+    {"prompt":"jika Andi lebih tinggi dari Budi dan Budi lebih tinggi dari Citra, siapa paling pendek?","think":"","reply":"dan dan Andan di dan lebih dan dari dan Budi dan  dan rara dan it dan pendan Cdan paling dan tinggi dan jika dan , dan -ra Anra di, AnAndan k","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1774.4},
+    {"prompt":"apa arti kata santuy dalam bahasa gaul?","think":"","reply":"ss s dalam tuan bahasa bahasaan san dalam sys bahasa an ysans b bahasa stuan ban tu sbahasa b dalam bbsan anan -bahasa u sb su","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1657.1},
+    {"prompt":"jelaskan secara singkat apa itu otak manusia","think":"","reply":"secara secara manmanot ot itu otot manotman otingkat otkan maningkat ingkat man manak - ak otak mankan otan ots itu  manan manitu akak secara ingkatot  secara","abstained":false,"mkb":"empty","conf":0.000,"tok_s":1318.4}
+  ]
+}
