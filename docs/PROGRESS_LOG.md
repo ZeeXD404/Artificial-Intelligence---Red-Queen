@@ -5,12 +5,12 @@
 ---
 
 ## Status Saat Ini
-- **Fase:** Fase 6 — **Red Queen v3 (`MKB4` + AdamW Sidecar `.opt`)**: 4L 3:1 `O(1)` Householder Gated DeltaNet + Bounded RoPE Sliding-Window (`W=256`) + Differentiable Induction Copy-Pointer + MKB 1024-bit (`32,396` fakta eksternal = `3.95 MiB`)
+- **Fase:** Fase 7 — **Red Queen v3 (`MKB4` + AdamW Sidecar `.opt`, `R29`, Step `5,800`)**: 4L 3:1 `O(1)` Householder Gated DeltaNet + Bounded RoPE Sliding-Window (`W=256`) + Differentiable Induction Copy-Pointer + MKB 1024-bit (`32,403` fakta eksternal = `3.96 MiB`)
 - **Implementasi terverifikasi:**
   - `/core/src/lib.rs` & `/core/src/bin/mkb_core.rs` (MKB-1..MKB-4, AVX2 Harley-Seal + POPCNT + Prefix-free Huffman + Factorized Subspace + VSA `XOR` binding/bundling)
   - `/core/src/bin/neural_lab.rs` & `/core/src/bin/red_queen_bench.rs` (Ablasi ilmiah `O(1)` vs `O(T)` + parity OOD)
-  - `/core/src/bin/red_queen_lm.rs` (Red Queen v3, **`1,348,890` params**, `d=160, 4L, 4H, seq_len=256`, **`444,032 B = 433.6 KiB` flat `O(1)` decode RAM at `T∞`**, Byte-BPE `vocab=1024`, AdamW sidecar `OPT1` `.opt` + `--warmup`, `--rep` damping + cycle breaker, Indeks MKB `32,396` fakta)
-  - `/scripts/make_v3_polish_corpus.py` (`data/rq_train_v4_polish.txt`, `verified_leaks = 0` terhadap `rq_val_grounded.jsonl` & `rq_val_lm.txt`)
+  - `/core/src/bin/red_queen_lm.rs` (Red Queen v3, **`1,348,890` params**, `d=160, 4L, 4H, seq_len=256`, **`444,032 B = 433.6 KiB` flat `O(1)` decode RAM at `T∞`**, Byte-BPE `vocab=1024`, AdamW sidecar `OPT1` `.opt` + `--warmup`, `--rep` damping + 3× `<think>` cycle breaker, `EOS` `cp_reg*1.8` penutupan copy, operator-aware MKB query `τ_h=0.670, τ_idf=0.600`, Indeks MKB `32,403` fakta)
+  - `/scripts/make_v5_reasoning_corpus.py` (`data/rq_train_v5.txt`, `39,120` baris, `verified_leaks = 0` terhadap `rq_val_grounded.jsonl` & `rq_val_lm.txt`, menyaring tuple angka evaluasi + memperluas `sub`, `mul` distributif, `cmp`, `trans` sequential-clause, silogisme & modus ponens/tollens)
   - `/data/checkpoints/red_queen_v3.bin`, `/data/rq_mkb_v3.bin`, `/data/rq_v3_train_combined.json`, `/data/rq_v3_eval_best.json`, `/data/rq_mkb_cal_v3.json`, `/data/rq_manifest_v3.json`
 
 ---
@@ -42,7 +42,10 @@
 | 2026-12-29 | `RQ-V2-R1..15` | **Red Queen v2 (`red_queen_v2.bin`)**: `d=128`, 3:1 Hybrid `O(1)` (`W=160`) + Induction Copy-Pointer (`cp_reg=0.13`) + `rq_train_v3.txt` (`verified_leaks=0`), **`2,371` step (`1.32M` tok)** | 5001–5015 | `val`, `ansF1`, `ansExact`, `wrongAbs`, `halluc`, `CoT` | **`val=1.9694 (ppl 7.17)`** · `ansF1=0.7076` · `ansExact=0.4667` · **`emptyAbs=1.000`** · **`unansAbs=1.000`** · `wrongAbs=0.600` · **`mkbTrapFP=0.000`** · `halluc=0.1429` · **`CoT zero-leak=0.5000` (`trans=7/7=100%`, `sub=3/5=60%`, `cmp=7/12=58%`, `add=2/9=22%`, `mul=1/7=14%`)** | SUPERSEDED by v3 |
 | 2026-12-29 | `RQ-V3-MKB-CAL` | Kalibrasi `MkbIndex` v3 (`32,396` fakta = `4,146,688 B / 3.95 MiB`, `data/rq_mkb_v3.bin`) | — | `recall` vs `trap_fpr` | **`τ_h*=0.670, τ_idf*=0.550`** → **`recall=1.0000`, `trap_fpr=0.0000` (0/24!)** | PASS |
 | 2026-12-29 | `RQ-V3-GC` | `red_queen_lm --grad-check` + AdamW sidecar `OPT1` (`.opt`) + `--warmup` | 321 | `max_rel_err` (`f32`) | `9.504e-3` (central diff `f32`) | PASS |
-| 2026-12-29 | `RQ-V3-R1..20` | **Red Queen v3 (`red_queen_v3.bin`)**: `d=160, 4L, 4H, seq=256, vocab=1024`, **`1,348,890` params**, `433.6 KiB` flat `O(1)` RAM, **`4,020` step (`4.41M` tok)**, `rq_train_v4.txt` → `rq_train_v4_polish.txt` (`verified_leaks=0`) | — | `val`, `ansF1`, `ansExact`, `wrongAbs`, `halluc`, `CoT` | **`val=2.2441 (ppl 9.43)`** · **`ansF1=0.8011` (+9.3% vs v2)** · **`ansExact=0.5833` (+11.6% vs v2; `°C` verbatim `f1=1.000`)** · `emptyAbs=0.9333` · **`unansAbs=1.0000`** · **`wrongAbs=0.7333` (+13.3% vs v2)** · **`mkbTrapFP=0.0000`** · **`halluc=0.1190`** · `CoT=0.3750` (**`add=0.7778`**, `cmp=0.3333`, `trans=0.2857`, `sub=0.2000`, `mul=0.1429`) | BEST (copy & anti-halluc) |
+| 2026-12-29 | `RQ-V3-R1..20` | **Red Queen v3 (`red_queen_v3.bin`)**: `d=160, 4L, 4H, seq=256, vocab=1024`, **`1,348,890` params**, `433.6 KiB` flat `O(1)` RAM, **`4,020` step (`4.41M` tok)**, `rq_train_v4.txt` → `rq_train_v4_polish.txt` (`verified_leaks=0`) | — | `val`, `ansF1`, `ansExact`, `wrongAbs`, `halluc`, `CoT` | `val=2.2441 (ppl 9.43)` · `ansF1=0.8011` · `ansExact=0.5833` · `emptyAbs=0.9333` · `unansAbs=1.0000` · `wrongAbs=0.7333` · `mkbTrapFP=0.0000` · `halluc=0.1190` · `CoT=0.3750` (`add=0.7778, cmp=0.3333, trans=0.2857, sub=0.2000, mul=0.1429`) | BASELINE R20 |
+| 2026-12-30 | `RQ-V3-MKB-32403` | Perluasan `MkbIndex` v3 (`32,403` fakta = `3.96 MiB`) + cek konsistensi operator math (`+`, `*`, `/`, `=`) & kalibrasi `τ_idf=0.600` | — | `recall`, `trap_fpr`, spurious math hits | **`recall=1.0000`**, **`trap_fpr=0.0000`**, tabrakan MKB palsu di 40 soal CoT turun **`4/40 → 0/40`** (`grad_check max_rel_err=9.475e-3`) | PASS |
+| 2026-12-30 | `RQ-V3-R21..27` | Lanjutan `rq_train_v5.txt` (`verified_leaks=0`) + `EOS cp_reg*1.8` + CoT seimbang & `trans pas1/pas2`, hingga step `5,490` (`5.33M` tok) | 5027 | `val`, `ansF1`, `CoT`, `add/sub/cmp/trans` | **`val=2.1070 (ppl 8.22)`** · **`ansF1=0.8712`** (`exact=0.6333`, `falseAbs=0.0667`) · **`unansAbs=1.0000`** · **`CoT=0.6000` (`add=1.0000, sub=0.6000, cmp=0.6667, trans=0.4286, mul=0.1429`)** | PEAK `ansF1`/`add` |
+| 2026-12-30 | `RQ-V3-R28..29` | Boost logika (`silogisme`, `modus ponens/tollens`, `2-step`, `core_id` `10×`) + polish lr `0.00014→0.00002`, total **`5,800` step (`5.54M` tok)** | 5028–5029 | `val`, `ansF1`, `wrongAbs`, `emptyAbs`, `CoT`, kompleks live | **`val=2.1070 (ppl 8.22)`** · `ansF1=0.7966` (`exact=0.6000`; **R28 `0.8280`**) · **`emptyAbs=0.9667`** · **`wrongAbs=0.7000`** · `unansAbs=0.9583` · **`mkbTrapFP=0.0000`** · **`CoT=0.6000` (`add=0.8889, sub=0.4000, mul=0.1429, cmp=0.6667 [R28 0.7500], trans=0.7143`)** | BEST OVERALL |
 
 ---
 
@@ -51,22 +54,20 @@
 - **Indonesia Gaul/Slang & Kolokial:** `nasalsabila/kamus-alay` (`3,887` fakta MKB slang + pasangan latih), `IndoNLP/indonlu smsa_doc-sentiment-prosa`, `emot_emotion-twitter`, `hoasa_absa-airy`.
 - **Inggris:** `OASST_Top1_Indonesian` EN, `yahma/alpaca-cleaned`, `roneneldan/TinyStories`, `karpathy/tinyshakespeare`.
 - **Kurikulum Red Queen v2 (`data/rq_train_v3.txt`):** `49,966` baris (`41,218` muat `seq_len=160` `[lm=3979, ans=18645, idk=4072, cot=14522]`), **`verified_leaks = 0`** terhadap `rq_val_grounded.jsonl` (`184` item) & `rq_val_lm.txt`.
-- **Kurikulum Red Queen v3 (`data/rq_train_v4.txt` & `data/rq_train_v4_polish.txt`):**
-  - `rq_train_v4.txt`: `76,544` baris (`ans=33,221`, `idk=6,800`, `cot=26,551`, `lm=9,972`, `skipped_cot_val=461`, **`verified_leaks = 0`**).
-  - `rq_train_v4_polish.txt`: korpus polish padat zero-leakage (`20,855` baris, `verified_leaks = 0`) mencakup aritmetika, `cmp`, rantai transitif 3/4 entitas, silogisme/negasi, dialog ID/gaul/EN, dan jebakan `<idk>`.
-- **Indeks Memori Kode Biner MKB 1024-bit Red Queen v3 (`data/rq_mkb_v3.bin` / `data/rq_mkb_facts_v3.jsonl`):** **`32,396` fakta unik (`4,146,688 B = 3.95 MiB` vektor biner 128 B/fakta**: `core_id=168`, `facqa_id=1,987`, `kamus_alay=4,200`, `alpaca_id=19,534`, `oasst_id=2,699`, `oasst_en=1,718`, `alpaca_en=2,090`). *(Ekstrapolasi linear vektor biner saja: `1,000,000` fakta ≈ `122.1 MiB`, di luar metadata teks asli jika disimpan terpisah.)*
+- **Kurikulum Red Queen v3 Lanjutan (`data/rq_train_v5.txt` via `scripts/make_v5_reasoning_corpus.py`):**
+  - `39,120` baris (`cot=17,235`, `ans=13,810`, `idk=4,880`, `lm=3,195`; muat `seq=256` = `33,301`, **`verified_leaks = 0`** terhadap `rq_val_grounded.jsonl`, `rq_val_lm.txt`, serta tuple angka evaluasi).
+- **Indeks Memori Kode Biner MKB 1024-bit Red Queen v3 (`data/rq_mkb_v3.bin` / `data/rq_mkb_facts_v3.jsonl`):** **`32,403` fakta unik (`4,147,584 B = 3.96 MiB` vektor biner 128 B/fakta**: `core_id=173`, `core_en=2`, `facqa_id=1,987`, `kamus_alay=4,200`, `alpaca_id=19,534`, `oasst_id=2,699`, `oasst_en=1,718`, `alpaca_en=2,090`). *(Ekstrapolasi linear vektor biner saja: `1,000,000` fakta ≈ `122.1 MiB`, di luar metadata teks asli jika disimpan terpisah.)*
 
 ---
 
-## Catatan Jujur & Batas Fisik CPU
-- **Terobosan Nyata Red Queen v3 (Non-Transformer `O(1)`):**
-  - **AdamW Sidecar State Persistence (`OPT1`, `<ckpt>.opt`) + `--warmup`** menghilangkan *cold-start optimizer shock* saat `--resume`, memungkinkan penurunan loss validasi mulus hingga `2.2441 (PPL 9.43)` pada `4.41M` token latih.
-  - **Batas token jawab (`maxTokens=160`, slider `48..224`) + `--rep 1.12` + pemutus siklus `k=1..2/k=3..22`** memperbaiki pemotongan jawaban panjang dan menekan pengulangan ekor.
-  - **Grounded Copy & Anti-Halusinasi naik tajam dibanding v2:** `ansF1` naik **`0.7076 → 0.8011` (`+9.3%`)**, `ansExact` naik **`0.4667 → 0.5833` (`+11.6%`)**, byte langka `°C` tersalin verbatim (`42,78°C`, `f1=1.000`, `pCopy=0.871`), `wrongMemAbstain` naik **`0.6000 → 0.7333` (`+13.3%`)**, `unanswerableAbstain = 1.0000`, `mkbTrapFP = 0.0000`, dan `overallHallucRate` turun **`0.1429 → 0.1190`**.
-  - **Penjumlahan 2-digit (`add`)** melompat dari `22.2%` (v2) menjadi **`77.8%`** (contoh: `86+50=136.`, `42+42=84.`, `17+19=36.`), dan silogisme mamalia bekerja lewat `<think>`.
-- **Keterbatasan Jujur (Audit Ketat, Tanpa Menyembunyikan Kegagalan):**
-  - **Trade-off Penalaran CoT (`0.3750` di v3 vs `0.5000` di v2):** Meskipun `add` melonjak ke `77.8%`, v3 masih lemah pada `sub` (`20.0%`), `mul` (`14.3%`), `cmp` (`33.3%`), dan `trans` (`28.6%`). Contoh kegagalan langsung: `81-33` meleset 1 (`49.`), `cmp` salah banding padding (`35 vs 9`), dan rantai transitif kadang mengulang entitas.
-  - **Pengulangan minor pada copy angka:** Pada sampel `eval`, `42,78°C` muncul ganda (`42,78°C 42,78°C`) saat `pCopy=0.871`; `emptyMemAbstain` sedikit turun dari `1.0000` (v2) ke `0.9333` (v3), dan `answerableFalseAbstain` naik tipis (`0.1167 → 0.1333`).
-  - **Kapasitas `1,348,890` Parameter (`d=160`, CPU):** Masih ~50.000× lebih kecil dari LLM cloud 70B+. Obrolan bebas terbuka di luar MKB masih cenderung `<idk>` (`hit=False`), dan keluwesan bahasa luas menuntut skala `50M–500M+` parameter pada GPU.
-  - **STE Gradient Check:** Jalur kontinu & shifted induction pointer terverifikasi (`max_rel_err f32 = 9.504e-3` pada `red_queen_lm` v3).
+## Catatan Jujur & Batas Fisik CPU (Audit R29, Step 5,800)
+- **Kemajuan Nyata Terverifikasi (R20 → R29, Nol Template / Nol Heuristik):**
+  - **`bestValLoss` turun `2.2441 (PPL 9.43)` → `2.1070 (PPL 8.22)`**, `CoT Exact` melonjak **`0.3750 → 0.6000` (`+22.5%`)**: `trans` naik **`28.6% → 71.4%`** (mis. `"siapa yang paling pendek?"` kini menjawab `Joko.`), `cmp` naik **`33.3% → 66.7%`** (`75.0%` di R28), `add` mencapai **`88.9%`** (`100%` di R27), `sub` naik **`20.0% → 40.0%`** (`60.0%` di R27).
+  - **`emptyMemAbstain` naik `93.3% → 96.7%`**, `mkbTrapFP = 0.0%`, dan kebocoran/tabrakan MKB pada prompt matematika turun **`4/40 → 0/40`** setelah operator-aware check + `τ_idf = 0.600`.
+  - **Copy & dialog berpengetahuan MKB (`150–400 tok/s` CPU):** Jawaban arsitektur & konseptual MKB kini tersalin bersih (`explain briefly in english what binary code memory is` verbatim `pCopy=0.894`, `apa itu red queen?` `pCopy=0.885`, `bro gw bingung banget belajar ai dari nol...` `pCopy=0.870`, `apa bedanya delta net dan transformer?` `pCopy=0.927`).
+- **Kelemahan & Batas Nyata pada `1,348,890` Parameter (`d=160`, CPU) — Audit Dialog Kompleks:**
+  - **Obrolan terbuka/kompleks di luar MKB tetap `<idk>` atau terputus:** Saat diberi pertanyaan konseptual terbuka tanpa kecocokan MKB (mis. menggabungkan logika simbolik + neural network atau perbedaan gradient descent vs Hebbian), model memilih `<idk>` (`pCopy≈0.01`) karena kalibrasi anti-halusinasi menekan tebakan dan kapasitas `1.35M` bobot tidak menyimpan pengetahuan dunia umum seperti LLM 70B+.
+  - **Penalaran logika multi-kalimat tak terlihat & aritmetika bertahap:** Silogisme baru (`logika formal`), *modus tollens*, rantai 4-entitas dengan nama di luar korpus (`Sinta/Raka/Bima/Dodi`), `(18+14)-9`, `73-28` (`44` vs `45`), dan carry tahap-2 perkalian (`8*7=40+18 -> 28`) masih sering keliru atau berulang di `<think>`.
+  - **Ekor duplikasi copy pada kalimat panjang:** Pada beberapa output copy panjang (mis. `delta net vs transformer` mengulang frasa `"memakai attention penuh"` dan `modus tollens` mengulang `"tidak terbukti"`), `CopyPtr` masih dapat terpeleset ke kemunculan kata serupa sebelumnya.
+  - **STE Gradient Check:** Terverifikasi ulang (`max_rel_err f32 = 9.475e-3` pada `red_queen_lm` v3 setelah `EOS cp_reg*1.8` + operator MKB).
 

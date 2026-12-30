@@ -1,0 +1,20 @@
+{
+  "mode": "autonomous",
+  "baseline_acc": 0.6429,
+  "baseline_loss": 0.6832,
+  "diagnosed_weakest_bucket": "inherited",
+  "diagnosed_weakest_acc": 0.4762,
+  "candidate_a_targeted_consolidation": {
+    "acc": 0.7143,
+    "loss": 0.9585,
+    "decision": "PROMOTE"
+  },
+  "candidate_b_high_lr_stress": {
+    "acc": 0.4464,
+    "loss": 5.0936,
+    "decision": "ROLLBACK"
+  },
+  "final_promoted_acc": 0.7143,
+  "final_promoted_loss": 0.9585,
+  "rollback_guard_verified": true
+}

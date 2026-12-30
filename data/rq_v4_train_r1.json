@@ -1,0 +1,23 @@
+{
+  "mode": "train-v4-lm",
+  "experiment_id": "rq4-r1",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "d_model": 128,
+  "n_layers": 3,
+  "seq_len": 160,
+  "vocab_size": 1024,
+  "decode_state_bytes": 218432,
+  "ckpt_bytes": 2611656,
+  "total_steps": 400,
+  "tokens_this_run": 67272,
+  "init_val_loss": 4.3372,
+  "final_val_loss": 4.1132,
+  "best_val_loss": 4.1132,
+  "best_ppl": 61.14,
+  "final_align_loss": 0.0136,
+  "tok_per_sec": 548.5,
+  "elapsed_s": 122.65,
+  "rss_hwm_kb": 81620,
+  "curve": [{"step":90,"train_loss":3.4929,"val_loss":4.4734,"ppl":87.66,"align_loss":0.0268,"lr":0.00268,"tok_s":434.2},{"step":140,"train_loss":3.5611,"val_loss":4.3020,"ppl":73.85,"align_loss":0.0231,"lr":0.00235,"tok_s":510.7},{"step":190,"train_loss":2.9573,"val_loss":4.5115,"ppl":91.06,"align_loss":0.0181,"lr":0.00187,"tok_s":536.1},{"step":240,"train_loss":2.9609,"val_loss":4.2339,"ppl":68.98,"align_loss":0.0167,"lr":0.00132,"tok_s":545.3},{"step":290,"train_loss":2.7660,"val_loss":4.1777,"ppl":65.21,"align_loss":0.0147,"lr":0.00082,"tok_s":556.0},{"step":340,"train_loss":3.2009,"val_loss":4.1274,"ppl":62.02,"align_loss":0.0130,"lr":0.00045,"tok_s":562.3},{"step":390,"train_loss":2.8753,"val_loss":4.1242,"ppl":61.82,"align_loss":0.0133,"lr":0.00028,"tok_s":565.0},{"step":400,"train_loss":3.0512,"val_loss":4.1132,"ppl":61.14,"align_loss":0.0136,"lr":0.00028,"tok_s":548.5}]
+}

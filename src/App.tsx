@@ -11,7 +11,7 @@ type TabKey = 'overview' | 'chat' | 'mkb' | 'neural' | 'docs';
 export default function App() {
   const [tab, setTab] = useState<TabKey>('overview');
   const [bundle, setBundle] = useState<LabBundle | null>(null);
-  const [docs, setDocs] = useState<{ blueprint: string; protocol: string; progress: string; roadmap?: string } | null>(null);
+  const [docs, setDocs] = useState<Record<string, string> | null>(null);
   const [activeMkb, setActiveMkb] = useState<MkbResult | null>(null);
   const [activeAblation, setActiveAblation] = useState<NeuralAblationResult | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);

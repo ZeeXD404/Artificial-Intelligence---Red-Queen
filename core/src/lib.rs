@@ -4,6 +4,8 @@
 
 use std::collections::BTreeMap;
 
+pub mod cognitive_mkb;
+
 #[derive(Clone, Debug)]
 pub struct Rng {
     state: u64,

@@ -1,11 +1,21 @@
 import { useState } from 'react';
 
-export function DocsView({
-  docs,
-}: {
-  docs: { blueprint: string; protocol: string; progress: string; roadmap?: string } | null;
-}) {
-  const [tab, setTab] = useState<'blueprint' | 'protocol' | 'progress' | 'roadmap'>('blueprint');
+type DocKey =
+  | 'v4_arch'
+  | 'v4_mkb'
+  | 'v4_train'
+  | 'v4_bench'
+  | 'v4_security'
+  | 'v4_audit'
+  | 'v4_regression'
+  | 'v4_log'
+  | 'blueprint'
+  | 'protocol'
+  | 'progress'
+  | 'roadmap';
+
+export function DocsView({ docs }: { docs: Record<string, string> | null }) {
+  const [tab, setTab] = useState<DocKey>('v4_arch');
 
   if (!docs) {
     return (
@@ -15,19 +25,31 @@ export function DocsView({
     );
   }
 
-  const tabs: Array<{ id: 'blueprint' | 'protocol' | 'progress' | 'roadmap'; label: string; path: string }> = [
+  const tabs: Array<{ id: DocKey; label: string; path: string }> = [
+    { id: 'v4_arch', label: 'V4 Arsitektur', path: 'docs/V4_ARCHITECTURE.md' },
+    { id: 'v4_mkb', label: 'V4 Riset MKB', path: 'docs/V4_MKB_RESEARCH.md' },
+    { id: 'v4_train', label: 'V4 Training', path: 'docs/V4_TRAINING_REPORT.md' },
+    { id: 'v4_bench', label: 'V4 Benchmark', path: 'docs/V4_BENCHMARK_REPORT.md' },
+    { id: 'v4_security', label: 'V4 Keamanan', path: 'docs/V4_SECURITY_AUDIT.md' },
+    { id: 'v4_audit', label: 'V4 Audit Ars.', path: 'docs/V4_ARCHITECTURE_AUDIT.md' },
+    { id: 'v4_regression', label: 'V4 Regresi', path: 'docs/V4_REGRESSION_REPORT.md' },
+    { id: 'v4_log', label: 'V4 Log Eksp.', path: 'docs/V4_EXPERIMENT_LOG.md' },
     { id: 'blueprint', label: 'Research Blueprint', path: 'docs/RESEARCH_BLUEPRINT.md' },
     { id: 'protocol', label: 'Benchmark Protocol', path: 'docs/BENCHMARK_PROTOCOL.md' },
     { id: 'progress', label: 'Progress Log', path: 'docs/PROGRESS_LOG.md' },
     { id: 'roadmap', label: 'Roadmap Fluency', path: 'docs/ROADMAP_FLUENCY.md' },
   ];
 
-  const active = tabs.find((t) => t.id === tab)!;
+  const active = tabs.find((t) => t.id === tab) ?? tabs[0];
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
-        <div className="flex flex-wrap items-center gap-1 border border-slate-200 bg-slate-100 p-0.5" role="group" aria-label="Pilih dokumen jangkar">
+        <div
+          className="flex flex-wrap items-center gap-1 border border-slate-200 bg-slate-100 p-0.5"
+          role="group"
+          aria-label="Pilih dokumen jangkar"
+        >
           {tabs.map((t) => (
             <button
               key={t.id}

@@ -1,0 +1,37 @@
+{
+  "mode": "continual",
+  "seeds": [42, 101, 202],
+  "strategies": [
+    {
+      "strategy": "naive_finetune",
+      "task_a_before": 0.8750,
+      "task_a_after": 0.3750,
+      "task_b_after": 0.7917,
+      "forgetting_mean": 0.5000,
+      "forgetting_std": 0.0417,
+      "forgetting_ci95": 0.0472,
+      "correction_plasticity": 0.0000
+    },
+    {
+      "strategy": "replay_ewc",
+      "task_a_before": 0.8750,
+      "task_a_after": 0.4583,
+      "task_b_after": 0.7500,
+      "forgetting_mean": 0.4167,
+      "forgetting_std": 0.1909,
+      "forgetting_ci95": 0.2161,
+      "correction_plasticity": 0.0000
+    },
+    {
+      "strategy": "rq_v4_dual_consolidation",
+      "task_a_before": 0.7500,
+      "task_a_after": 0.5139,
+      "task_b_after": 0.7708,
+      "forgetting_mean": 0.2361,
+      "forgetting_std": 0.1049,
+      "forgetting_ci95": 0.1187,
+      "correction_plasticity": 1.0000
+    }
+  ],
+  "rss_hwm_kb": 5564
+}

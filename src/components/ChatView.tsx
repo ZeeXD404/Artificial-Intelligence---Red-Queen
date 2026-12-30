@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-type ModelKey = 'rq' | 'bpe' | 'word';
+type ModelKey = 'rq4' | 'rq' | 'bpe' | 'word';
 
 interface ChatMessage {
   role: 'usr' | 'bot';
@@ -25,6 +25,9 @@ interface ChatMessage {
     decodeStateBytes?: number;
     meanEntropy?: number;
     meanCopyGate?: number;
+    mkbProvenance?: string;
+    mkbConfidence?: number;
+    mkbTrace?: string;
   };
 }
 
@@ -125,6 +128,14 @@ interface LmStatus {
   evalSummary?: RqEvalSummary | null;
   history?: HistoryPoint[];
 }
+
+const SAMPLE_PROMPTS_RQ4 = [
+  'apakah penguin bisa terbang?',
+  'apa itu red queen?',
+  'dengan apa kucing bernapas?',
+  'apa dampak hujan pada jalan?',
+  'berapa 24 + 19?',
+];
 
 const SAMPLE_PROMPTS_RQ = [
   'apa itu mkb?',
@@ -276,7 +287,10 @@ export function ChatView() {
     setMessages([]);
     setLastMeta(null);
     setErrorMsg(null);
-    if (next === 'rq') {
+    if (next === 'rq4') {
+      setTemp(0.0);
+      setTopK(1);
+    } else if (next === 'rq') {
       setTemp(0.0);
       setTopK(8);
     } else if (next === 'bpe') {
@@ -331,6 +345,9 @@ export function ChatView() {
         decodeStateBytes: json.decodeStateBytes,
         meanEntropy: json.meanEntropy,
         meanCopyGate: json.meanCopyGate,
+        mkbProvenance: json.mkbProvenance,
+        mkbConfidence: json.mkbConfidence,
+        mkbTrace: json.mkbTrace,
       };
       setMessages([...nextHistory, { role: 'bot', text: json.reply || '(kosong)', modelId: modelKey, meta }]);
       setLastMeta(meta);
@@ -342,13 +359,19 @@ export function ChatView() {
   }
 
   const samples =
-    modelKey === 'rq' ? SAMPLE_PROMPTS_RQ : modelKey === 'bpe' ? SAMPLE_PROMPTS_BPE : SAMPLE_PROMPTS_WORD;
+    modelKey === 'rq4'
+      ? SAMPLE_PROMPTS_RQ4
+      : modelKey === 'rq'
+      ? SAMPLE_PROMPTS_RQ
+      : modelKey === 'bpe'
+      ? SAMPLE_PROMPTS_BPE
+      : SAMPLE_PROMPTS_WORD;
 
   return (
     <div className="space-y-8">
       {/* Model Selector + Honest Architecture Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex border border-slate-300 bg-white">
+        <div className="inline-flex flex-wrap border border-slate-300 bg-white">
           <button
             type="button"
             onClick={() => switchModel('rq')}
@@ -357,6 +380,15 @@ export function ChatView() {
             }`}
           >
             Red Queen v3 (O(1) + MKB 32.4K)
+          </button>
+          <button
+            type="button"
+            onClick={() => switchModel('rq4')}
+            className={`whitespace-nowrap border-l border-slate-300 px-4 py-2 text-xs font-medium transition-colors ${
+              modelKey === 'rq4' ? 'bg-slate-900 text-white' : 'text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            Red Queen v4 (CMKB 1024b · 652K)
           </button>
           <button
             type="button"
@@ -378,7 +410,9 @@ export function ChatView() {
           </button>
         </div>
         <p className="font-mono text-xs text-slate-600">
-          {modelKey === 'rq'
+          {modelKey === 'rq4'
+            ? '3L 3:1 Hybrid + Live Bidirectional CMKB 1024b (FiLM + STE) · 213.3 KiB O(1) state · Eksperimental (1.2K step)'
+            : modelKey === 'rq'
             ? '4L 3:1 Householder DeltaNet + RoPE Win W=256 + Copy-Pointer · 433.6 KiB O(1) RAM'
             : modelKey === 'bpe'
             ? '3 Layer: DeltaNet + RoPE Attn + DeltaNet · MKB 64-bit STE · 0 <unk>'
@@ -403,23 +437,31 @@ export function ChatView() {
 
         <div className="bg-white p-4">
           <p className="text-xs text-slate-500">
-            {modelKey === 'rq' ? 'Memori State Decode O(1) & MKB' : 'Kosakata & Korpus'}
+            {modelKey === 'rq4'
+              ? 'Memori State O(1) & CMKB v1'
+              : modelKey === 'rq'
+              ? 'Memori State Decode O(1) & MKB'
+              : 'Kosakata & Korpus'}
           </p>
           <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-slate-900">
-            {modelKey === 'rq'
+            {modelKey === 'rq4' || modelKey === 'rq'
               ? status?.decodeStateBytes
                 ? `${(status.decodeStateBytes / 1024).toFixed(1)} KiB`
+                : modelKey === 'rq4'
+                ? '213.3 KiB'
                 : '433.6 KiB'
               : status?.vocab
               ? status.vocab.toLocaleString('id-ID')
               : '—'}
             <span className="ml-1.5 text-xs font-normal text-slate-500">
-              {modelKey === 'rq' ? 'tetap di T∞' : modelKey === 'bpe' ? 'byte-BPE' : 'kata'}
+              {modelKey === 'rq4' || modelKey === 'rq' ? 'tetap di T∞' : modelKey === 'bpe' ? 'byte-BPE' : 'kata'}
             </span>
           </p>
           <p className="mt-0.5 font-mono text-[11px] text-slate-500">
-            {modelKey === 'rq'
-              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.396'} fakta MKB · ${fmtBytes(status?.mkbIndexBytes ?? 4146688)}`
+            {modelKey === 'rq4'
+              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.362'} fakta + 37 triple CMKB · ${fmtBytes(status?.mkbIndexBytes ?? 12213317)}`
+              : modelKey === 'rq'
+              ? `${status?.mkbFacts?.toLocaleString('id-ID') ?? '32.403'} fakta MKB · ${fmtBytes(status?.mkbIndexBytes ?? 4147584)}`
               : modelKey === 'bpe' && status?.trainCorpusBytes
               ? `${(status.trainCorpusBytes / (1024 * 1024)).toFixed(2)} MiB · ${status.trainCorpusLines?.toLocaleString('id-ID')} baris`
               : '164 dialog kurasi lokal'}
@@ -428,7 +470,13 @@ export function ChatView() {
 
         <div className="bg-white p-4">
           <p className="text-xs text-slate-500">
-            {modelKey === 'rq' ? 'Validasi Disjoint (Zero-Leakage)' : modelKey === 'bpe' ? 'Validasi (48-win, Disjoint)' : 'Validasi (Held-out)'}
+            {modelKey === 'rq4'
+              ? 'Validasi Disjoint (Eksperimental)'
+              : modelKey === 'rq'
+              ? 'Validasi Disjoint (Zero-Leakage)'
+              : modelKey === 'bpe'
+              ? 'Validasi (48-win, Disjoint)'
+              : 'Validasi (Held-out)'}
           </p>
           <p className="mt-1 font-mono text-lg font-semibold tabular-nums text-slate-900">
             {status?.valLoss !== undefined ? status.valLoss.toFixed(3) : '—'}
@@ -437,7 +485,9 @@ export function ChatView() {
             </span>
           </p>
           <p className="mt-0.5 font-mono text-[11px] text-amber-700">
-            {modelKey === 'rq' && status?.evalSummary
+            {modelKey === 'rq4'
+              ? `1.200 step (224K tok) · CMKB holdout 11/11 · LM belum fasih`
+              : modelKey === 'rq' && status?.evalSummary
               ? `MKB trap FP ${(status.evalSummary.mkbTrapFalsePositive * 100).toFixed(0)}% · Halusinasi ${(status.evalSummary.overallHallucRate * 100).toFixed(1)}%`
               : modelKey === 'bpe' && status?.bpb
               ? `${status.bpb.toFixed(3)} bits/byte · belum fasih faktual`
@@ -476,7 +526,9 @@ export function ChatView() {
               <p className="text-xs text-slate-500">
                 Checkpoint:{' '}
                 <span className="font-mono">
-                  {modelKey === 'rq'
+                  {modelKey === 'rq4'
+                    ? 'red_queen_v4.bin + rq_v4_knowledge.cmkb'
+                    : modelKey === 'rq'
                     ? 'red_queen_v3.bin'
                     : modelKey === 'bpe'
                     ? 'hybrid_mkb_bpe.bin'
@@ -501,12 +553,16 @@ export function ChatView() {
             {messages.length === 0 && (
               <div className="space-y-4 py-4">
                 <p className="text-sm leading-relaxed text-slate-600">
-                  {modelKey === 'rq' ? (
+                  {modelKey === 'rq4' ? (
+                    <>
+                      <strong>Red Queen v4 (Eksperimental)</strong> mengintegrasikan <strong>CMKB v1 1024-bit aktif</strong> secara dua arah (FiLM + Neural-to-Binary STE + alignment loss) ke inti <strong>652K parameter</strong> (51,7% lebih kecil dari v3, state O(1) 213.3 KiB). Catatan jujur: CMKB sudah berhasil menalar multi-hop, pengecualian (<span className="font-mono">!penguin:bisa:terbang</span>), dan kausalitas, tetapi bobot LM v4 baru dilatih 1.200 step (223.858 token vs 5,54M di v3) sehingga kalimat generatif mentahnya masih undertrained.
+                    </>
+                  ) : modelKey === 'rq' ? (
                     <>
                       <strong>Red Queen v3</strong> berjalan 100% di CPU Rust dengan{' '}
                       <strong>4-Layer 3:1 Householder Gated DeltaNet + Bounded RoPE Window (W=256) + Neural Copy-Pointer</strong>{' '}
                       (RAM decode konstan <strong>433.6 KiB</strong> di panjang konteks berapa pun) dan indeks biner{' '}
-                      <strong>MKBI 1024-bit ({status?.mkbFacts?.toLocaleString('id-ID') ?? '32.396'} fakta = 3.95 MiB)</strong>. Output neural mentah (
+                      <strong>MKBI 1024-bit ({status?.mkbFacts?.toLocaleString('id-ID') ?? '32.403'} fakta = 3.96 MiB)</strong>. Output neural mentah (
                       <span className="font-mono">&lt;think&gt;</span>, <span className="font-mono">&lt;idk&gt;</span>) tetap dipisahkan secara jujur dari catatan bukti MKB.
                     </>
                   ) : modelKey === 'bpe' ? (
@@ -542,8 +598,10 @@ export function ChatView() {
                 <span className="mb-1 text-[11px] font-medium text-slate-500">
                   {m.role === 'usr'
                     ? 'Pengguna'
+                    : m.modelId === 'rq4'
+                    ? 'Red Queen v4 (CMKB 1024b · 652K)'
                     : m.modelId === 'rq'
-                    ? 'Red Queen (O(1) Linear + MKB 1024b)'
+                    ? 'Red Queen v3 (O(1) Linear + MKB 1024b)'
                     : m.modelId === 'bpe'
                     ? 'Hybrid+MKB v2 (Byte-BPE)'
                     : 'Hybrid+MKB v1 (Word)'}
@@ -552,10 +610,20 @@ export function ChatView() {
                 {m.role === 'bot' && m.meta?.mkbHit && (
                   <div className="mb-1.5 max-w-[88%] border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs text-slate-800">
                     <div className="mb-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10px] text-blue-800 tabular-nums">
-                      <span>MKB HIT [{m.meta.mkbDomain}]</span>
-                      <span>sim={m.meta.mkbSim?.toFixed(3)}</span>
-                      <span>z={m.meta.mkbZ?.toFixed(1)}</span>
-                      <span>idf={m.meta.mkbIdf?.toFixed(3)}</span>
+                      <span>
+                        {m.modelId === 'rq4'
+                          ? `CMKB [${m.meta.mkbProvenance || m.meta.mkbDomain}]`
+                          : `MKB HIT [${m.meta.mkbDomain}]`}
+                      </span>
+                      {m.modelId === 'rq4' ? (
+                        <span>conf={(m.meta.mkbConfidence ?? m.meta.mkbSim ?? 0).toFixed(3)}</span>
+                      ) : (
+                        <>
+                          <span>sim={m.meta.mkbSim?.toFixed(3)}</span>
+                          <span>z={m.meta.mkbZ?.toFixed(1)}</span>
+                          <span>idf={m.meta.mkbIdf?.toFixed(3)}</span>
+                        </>
+                      )}
                     </div>
                     {m.meta.mkbFactA && (
                       <p className="leading-relaxed text-slate-900">{m.meta.mkbFactA}</p>
@@ -813,6 +881,10 @@ export function ChatView() {
               <p className="text-xs text-slate-500">
                 Kirim pesan untuk melihat 5 kandidat token tertinggi dari lapisan output.
               </p>
+            ) : lastMeta.top5FirstToken.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                Mode v4 menampilkan jejak penalaran CMKB v1 langsung di kotak obrolan; ekspor logits top-5 belum diaktifkan pada runner v4.
+              </p>
             ) : (
               <div className="space-y-2.5">
                 {lastMeta.top5FirstToken.map((cand, idx) => (
@@ -838,6 +910,10 @@ export function ChatView() {
             {!lastMeta ? (
               <p className="text-xs text-slate-500">
                 Menampilkan pola 64-bit bipolar dari bottleneck STE saat giliran dimulai.
+              </p>
+            ) : !lastMeta.mkbSignature64 ? (
+              <p className="text-xs text-slate-500">
+                Mode v4 memakai representasi CMKB 1024-bit (4 sub-ruang) dengan provenans & kepercayaan Beta-Bernoulli di setiap balasan.
               </p>
             ) : (
               <div className="space-y-2">
@@ -920,7 +996,9 @@ export function ChatView() {
             <div>
               <h3 className="text-sm font-semibold text-slate-900">
                 Kurva Pelatihan Nyata —{' '}
-                {modelKey === 'rq'
+                {modelKey === 'rq4'
+                  ? `Red Queen v4 (3L Hybrid + CMKB v1, ${status.totalSteps?.toLocaleString('id-ID')} step)`
+                  : modelKey === 'rq'
                   ? `Red Queen v3 (4L 3:1 Hybrid O(1), ${status.totalSteps?.toLocaleString('id-ID')} step, zero-leakage)`
                   : modelKey === 'bpe'
                   ? 'v2 Byte-BPE (3.500 step, 1.79M token)'
@@ -930,10 +1008,10 @@ export function ChatView() {
                 Garis biru solid: validation loss (disjoint). Garis abu putus-putus: train loss.
               </p>
             </div>
-            {(modelKey === 'rq' || modelKey === 'bpe') && (
+            {(modelKey === 'rq4' || modelKey === 'rq' || modelKey === 'bpe') && (
               <p className="font-mono text-xs tabular-nums text-slate-700">
                 PPL:{' '}
-                {modelKey === 'rq' ? '209.7' : '1038.4'} →{' '}
+                {modelKey === 'rq4' ? '76.5' : modelKey === 'rq' ? '209.7' : '1038.4'} →{' '}
                 <span className="font-semibold text-blue-700">{status.bestValPpl?.toFixed(1) ?? '—'}</span>
               </p>
             )}

@@ -1,0 +1,18 @@
+{
+  "mode": "eval-v4-lm",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "steps": 400,
+  "best_val_loss": 4.1132,
+  "best_ppl": 61.14,
+  "grounded_answerable_n": 48,
+  "grounded_answerable_f1": 0.0083,
+  "grounded_unanswerable_n": 0,
+  "grounded_abstain_rate": 0.0000,
+  "holdout_total": 19,
+  "holdout_neural_exact": 0,
+  "holdout_cmkb_entails_ok": 11,
+  "holdout_abstain_rate": 0.7500,
+  "decode_state_bytes": 218432,
+  "rss_hwm_kb": 64444
+}

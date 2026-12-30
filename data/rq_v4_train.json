@@ -1,0 +1,23 @@
+{
+  "mode": "train-v4-lm",
+  "experiment_id": "rq4-probe",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "d_model": 128,
+  "n_layers": 3,
+  "seq_len": 160,
+  "vocab_size": 1024,
+  "decode_state_bytes": 218432,
+  "ckpt_bytes": 2611659,
+  "total_steps": 40,
+  "tokens_this_run": 7943,
+  "init_val_loss": 5.2132,
+  "final_val_loss": 4.3372,
+  "best_val_loss": 4.3372,
+  "best_ppl": 76.50,
+  "final_align_loss": 0.0175,
+  "tok_per_sec": 416.3,
+  "elapsed_s": 19.08,
+  "rss_hwm_kb": 82264,
+  "curve": [{"step":40,"train_loss":3.6398,"val_loss":4.3372,"ppl":76.50,"align_loss":0.0175,"lr":0.00030,"tok_s":416.4}]
+}

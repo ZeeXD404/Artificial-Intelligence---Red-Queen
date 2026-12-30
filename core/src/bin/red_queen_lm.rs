@@ -374,6 +374,30 @@ fn normalize_words(s: &str) -> Vec<String> {
     out
 }
 
+fn extract_digit_tokens(s: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut buf = String::new();
+    for ch in s.chars() {
+        if ch.is_ascii_digit() {
+            buf.push(ch);
+        } else {
+            if !buf.is_empty() {
+                out.push(buf.clone());
+                buf.clear();
+            }
+            if matches!(ch, '+' | '*' | '/' | '=') {
+                out.push(ch.to_string());
+            }
+        }
+    }
+    if !buf.is_empty() {
+        out.push(buf);
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
 fn encode_mkb_1024(text: &str) -> [u64; MKB_WORDS] {
     let words = normalize_words(text);
     let mut acc = [0i32; MKB_BITS];
@@ -645,10 +669,17 @@ impl MkbIndex {
         }
         let q_idf_sum = q_idf_sum.max(1e-6);
 
+        let q_nums = extract_digit_tokens(text);
         let mut best: Option<(&MkbFact, f64, f64, f64)> = None;
         let mut best_combined = -1.0f64;
         for &(idx, sim) in &scored[..top_k] {
             let f = &self.facts[idx];
+            if !q_nums.is_empty() {
+                let f_nums = extract_digit_tokens(&f.q);
+                if q_nums != f_nums {
+                    continue;
+                }
+            }
             let mut inter_idf = 0.0f64;
             let mut union_idf = 0.0f64;
             for w in &q_words {
@@ -1498,6 +1529,8 @@ fn forward_backward_seq(
             0.0
         } else if tgt == IDK_ID {
             cp_reg * 2.2
+        } else if tgt == EOS_ID {
+            cp_reg * 1.8
         } else {
             cp_reg * 0.3
         };
@@ -2491,7 +2524,14 @@ fn generate_red_queen(
                 }
                 if !broke && n >= 6 {
                     for k in 3..=22 {
-                        if n >= 2 * k && gen_ids[n - k..] == gen_ids[n - 2 * k..n - k] {
+                        let is_loop = if in_think_now {
+                            n >= 3 * k
+                                && gen_ids[n - k..] == gen_ids[n - 2 * k..n - k]
+                                && gen_ids[n - 2 * k..n - k] == gen_ids[n - 3 * k..n - 2 * k]
+                        } else {
+                            n >= 2 * k && gen_ids[n - k..] == gen_ids[n - 2 * k..n - k]
+                        };
+                        if is_loop {
                             probs[gen_ids[n - k]] *= 0.005;
                             if in_think_now {
                                 probs[THINK_CLOSE_ID] = probs[THINK_CLOSE_ID].max(0.55);

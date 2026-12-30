@@ -1,0 +1,16 @@
+{
+  "mode": "migrate-v3",
+  "src": "data/rq_mkb_facts_v3.jsonl",
+  "dst": "data/rq_v4_knowledge.cmkb",
+  "src_bytes": 8490992,
+  "dst_bytes": 12213317,
+  "binary_vector_bytes": 4157824,
+  "bytes_per_fact_vector": 128,
+  "ontology_edges": 37,
+  "concepts": 54,
+  "prototypes": 30,
+  "facts_migrated": 32362,
+  "facts_dedup_skipped": 41,
+  "roundtrip_checksum_ok": true,
+  "elapsed_ms": 2551.10
+}

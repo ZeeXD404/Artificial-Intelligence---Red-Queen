@@ -12,7 +12,74 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = 3000;
 
-app.use(express.json({ limit: '1mb' }));
+app.disable('x-powered-by');
+app.use(express.json({ limit: '256kb' }));
+
+// Security headers (preserve iframe embedding inside AI Studio preview)
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+  const origin = req.headers.origin;
+  if (origin && req.headers.host) {
+    try {
+      const parsed = new URL(origin);
+      if (parsed.host !== req.headers.host) {
+        res.status(403).json({ error: 'Origin tidak diizinkan.' });
+        return;
+      }
+    } catch {
+      res.status(403).json({ error: 'Origin tidak valid.' });
+      return;
+    }
+  }
+  next();
+});
+
+// Lightweight per-IP sliding-window rate limiter & subprocess semaphore for expensive Rust endpoints
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQ = 40;
+const MAX_CONCURRENT_PROCS = 2;
+const rateBuckets = new Map<string, number[]>();
+let activeProcs = 0;
+
+function acquireSubprocessGate(req: express.Request, res: express.Response): (() => void) | null {
+  const ip = String(req.ip || req.socket.remoteAddress || 'local');
+  const now = Date.now();
+  const prev = (rateBuckets.get(ip) ?? []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (prev.length >= RATE_MAX_REQ) {
+    res.status(429).json({ error: 'Terlalu banyak permintaan. Coba beberapa detik lagi.' });
+    return null;
+  }
+  if (activeProcs >= MAX_CONCURRENT_PROCS) {
+    res.status(503).json({ error: 'Mesin inferensi sedang sibuk. Silakan coba sesaat lagi.' });
+    return null;
+  }
+  prev.push(now);
+  rateBuckets.set(ip, prev);
+  activeProcs += 1;
+  let released = false;
+  return () => {
+    if (!released) {
+      released = true;
+      activeProcs = Math.max(0, activeProcs - 1);
+    }
+  };
+}
+
+function sanitizePromptText(raw: unknown, maxLen: number): string {
+  return String(raw ?? '')
+    .replace(/[\x00-\x1f\x7f]/g, ' ')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function safeReadJson(filePath: string): unknown {
+  if (!fs.existsSync(filePath)) return null;
+  return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+}
 
 const MKB_BIN = path.join(__dirname, 'core', 'target', 'release', 'mkb_core');
 const NEURAL_BIN = path.join(__dirname, 'core', 'target', 'release', 'neural_lab');
@@ -28,14 +95,26 @@ const RQ_FACTS = path.join(__dirname, 'data', 'rq_mkb_v3.bin');
 const RQ_LOG = path.join(__dirname, 'data', 'rq_v3_train_combined.json');
 const RQ_EVAL = path.join(__dirname, 'data', 'rq_v3_eval_best.json');
 const RQ_BENCH = path.join(__dirname, 'data', 'red_queen_bench_r4.json');
+const RQ4_BIN = path.join(__dirname, 'core', 'target', 'release', 'red_queen_v4');
+const RQ4_CKPT = path.join(__dirname, 'data', 'checkpoints', 'red_queen_v4.bin');
+const RQ4_CMKB = path.join(__dirname, 'data', 'rq_v4_knowledge.cmkb');
+const RQ4_REG = path.join(__dirname, 'data', 'checkpoints', 'registry.json');
 const RQ_TAU_H = '0.670';
-const RQ_TAU_IDF = '0.550';
+const RQ_TAU_IDF = '0.600';
 const DATA_PATH = path.join(__dirname, 'data', 'lab_results.json');
 const DOCS_ALLOWLIST: Record<string, string> = {
   blueprint: path.join(__dirname, 'docs', 'RESEARCH_BLUEPRINT.md'),
   protocol: path.join(__dirname, 'docs', 'BENCHMARK_PROTOCOL.md'),
   progress: path.join(__dirname, 'docs', 'PROGRESS_LOG.md'),
   roadmap: path.join(__dirname, 'docs', 'ROADMAP_FLUENCY.md'),
+  v4_arch: path.join(__dirname, 'docs', 'V4_ARCHITECTURE.md'),
+  v4_mkb: path.join(__dirname, 'docs', 'V4_MKB_RESEARCH.md'),
+  v4_train: path.join(__dirname, 'docs', 'V4_TRAINING_REPORT.md'),
+  v4_bench: path.join(__dirname, 'docs', 'V4_BENCHMARK_REPORT.md'),
+  v4_security: path.join(__dirname, 'docs', 'V4_SECURITY_AUDIT.md'),
+  v4_audit: path.join(__dirname, 'docs', 'V4_ARCHITECTURE_AUDIT.md'),
+  v4_regression: path.join(__dirname, 'docs', 'V4_REGRESSION_REPORT.md'),
+  v4_log: path.join(__dirname, 'docs', 'V4_EXPERIMENT_LOG.md'),
 };
 
 // Return persisted real Rust benchmark & ablation results
@@ -48,7 +127,8 @@ app.get('/api/lab/latest', (_req, res) => {
     const raw = fs.readFileSync(DATA_PATH, 'utf-8');
     res.json(JSON.parse(raw));
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca hasil lab.' });
+    console.error('[lab/latest]', err);
+    res.status(500).json({ error: 'Gagal membaca hasil lab.' });
   }
 });
 
@@ -61,25 +141,105 @@ app.get('/api/lab/docs', (_req, res) => {
     }
     res.json(out);
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca dokumen riset.' });
+    console.error('[lab/docs]', err);
+    res.status(500).json({ error: 'Gagal membaca dokumen riset.' });
   }
 });
 
 // Return Red Queen vs Transformer ablation & grounded zero-leakage evaluation JSON
 app.get('/api/lab/red-queen-bench', (_req, res) => {
   try {
-    const bench = fs.existsSync(RQ_BENCH) ? JSON.parse(fs.readFileSync(RQ_BENCH, 'utf-8')) : null;
-    const evalBest = fs.existsSync(RQ_EVAL) ? JSON.parse(fs.readFileSync(RQ_EVAL, 'utf-8')) : null;
+    const bench = safeReadJson(RQ_BENCH);
+    const evalBest = safeReadJson(RQ_EVAL);
     res.json({ bench, evalBest });
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Gagal membaca hasil benchmark Red Queen.' });
+    console.error('[lab/red-queen-bench]', err);
+    res.status(500).json({ error: 'Gagal membaca hasil benchmark Red Queen.' });
+  }
+});
+
+// Return Red Queen v4 Cognitive MKB, 4-way ablation, continual learning, autonomous loop & checkpoint registry
+app.get('/api/lab/v4-status', (_req, res) => {
+  try {
+    res.json({
+      available: fs.existsSync(RQ4_BIN) && fs.existsSync(RQ4_CKPT) && fs.existsSync(RQ4_CMKB),
+      registry: safeReadJson(RQ4_REG),
+      migrate: safeReadJson(path.join(__dirname, 'data', 'rq_v4_migrate.json')),
+      mkbBench: safeReadJson(path.join(__dirname, 'data', 'rq_v4_mkb_bench.json')),
+      ablation: safeReadJson(path.join(__dirname, 'data', 'rq_v4_ablation.json')),
+      continual: safeReadJson(path.join(__dirname, 'data', 'rq_v4_continual.json')),
+      autonomous: safeReadJson(path.join(__dirname, 'data', 'rq_v4_autonomous.json')),
+      trainR1: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r1.json')),
+      trainR2: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r2.json')),
+      trainR3: safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')),
+      evalLatest: safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r3.json')),
+    });
+  } catch (err) {
+    console.error('[lab/v4-status]', err);
+    res.status(500).json({ error: 'Gagal membaca status eksperimen Red Queen v4.' });
   }
 });
 
 // Return trained local Red Queen / Hybrid+MKB LM checkpoint status & training history
 app.get('/api/lab/lm-status', async (req, res) => {
   const reqModel = String(req.query?.model ?? 'rq');
-  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : 'rq';
+  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : reqModel === 'rq4' ? 'rq4' : 'rq';
+
+  if (modelKey === 'rq4' && fs.existsSync(RQ4_CKPT)) {
+    try {
+      const reg = safeReadJson(RQ4_REG) as { active_v4?: { params?: number; bytes?: number; steps?: number; best_val_loss?: number; best_ppl?: number } } | null;
+      const t3 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')) as { decode_state_bytes?: number; tok_per_sec?: number; tokens_this_run?: number } | null;
+      const t0 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train.json')) as { tokens_this_run?: number } | null;
+      const t1 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r1.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
+      const t2 = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r2.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
+      const t3c = safeReadJson(path.join(__dirname, 'data', 'rq_v4_train_r3.json')) as { tokens_this_run?: number; curve?: Array<{ step: number; train_loss: number; val_loss: number; ppl: number }> } | null;
+      const exactTotalTokens = (t0?.tokens_this_run ?? 0) + (t1?.tokens_this_run ?? 0) + (t2?.tokens_this_run ?? 0) + (t3c?.tokens_this_run ?? 0);
+      const mig = safeReadJson(path.join(__dirname, 'data', 'rq_v4_migrate.json')) as { facts_migrated?: number; dst_bytes?: number } | null;
+      const evalLatest = safeReadJson(path.join(__dirname, 'data', 'rq_v4_eval_r3.json'));
+      const history = [...(t1?.curve ?? []), ...(t2?.curve ?? []), ...(t3c?.curve ?? [])].map((pt) => ({
+        totalStep: pt.step,
+        trainLoss: pt.train_loss,
+        valLoss: pt.val_loss,
+        valPpl: pt.ppl,
+      }));
+      res.json({
+        exists: true,
+        modelId: 'rq4',
+        tokenizer: 'byte-bpe-digits',
+        vocab: 1024,
+        dModel: 128,
+        nLayers: 3,
+        nHeads: 4,
+        mkbDim: 1024,
+        decodeStateBytes: t3?.decode_state_bytes ?? 218432,
+        mkbFacts: mig?.facts_migrated ?? 32362,
+        mkbIndexBytes: mig?.dst_bytes ?? 12213317,
+        params: reg?.active_v4?.params ?? 652121,
+        ckptBytes: reg?.active_v4?.bytes ?? 2611663,
+        q4EstBytes: Math.round((reg?.active_v4?.params ?? 652121) * 0.55),
+        totalSteps: reg?.active_v4?.steps ?? 1200,
+        totalTokensSeen: exactTotalTokens || 223858,
+        valLoss: reg?.active_v4?.best_val_loss ?? 3.9259,
+        valPpl: reg?.active_v4?.best_ppl ?? 50.7,
+        bestValLoss: reg?.active_v4?.best_val_loss ?? 3.9259,
+        bestValPpl: reg?.active_v4?.best_ppl ?? 50.7,
+        trainTokPerSec: t3?.tok_per_sec ?? 544.4,
+        tauHamming: Number(RQ_TAU_H),
+        tauIdf: Number(RQ_TAU_IDF),
+        v4Eval: evalLatest,
+        history,
+        rq4Available: true,
+        rqAvailable: fs.existsSync(RQ_BIN) && fs.existsSync(RQ_CKPT),
+        bpeAvailable: fs.existsSync(BPE_BIN) && fs.existsSync(BPE_CKPT),
+        wordAvailable: fs.existsSync(LM_BIN) && fs.existsSync(LM_CKPT),
+      });
+      return;
+    } catch (err) {
+      console.error('[lab/lm-status:rq4]', err);
+      res.status(500).json({ error: 'Gagal membaca checkpoint Red Queen v4.' });
+      return;
+    }
+  }
 
   if (modelKey === 'rq' && fs.existsSync(RQ_BIN) && fs.existsSync(RQ_CKPT)) {
     try {
@@ -206,15 +366,18 @@ app.get('/api/lab/lm-status', async (req, res) => {
 
 // Live autoregressive chat inference using real trained Rust Red Queen / Hybrid+MKB checkpoints
 app.post('/api/lab/chat', async (req, res) => {
+  const release = acquireSubprocessGate(req, res);
+  if (!release) return;
+  try {
   const reqModel = String(req.body?.model ?? 'rq');
-  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : 'rq';
+  const modelKey = reqModel === 'word' ? 'word' : reqModel === 'bpe' ? 'bpe' : reqModel === 'rq4' ? 'rq4' : 'rq';
   const rawMessages = Array.isArray(req.body?.messages) ? req.body.messages : [];
   const cleanTurns = rawMessages
     .slice(-6)
     .map((m: unknown) => {
       const obj = m as { role?: unknown; text?: unknown };
       const role = obj?.role === 'bot' ? 'bot' : 'usr';
-      const text = String(obj?.text ?? '').replace(/[<>]/g, '').trim().slice(0, 200);
+      const text = sanitizePromptText(obj?.text, 200);
       return { role, text };
     })
     .filter((m: { text: string }) => m.text.length > 0);
@@ -229,6 +392,53 @@ app.post('/api/lab/chat', async (req, res) => {
   const topK = validateNumericBound(req.body?.topK, 1, 32, 12);
   const maxTokens = validateNumericBound(req.body?.maxTokens, 16, 224, 160);
   const seed = validateNumericBound(req.body?.seed, 1, 999999, Math.floor(Math.random() * 100000) + 1);
+
+  if (modelKey === 'rq4') {
+    if (!fs.existsSync(RQ4_BIN) || !fs.existsSync(RQ4_CKPT) || !fs.existsSync(RQ4_CMKB)) {
+      res.status(503).json({ error: 'Checkpoint Red Queen v4 belum tersedia.' });
+      return;
+    }
+    const lastUsr = cleanTurns[cleanTurns.length - 1];
+    const t0 = performance.now();
+    try {
+      const { stdout } = await execFileAsync(
+        RQ4_BIN,
+        ['--mode', 'chat', '--ckpt', RQ4_CKPT, '--cmkb', RQ4_CMKB, '--prompt', lastUsr.text, '--max-new', String(Math.min(maxTokens, 96))],
+        { timeout: 15000, maxBuffer: 2 * 1024 * 1024 }
+      );
+      const latencyMs = performance.now() - t0;
+      const parsed = JSON.parse(stdout);
+      res.json({
+        modelId: 'rq4',
+        reply: parsed.reply ?? '',
+        abstained: Boolean(parsed.abstained),
+        thinkTrace: parsed.thinkTrace ?? '',
+        meanCopyGate: parsed.meanCopyGate ?? 0,
+        mkbHit: parsed.mkbProvenance !== 'empty',
+        mkbProvenance: parsed.mkbProvenance ?? 'empty',
+        mkbConfidence: parsed.mkbConfidence ?? 0,
+        mkbTrace: parsed.mkbTrace ?? '',
+        mkbDomain: parsed.mkbProvenance ?? '',
+        mkbSim: parsed.mkbConfidence ?? 0,
+        mkbZ: 0,
+        mkbIdf: 0,
+        mkbFactQ: '',
+        mkbFactA: parsed.mkbTrace ?? '',
+        decodeStateBytes: parsed.decodeStateBytes ?? 218432,
+        latencyMs,
+        tokPerSec: parsed.decodeTokPerSec ?? 0,
+        unknownInputTokens: 0,
+        mkbSignature64: '',
+        promptTokens: [],
+        top5FirstToken: [],
+      });
+      return;
+    } catch (err) {
+      console.error('[lab/chat:rq4]', err);
+      res.status(500).json({ error: 'Inferensi Red Queen v4 gagal.' });
+      return;
+    }
+  }
 
   if (modelKey === 'rq') {
     if (!fs.existsSync(RQ_BIN) || !fs.existsSync(RQ_CKPT)) {
@@ -284,7 +494,8 @@ app.post('/api/lab/chat', async (req, res) => {
       });
       return;
     } catch (err) {
-      res.status(500).json({ error: err instanceof Error ? err.message : 'Inferensi red_queen_lm gagal.' });
+      console.error('[lab/chat:rq]', err);
+      res.status(500).json({ error: 'Inferensi Red Queen v3 gagal.' });
       return;
     }
   }
@@ -328,7 +539,8 @@ app.post('/api/lab/chat', async (req, res) => {
       });
       return;
     } catch (err) {
-      res.status(500).json({ error: err instanceof Error ? err.message : 'Inferensi mkb_bpe_lm gagal.' });
+      console.error('[lab/chat:bpe]', err);
+      res.status(500).json({ error: 'Inferensi model Byte-BPE gagal.' });
       return;
     }
   }
@@ -355,7 +567,11 @@ app.post('/api/lab/chat', async (req, res) => {
     const parsed = JSON.parse(stdout);
     res.json({ ...parsed, modelId: 'word', promptTokens: [] });
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Inferensi mkb_lm gagal.' });
+    console.error('[lab/chat:word]', err);
+    res.status(500).json({ error: 'Inferensi model Word gagal.' });
+  }
+  } finally {
+    release();
   }
 });
 
@@ -365,6 +581,8 @@ app.post('/api/lab/run-mkb', async (req, res) => {
     res.status(503).json({ error: 'Binary Rust mkb_core belum dikompilasi.' });
     return;
   }
+  const release = acquireSubprocessGate(req, res);
+  if (!release) return;
   const rawDim = validateNumericBound(req.body?.dim, 256, 4096, 2048);
   const dim = Math.max(256, Math.round(rawDim / 64) * 64);
   const seed = validateNumericBound(req.body?.seed, 1, 999999, 42);
@@ -380,7 +598,10 @@ app.post('/api/lab/run-mkb', async (req, res) => {
     const parsed = JSON.parse(stdout);
     res.json(parsed);
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Eksekusi mkb_core gagal.' });
+    console.error('[lab/run-mkb]', err);
+    res.status(500).json({ error: 'Eksekusi mkb_core gagal.' });
+  } finally {
+    release();
   }
 });
 
@@ -390,6 +611,8 @@ app.post('/api/lab/run-ablation', async (req, res) => {
     res.status(503).json({ error: 'Binary Rust neural_lab belum dikompilasi.' });
     return;
   }
+  const release = acquireSubprocessGate(req, res);
+  if (!release) return;
   const taskInput = String(req.body?.task ?? 'mqar');
   const task = ['mqar', 'parity', 'lm'].includes(taskInput) ? taskInput : 'mqar';
   const initInput = String(req.body?.initMode ?? 'refined');
@@ -407,7 +630,10 @@ app.post('/api/lab/run-ablation', async (req, res) => {
     const parsed = JSON.parse(stdout);
     res.json(parsed);
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Eksekusi neural_lab gagal.' });
+    console.error('[lab/run-ablation]', err);
+    res.status(500).json({ error: 'Eksekusi neural_lab gagal.' });
+  } finally {
+    release();
   }
 });
 

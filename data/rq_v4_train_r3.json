@@ -1,0 +1,23 @@
+{
+  "mode": "train-v4-lm",
+  "experiment_id": "rq4-r3-wckfix",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "d_model": 128,
+  "n_layers": 3,
+  "seq_len": 160,
+  "vocab_size": 1024,
+  "decode_state_bytes": 218432,
+  "ckpt_bytes": 2611663,
+  "total_steps": 1200,
+  "tokens_this_run": 37417,
+  "init_val_loss": 4.0477,
+  "final_val_loss": 3.9259,
+  "best_val_loss": 3.9259,
+  "best_ppl": 50.70,
+  "final_align_loss": 0.0122,
+  "tok_per_sec": 544.4,
+  "elapsed_s": 68.73,
+  "rss_hwm_kb": 81864,
+  "curve": [{"step":1050,"train_loss":2.7827,"val_loss":4.0262,"ppl":56.05,"align_loss":0.0150,"lr":0.00104,"tok_s":469.8},{"step":1100,"train_loss":2.3910,"val_loss":4.0312,"ppl":56.33,"align_loss":0.0146,"lr":0.00066,"tok_s":521.5},{"step":1150,"train_loss":2.6074,"val_loss":3.9306,"ppl":50.94,"align_loss":0.0126,"lr":0.00028,"tok_s":537.0},{"step":1200,"train_loss":2.2302,"val_loss":3.9259,"ppl":50.70,"align_loss":0.0122,"lr":0.00012,"tok_s":544.5}]
+}

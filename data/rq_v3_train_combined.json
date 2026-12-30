@@ -5,11 +5,11 @@
   "dModel": 160,
   "nLayers": 4,
   "decodeStateBytes": 444032,
-  "totalSteps": 4020,
-  "totalTokensSeen": 4409261,
-  "bestValLoss": 2.2441,
-  "bestValPpl": 9.43,
-  "trainTokPerSec": 618.7,
+  "totalSteps": 5800,
+  "totalTokensSeen": 5538958,
+  "bestValLoss": 2.107,
+  "bestValPpl": 8.22,
+  "trainTokPerSec": 518.6,
   "rounds": [
     "rq_v3_train_r1.json",
     "rq_v3_train_r2.json",
@@ -31,7 +31,14 @@
     "rq_v3_train_r17.json",
     "rq_v3_train_r18.json",
     "rq_v3_train_r19.json",
-    "rq_v3_train_r20.json"
+    "rq_v3_train_r20.json",
+    "rq_v2_train.json",
+    "rq_v3_train_r24.json",
+    "rq_v3_train_r25.json",
+    "rq_v3_train_r26.json",
+    "rq_v3_train_r27.json",
+    "rq_v3_train_r28.json",
+    "rq_v3_train_r29.json"
   ],
   "history": [
     {
@@ -170,15 +177,6 @@
       "tokPerSec": 829.7
     },
     {
-      "step": 240,
-      "totalStep": 600,
-      "trainLoss": 2.0986,
-      "valLoss": 2.5556,
-      "valPpl": 12.88,
-      "mkbBalance": 0.4617,
-      "tokPerSec": 834.8
-    },
-    {
       "step": 1,
       "totalStep": 541,
       "trainLoss": 1.5343,
@@ -195,6 +193,15 @@
       "valPpl": 14.14,
       "mkbBalance": 0.4601,
       "tokPerSec": 662.8
+    },
+    {
+      "step": 240,
+      "totalStep": 600,
+      "trainLoss": 2.0986,
+      "valLoss": 2.5556,
+      "valPpl": 12.88,
+      "mkbBalance": 0.4617,
+      "tokPerSec": 834.8
     },
     {
       "step": 80,
@@ -1014,6 +1021,321 @@
       "valPpl": 9.43,
       "mkbBalance": 0.464,
       "tokPerSec": 618.7
+    },
+    {
+      "step": 1,
+      "totalStep": 4331,
+      "trainLoss": 1.4857,
+      "valLoss": 2.1872,
+      "valPpl": 8.91,
+      "mkbBalance": 0.4687,
+      "tokPerSec": 33.4
+    },
+    {
+      "step": 45,
+      "totalStep": 4375,
+      "trainLoss": 1.3057,
+      "valLoss": 2.1899,
+      "valPpl": 8.93,
+      "mkbBalance": 0.4639,
+      "tokPerSec": 358.2
+    },
+    {
+      "step": 90,
+      "totalStep": 4420,
+      "trainLoss": 1.2212,
+      "valLoss": 2.1792,
+      "valPpl": 8.84,
+      "mkbBalance": 0.4645,
+      "tokPerSec": 401.8
+    },
+    {
+      "step": 135,
+      "totalStep": 4465,
+      "trainLoss": 1.247,
+      "valLoss": 2.1882,
+      "valPpl": 8.92,
+      "mkbBalance": 0.4636,
+      "tokPerSec": 432.7
+    },
+    {
+      "step": 180,
+      "totalStep": 4510,
+      "trainLoss": 1.1852,
+      "valLoss": 2.1755,
+      "valPpl": 8.81,
+      "mkbBalance": 0.463,
+      "tokPerSec": 446.2
+    },
+    {
+      "step": 1,
+      "totalStep": 4511,
+      "trainLoss": 0.8536,
+      "valLoss": 2.1754,
+      "valPpl": 8.81,
+      "mkbBalance": 0.4638,
+      "tokPerSec": 53.1
+    },
+    {
+      "step": 190,
+      "totalStep": 4520,
+      "trainLoss": 1.2431,
+      "valLoss": 2.1764,
+      "valPpl": 8.81,
+      "mkbBalance": 0.4625,
+      "tokPerSec": 426.8
+    },
+    {
+      "step": 45,
+      "totalStep": 4555,
+      "trainLoss": 1.1153,
+      "valLoss": 2.1686,
+      "valPpl": 8.75,
+      "mkbBalance": 0.4636,
+      "tokPerSec": 443.8
+    },
+    {
+      "step": 90,
+      "totalStep": 4600,
+      "trainLoss": 1.1656,
+      "valLoss": 2.1661,
+      "valPpl": 8.72,
+      "mkbBalance": 0.4623,
+      "tokPerSec": 504.4
+    },
+    {
+      "step": 135,
+      "totalStep": 4645,
+      "trainLoss": 1.1365,
+      "valLoss": 2.1659,
+      "valPpl": 8.72,
+      "mkbBalance": 0.4619,
+      "tokPerSec": 534.8
+    },
+    {
+      "step": 180,
+      "totalStep": 4690,
+      "trainLoss": 1.1368,
+      "valLoss": 2.1619,
+      "valPpl": 8.69,
+      "mkbBalance": 0.4621,
+      "tokPerSec": 545.1
+    },
+    {
+      "step": 1,
+      "totalStep": 4691,
+      "trainLoss": 0.7021,
+      "valLoss": 2.1618,
+      "valPpl": 8.69,
+      "mkbBalance": 0.4601,
+      "tokPerSec": 59.1
+    },
+    {
+      "step": 60,
+      "totalStep": 4750,
+      "trainLoss": 1.2814,
+      "valLoss": 2.1644,
+      "valPpl": 8.71,
+      "mkbBalance": 0.4642,
+      "tokPerSec": 518.2
+    },
+    {
+      "step": 120,
+      "totalStep": 4810,
+      "trainLoss": 1.3083,
+      "valLoss": 2.1649,
+      "valPpl": 8.71,
+      "mkbBalance": 0.4643,
+      "tokPerSec": 578.8
+    },
+    {
+      "step": 180,
+      "totalStep": 4870,
+      "trainLoss": 1.2602,
+      "valLoss": 2.1541,
+      "valPpl": 8.62,
+      "mkbBalance": 0.4649,
+      "tokPerSec": 602.8
+    },
+    {
+      "step": 240,
+      "totalStep": 4930,
+      "trainLoss": 1.2298,
+      "valLoss": 2.15,
+      "valPpl": 8.58,
+      "mkbBalance": 0.4647,
+      "tokPerSec": 611.2
+    },
+    {
+      "step": 1,
+      "totalStep": 4931,
+      "trainLoss": 0.9198,
+      "valLoss": 2.1499,
+      "valPpl": 8.58,
+      "mkbBalance": 0.4599,
+      "tokPerSec": 51.5
+    },
+    {
+      "step": 65,
+      "totalStep": 4995,
+      "trainLoss": 1.3233,
+      "valLoss": 2.122,
+      "valPpl": 8.35,
+      "mkbBalance": 0.4635,
+      "tokPerSec": 547.1
+    },
+    {
+      "step": 130,
+      "totalStep": 5060,
+      "trainLoss": 1.0545,
+      "valLoss": 2.114,
+      "valPpl": 8.28,
+      "mkbBalance": 0.4614,
+      "tokPerSec": 601.2
+    },
+    {
+      "step": 195,
+      "totalStep": 5125,
+      "trainLoss": 1.1061,
+      "valLoss": 2.1142,
+      "valPpl": 8.28,
+      "mkbBalance": 0.459,
+      "tokPerSec": 622.5
+    },
+    {
+      "step": 260,
+      "totalStep": 5190,
+      "trainLoss": 1.1472,
+      "valLoss": 2.113,
+      "valPpl": 8.27,
+      "mkbBalance": 0.4598,
+      "tokPerSec": 629.8
+    },
+    {
+      "step": 1,
+      "totalStep": 5191,
+      "trainLoss": 0.6613,
+      "valLoss": 2.1129,
+      "valPpl": 8.27,
+      "mkbBalance": 0.4619,
+      "tokPerSec": 46.2
+    },
+    {
+      "step": 60,
+      "totalStep": 5250,
+      "trainLoss": 1.1129,
+      "valLoss": 2.1093,
+      "valPpl": 8.24,
+      "mkbBalance": 0.4595,
+      "tokPerSec": 520.8
+    },
+    {
+      "step": 120,
+      "totalStep": 5310,
+      "trainLoss": 1.1186,
+      "valLoss": 2.1073,
+      "valPpl": 8.23,
+      "mkbBalance": 0.4605,
+      "tokPerSec": 577.6
+    },
+    {
+      "step": 180,
+      "totalStep": 5370,
+      "trainLoss": 1.1147,
+      "valLoss": 2.1119,
+      "valPpl": 8.26,
+      "mkbBalance": 0.4596,
+      "tokPerSec": 601.8
+    },
+    {
+      "step": 240,
+      "totalStep": 5430,
+      "trainLoss": 1.1462,
+      "valLoss": 2.1122,
+      "valPpl": 8.27,
+      "mkbBalance": 0.4597,
+      "tokPerSec": 616.1
+    },
+    {
+      "step": 300,
+      "totalStep": 5490,
+      "trainLoss": 1.1204,
+      "valLoss": 2.107,
+      "valPpl": 8.22,
+      "mkbBalance": 0.4599,
+      "tokPerSec": 620.9
+    },
+    {
+      "step": 1,
+      "totalStep": 5491,
+      "trainLoss": 0.9501,
+      "valLoss": 2.107,
+      "valPpl": 8.22,
+      "mkbBalance": 0.4622,
+      "tokPerSec": 42.5
+    },
+    {
+      "step": 55,
+      "totalStep": 5545,
+      "trainLoss": 1.0887,
+      "valLoss": 2.1161,
+      "valPpl": 8.3,
+      "mkbBalance": 0.4607,
+      "tokPerSec": 511.9
+    },
+    {
+      "step": 110,
+      "totalStep": 5600,
+      "trainLoss": 1.2005,
+      "valLoss": 2.1182,
+      "valPpl": 8.32,
+      "mkbBalance": 0.4611,
+      "tokPerSec": 561.9
+    },
+    {
+      "step": 165,
+      "totalStep": 5655,
+      "trainLoss": 1.2097,
+      "valLoss": 2.1149,
+      "valPpl": 8.29,
+      "mkbBalance": 0.4604,
+      "tokPerSec": 586.7
+    },
+    {
+      "step": 220,
+      "totalStep": 5710,
+      "trainLoss": 1.1164,
+      "valLoss": 2.1113,
+      "valPpl": 8.26,
+      "mkbBalance": 0.4601,
+      "tokPerSec": 601.1
+    },
+    {
+      "step": 1,
+      "totalStep": 5711,
+      "trainLoss": 0.6509,
+      "valLoss": 2.1113,
+      "valPpl": 8.26,
+      "mkbBalance": 0.4589,
+      "tokPerSec": 50.7
+    },
+    {
+      "step": 45,
+      "totalStep": 5755,
+      "trainLoss": 1.1966,
+      "valLoss": 2.1118,
+      "valPpl": 8.26,
+      "mkbBalance": 0.4604,
+      "tokPerSec": 463.1
+    },
+    {
+      "step": 90,
+      "totalStep": 5800,
+      "trainLoss": 1.0185,
+      "valLoss": 2.1112,
+      "valPpl": 8.26,
+      "mkbBalance": 0.4595,
+      "tokPerSec": 518.6
     }
   ]
 }
