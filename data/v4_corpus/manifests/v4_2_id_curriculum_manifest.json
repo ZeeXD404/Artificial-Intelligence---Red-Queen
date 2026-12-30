@@ -1,0 +1,54 @@
+{
+  "name": "Red Queen V4.2 Pure-Indonesian Zero-IDK Slang + KBBI + Casual Chat + <think> Curriculum",
+  "output_path": "data/v4_corpus/splits/v4_2_id_curriculum.txt",
+  "val_chat_path": "data/v4_corpus/splits/v4_2_val_id_chat.txt",
+  "val_slang_path": "data/v4_corpus/splits/v4_2_val_id_slang.txt",
+  "val_chat_lines": 179,
+  "val_slang_lines": 52,
+  "sha256": "78681118d2e2e4b211ef7ed2ee692592da9640a5f0607c9b633f194d5538f504",
+  "total_lines": 28694,
+  "total_bytes": 6141757,
+  "est_bpe_tokens": 1534989,
+  "sources": {
+    "LorthGyu/indonesian-chat": "casual/mixed/formal multi-turn ID chat (val held out)",
+    "dataset-rewriter/Synthetic-Persona-Chat-1k-casual-ID": "MIT — casual contractions multi-turn chat",
+    "LorthGyu/indonesian-slang-lexicon": "MIT — 520 slang terms + meanings + examples (val held out)",
+    "haryoa/indo-collex": "ACL-IJCNLP 2021 — colloquial morphological pairs",
+    "data/external/kamus_alay.csv": "Colloquial Indonesian lexicon w/ contexts",
+    "Lyon28/kamus-besar-bahasa-indonesia": "Apache-2.0 — KBBI definitions + usage examples",
+    "data/v4_corpus/raw/wiki_id_*.json": "CC-BY-SA — Indonesian Wikipedia prose",
+    "data/external/facqa_id.csv": "Indonesian reading comprehension grounded QA",
+    "data/rq_train_v5.txt": "ID QA + multi-step <think> reasoning (ZERO <idk>)"
+  },
+  "buckets": {
+    "lorthgyu_casual_chat_unique": 863,
+    "lorthgyu_casual_chat_upsampled_x4": 3452,
+    "persona_casual_chat": 5500,
+    "slang_gaul_lexicon_and_collex": 4042,
+    "kbbi_definitions_with_examples": 3800,
+    "wiki_id_prose": 2600,
+    "facqa_id_grounded_mem": 1526,
+    "v5_id_grounded_mem": 2400,
+    "v5_id_open_chat": 1126,
+    "think_reasoning": 4200,
+    "extra_verbal_logic_think": 48,
+    "idk_rows": 0
+  },
+  "filtering": {
+    "leak_q": 1064,
+    "dup": 16722,
+    "boilerplate": 253,
+    "idk_removed": 4880,
+    "post_verify_leak_hits": 0,
+    "post_verify_idk_hits": 0
+  },
+  "eval_sets_checked": {
+    "data/rq_val_lm.txt": 350,
+    "data/corpus_val_id_formal.txt": 336,
+    "data/corpus_val_id_slang.txt": 320,
+    "data/rq_val_grounded.jsonl": 184,
+    "data/rq_test_v4_holdout.jsonl": 19,
+    "data/external/id_v42/id_chat_lorthgyu_val.jsonl": 75,
+    "data/external/id_v42/slang_val.jsonl": 52
+  }
+}

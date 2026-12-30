@@ -1,0 +1,54 @@
+{
+  "name": "Red Queen V4.1.1 Balanced Bilingual Curriculum (Empty-Mem Fixed)",
+  "output_path": "data/v4_corpus/splits/v4_1_train_curriculum.txt",
+  "sha256": "2dad53e9c8595be5d6141533dc5fcbeb56b93502022f053236cbeda402b99c54",
+  "total_lines": 22711,
+  "total_bytes": 8071348,
+  "est_bpe_tokens": 2016026,
+  "buckets": {
+    "books_prose_id": 2318,
+    "books_prose_en": 3682,
+    "id_grounded_mem": 4200,
+    "id_open_empty_mem": 4200,
+    "id_mem_dropout_added": 3069,
+    "en_grounded_mem": 1800,
+    "en_open_empty_mem": 911,
+    "en_mem_dropout_added": 528,
+    "think_reasoning": 3000,
+    "think_subtypes": {
+      "add": 462,
+      "compare": 462,
+      "mul": 230,
+      "multistep": 462,
+      "other": 462,
+      "sub": 461,
+      "transitive": 461
+    },
+    "idk_empty_mem": 700,
+    "idk_wrong_mem": 1900,
+    "idk_total": 2600,
+    "total_empty_mem_normal_answers": 5111
+  },
+  "filtering": {
+    "dropped_boilerplate": 269,
+    "dropped_eval_leak": 297,
+    "dropped_duplicates": 11648,
+    "post_verify_leak_hits": 0
+  },
+  "eval_sets_checked": {
+    "data/rq_val_lm.txt": 350,
+    "data/v4_corpus/splits/v4_val_books.txt": 300,
+    "data/rq_val_grounded.jsonl": 184,
+    "data/rq_test_v4_holdout.jsonl": 19,
+    "data/v4_corpus/splits/v4_test_books.jsonl": 72
+  },
+  "proportions_by_lines": {
+    "books_prose": 0.2642,
+    "id_grounded_qa": 0.1849,
+    "id_open_empty_mem": 0.1849,
+    "en_grounded_qa": 0.0793,
+    "en_open_empty_mem": 0.0401,
+    "think_reasoning": 0.1321,
+    "idk_abstention": 0.1145
+  }
+}

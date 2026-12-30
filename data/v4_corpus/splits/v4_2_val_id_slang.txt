@@ -1,0 +1,52 @@
+<mem> </mem> <usr> apa arti ats dalam bahasa gaul? <bot> ats artinya menggantikan kata: atas. Contoh: "ats" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti hdk dalam bahasa gaul? <bot> hdk artinya menggantikan kata: hendak. Contoh: "hdk" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti blg dalam bahasa gaul? <bot> blg artinya menggantikan kata: bilang. Contoh: "blg" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti bgt dalam bahasa gaul? <bot> bgt artinya banget; sangat. Contoh: Kamu manis bgt hari ini. <eos>
+<mem> </mem> <usr> apa arti lgu dalam bahasa gaul? <bot> lgu artinya menggantikan kata: lagu. Contoh: "lgu" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ndak dalam bahasa gaul? <bot> ndak artinya tidak. Contoh: Aku ndak ngerti maksudmu. <eos>
+<mem> </mem> <usr> apa arti kpn dalam bahasa gaul? <bot> kpn artinya menggantikan kata: kapan. Contoh: "kpn" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti tuu dalam bahasa gaul? <bot> tuu artinya menggantikan kata: tuh. Contoh: "tuu" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ketawain dalam bahasa gaul? <bot> ketawain artinya menertawakan (variasi). Contoh: Ketawain terus dia. <eos>
+<mem> </mem> <usr> apa arti trs dalam bahasa gaul? <bot> trs artinya menggantikan kata: terus. Contoh: "trs" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti haha dalam bahasa gaul? <bot> haha artinya tertawa (tiruan suara tawa). Contoh: "haha" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti gag dalam bahasa gaul? <bot> gag artinya menggantikan kata: enggak. Contoh: "gag" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti gda dalam bahasa gaul? <bot> gda artinya menggantikan kata: enggak ada. Contoh: "gda" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ank dalam bahasa gaul? <bot> ank artinya menggantikan kata: anak. Contoh: "ank" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti bngunlah dalam bahasa gaul? <bot> bngunlah artinya menggantikan kata: bangunlah. Contoh: "bngunlah" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti nyangka dalam bahasa gaul? <bot> nyangka artinya menggantikan kata: menyangka. Contoh: "nyangka" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti dtnggu dalam bahasa gaul? <bot> dtnggu artinya menggantikan kata: ditunggu. Contoh: "dtnggu" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti donk dalam bahasa gaul? <bot> donk artinya menggantikan kata: dong. Contoh: "donk" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti nolep dalam bahasa gaul? <bot> nolep artinya tidak gaul; kurang pergaulan (dari no life). Contoh: Dia nolep, gak pernah main sosmed. <eos>
+<mem> </mem> <usr> apa arti hdup dalam bahasa gaul? <bot> hdup artinya menggantikan kata: hidup. Contoh: "hdup" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti tohh dalam bahasa gaul? <bot> tohh artinya menggantikan kata: toh. Contoh: "tohh" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti kakanya dalam bahasa gaul? <bot> kakanya artinya menggantikan kata: kakaknya. Contoh: "kakanya" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti udah dalam bahasa gaul? <bot> udah artinya menggantikan kata: sudah. Contoh: "udah" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti bngt dalam bahasa gaul? <bot> bngt artinya menggantikan kata: banget. Contoh: "bngt" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti tempt dalam bahasa gaul? <bot> tempt artinya menggantikan kata: tempat. Contoh: "tempt" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti skrng dalam bahasa gaul? <bot> skrng artinya menggantikan kata: sekarang. Contoh: "skrng" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti mager dalam bahasa gaul? <bot> mager artinya malas gerak. Contoh: Mager melanda. <eos>
+<mem> </mem> <usr> apa arti nyempetin dalam bahasa gaul? <bot> nyempetin artinya menggantikan kata: menyempatkan. Contoh: "nyempetin" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti kaak dalam bahasa gaul? <bot> kaak artinya menggantikan kata: kak. Contoh: "kaak" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti awaas dalam bahasa gaul? <bot> awaas artinya menggantikan kata: awas. Contoh: "awaas" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti amiien dalam bahasa gaul? <bot> amiien artinya menggantikan kata: amien. Contoh: "amiien" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti mantul dalam bahasa gaul? <bot> mantul artinya mantap betul. Contoh: Mantul jiwa. <eos>
+<mem> </mem> <usr> apa arti dongg dalam bahasa gaul? <bot> dongg artinya menggantikan kata: dong. Contoh: "dongg" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti pcrnya dalam bahasa gaul? <bot> pcrnya artinya menggantikan kata: pacarnya. Contoh: "pcrnya" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti lihaat dalam bahasa gaul? <bot> lihaat artinya menggantikan kata: lihat. Contoh: "lihaat" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti santuy dalam bahasa gaul? <bot> santuy artinya santai. Contoh: Santuy, gue handle sendiri. <eos>
+<mem> </mem> <usr> apa arti kkak dalam bahasa gaul? <bot> kkak artinya menggantikan kata: kakak. Contoh: "kkak" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti kluarga dalam bahasa gaul? <bot> kluarga artinya menggantikan kata: keluarga. Contoh: "kluarga" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti peengn dalam bahasa gaul? <bot> peengn artinya menggantikan kata: ingin. Contoh: "peengn" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti mantes dalam bahasa gaul? <bot> mantes artinya menggantikan kata: memantas. Contoh: "mantes" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti liatin dalam bahasa gaul? <bot> liatin artinya menggantikan kata: memperlihatkan. Contoh: "liatin" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ttep dalam bahasa gaul? <bot> ttep artinya menggantikan kata: tetap. Contoh: "ttep" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti geje dalam bahasa gaul? <bot> geje artinya tidak jelas (variasi). Contoh: Geje juga. <eos>
+<mem> </mem> <usr> apa arti bisaa dalam bahasa gaul? <bot> bisaa artinya menggantikan kata: bisa. Contoh: "bisaa" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti trus dalam bahasa gaul? <bot> trus artinya menggantikan kata: terus. Contoh: "trus" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti binggo dalam bahasa gaul? <bot> binggo artinya menggantikan kata: banget. Contoh: "binggo" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti nantii dalam bahasa gaul? <bot> nantii artinya menggantikan kata: nanti. Contoh: "nantii" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti tanteny dalam bahasa gaul? <bot> tanteny artinya menggantikan kata: tantenya. Contoh: "tanteny" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ijap dalam bahasa gaul? <bot> ijap artinya menggantikan kata: ijab. Contoh: "ijap" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti putusin dalam bahasa gaul? <bot> putusin artinya memutuskan hubungan (variasi). Contoh: Putusin aja. <eos>
+<mem> </mem> <usr> apa arti cantiik dalam bahasa gaul? <bot> cantiik artinya menggantikan kata: cantik. Contoh: "cantiik" dipakai anak muda di media sosial. <eos>
+<mem> </mem> <usr> apa arti ngak dalam bahasa gaul? <bot> ngak artinya menggantikan kata: enggak. Contoh: "ngak" dipakai anak muda di media sosial. <eos>

@@ -1,0 +1,33 @@
+{
+  "name": "Red Queen V4.2b Clean Stage-2 Indonesian Refinement",
+  "output_path": "data/v4_corpus/splits/v4_2b_id_clean.txt",
+  "sha256": "b07e85ceaba7e3fe6c003c532800da4b994d0a73dc67d6c7325f773a1991f6b5",
+  "total_lines": 24553,
+  "total_bytes": 5504370,
+  "est_bpe_tokens": 1376092,
+  "buckets": {
+    "lorthgyu_clean_unique": 725,
+    "lorthgyu_clean_x3": 2175,
+    "persona_filtered": 3600,
+    "slang_kbbi": 4200,
+    "facqa_id_x2": 3054,
+    "clean_mem_qa": 1800,
+    "think_verbal_x3": 6924,
+    "think_arith_capped": 1400,
+    "wiki_id_prose": 1400
+  },
+  "dropped": {
+    "pipe": 558,
+    "boilerplate": 81,
+    "idk": 0,
+    "leak": 542,
+    "aku_suka_cap": 447
+  },
+  "post_verify": {
+    "idk_hits": 0,
+    "pipe_hits": 0,
+    "boilerplate_hits": 0,
+    "leak_hits": 0,
+    "aku_suka_bot_openers": 62
+  }
+}

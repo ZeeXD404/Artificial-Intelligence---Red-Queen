@@ -1,16 +1,97 @@
 {
   "active_v4": {
-    "experiment_id": "rq4-curated-r5",
+    "experiment_id": "rq4.2-pce-702k",
     "path": "data/checkpoints/red_queen_v4.bin",
-    "parent": "none (fresh v4)",
-    "params": 652121,
-    "bytes": 2611664,
-    "steps": 2400,
-    "best_val_loss": 4.1875,
-    "best_ppl": 65.85
+    "parent": "none (fresh RQV5 Predictive Coding Equilibrium, pure-ID zero-IDK)",
+    "params": 701913,
+    "pce_steps": 2,
+    "bytes": 2810841,
+    "q4_est_bytes": 386052,
+    "decode_state_bytes": 218432,
+    "steps": 3000,
+    "total_tokens": 2272451,
+    "best_val_loss": 3.3336,
+    "best_ppl": 28.04,
+    "val_books_label": "held_out_id_chat",
+    "val_lm_ppl": 2.23,
+    "val_lm_label": "held_out_id_slang",
+    "grounded_f1": 0.415,
+    "grounded_abstain": 0.0,
+    "holdout_abstain": 0.0,
+    "books_test_f1": 0.064,
+    "decode_tok_per_sec": 2376.8,
+    "train_tok_per_sec": 3504.6,
+    "pc_w": 0.05,
+    "cp_reg": 0.03
   },
+  "candidates": [
+    {
+      "experiment_id": "rq4.2-ablate-pce0",
+      "path": "data/checkpoints/red_queen_v4_2_pce0.bin",
+      "opt_path": "data/checkpoints/red_queen_v4_2_pce0.bin.opt",
+      "params": 652121,
+      "pce_steps": 0,
+      "steps": 600,
+      "val_books_ppl": 45.81,
+      "val_lm_ppl": 2.52,
+      "grounded_f1": 0.323
+    },
+    {
+      "experiment_id": "rq4.2-ablate-pce2",
+      "path": "data/checkpoints/red_queen_v4_2_pce2.bin",
+      "opt_path": "data/checkpoints/red_queen_v4_2_pce2.bin.opt",
+      "params": 701913,
+      "pce_steps": 2,
+      "steps": 600,
+      "val_books_ppl": 42.7,
+      "val_lm_ppl": 2.48,
+      "grounded_f1": 0.356
+    },
+    {
+      "experiment_id": "rq4.2b-pce-702k-stage2",
+      "path": "data/checkpoints/red_queen_v4_2_pce.bin.best",
+      "params": 701913,
+      "pce_steps": 2,
+      "steps": 3600,
+      "val_books_ppl": 30.51,
+      "val_lm_ppl": 2.2,
+      "grounded_f1": 0.405
+    },
+    {
+      "experiment_id": "rq4.2b-pce-1.83m",
+      "path": "data/checkpoints/red_queen_v4_2_2m_pce.bin",
+      "opt_path": "data/checkpoints/red_queen_v4_2_2m_pce.bin.opt",
+      "params": 1833329,
+      "pce_steps": 2,
+      "steps": 600,
+      "val_books_ppl": 47.36,
+      "val_lm_ppl": 2.45,
+      "grounded_f1": 0.274,
+      "train_tok_per_sec": 1285.1
+    },
+    {
+      "experiment_id": "rq4.1-2.2m-mle",
+      "path": "data/checkpoints/red_queen_v4_1_2m.bin",
+      "opt_path": "data/checkpoints/red_queen_v4_1_2m.bin.opt",
+      "params": 2016689,
+      "bytes": 8069939,
+      "q4_est_bytes": 1109179,
+      "decode_state_bytes": 347456,
+      "steps": 900,
+      "total_tokens": 872518,
+      "val_books_ppl": 21.42,
+      "val_lm_ppl": 11.18,
+      "grounded_f1": 0.1569,
+      "grounded_abstain": 0.9333,
+      "holdout_abstain": 1.0,
+      "train_tok_per_sec": 1279.6
+    }
+  ],
   "preserved_legacy": [
     "data/checkpoints/red_queen_v3.bin",
-    "data/checkpoints/red_queen_v2.bin"
+    "data/checkpoints/red_queen_v2.bin",
+    "data/backups/legacy_v3_snapshot/red_queen_v4_pre_corpus.bin",
+    "data/backups/legacy_v3_snapshot/red_queen_v4_r5_pre_gradfix.bin",
+    "data/backups/legacy_v3_snapshot/red_queen_v4_1_652k_mle_backup.bin"
   ]
 }

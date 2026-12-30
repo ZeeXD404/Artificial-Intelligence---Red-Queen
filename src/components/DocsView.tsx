@@ -1,6 +1,9 @@
 import { useState } from 'react';
 
 type DocKey =
+  | 'v4_2_id_brain'
+  | 'v4_iter_train'
+  | 'v4_arch_speed'
   | 'v4_ds_bench'
   | 'v4_ds_audit'
   | 'v4_ds_sources'
@@ -24,7 +27,7 @@ type DocKey =
   | 'roadmap';
 
 export function DocsView({ docs }: { docs: Record<string, string> | null }) {
-  const [tab, setTab] = useState<DocKey>('v4_ds_bench');
+  const [tab, setTab] = useState<DocKey>('v4_2_id_brain');
 
   if (!docs) {
     return (
@@ -35,6 +38,9 @@ export function DocsView({ docs }: { docs: Record<string, string> | null }) {
   }
 
   const tabs: Array<{ id: DocKey; label: string; path: string }> = [
+    { id: 'v4_2_id_brain', label: 'V4.2 PCE & ID Brain', path: 'docs/V4_2_ID_BRAIN_REPORT.md' },
+    { id: 'v4_iter_train', label: 'V4.1 Training Iteratif', path: 'docs/V4_ITERATIVE_TRAINING_REPORT.md' },
+    { id: 'v4_arch_speed', label: 'V4.1 Audit & Kecepatan', path: 'docs/V4_ARCH_SPEED_AUDIT.md' },
     { id: 'v4_ds_bench', label: 'Dataset Benchmark', path: 'docs/V4_DATASET_BENCHMARK.md' },
     { id: 'v4_ds_audit', label: 'Audit Dataset', path: 'docs/V4_DATASET_AUDIT.md' },
     { id: 'v4_ds_sources', label: 'Sumber Legal', path: 'docs/V4_DATASET_SOURCES.md' },

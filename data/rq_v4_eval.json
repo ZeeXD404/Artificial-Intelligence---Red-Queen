@@ -1,0 +1,23 @@
+{
+  "mode": "eval-v4-lm",
+  "ckpt_path": "data/checkpoints/red_queen_v4.bin",
+  "params": 652121,
+  "steps": 2700,
+  "total_tokens": 2622340,
+  "best_val_loss": 2.8495,
+  "best_ppl": 17.28,
+  "v4_books_val_ppl": 17.28,
+  "grounded_answerable_n": 30,
+  "grounded_answerable_f1": 0.3738,
+  "grounded_unanswerable_n": 30,
+  "grounded_abstain_rate": 0.5667,
+  "holdout_total": 19,
+  "holdout_neural_exact": 0,
+  "holdout_cmkb_entails_ok": 11,
+  "holdout_abstain_rate": 1.0000,
+  "books_test_overall_f1": 0.0407,
+  "books_test_by_category": {"Humanities":{"n":12,"f1":0.0367},"Language & Linguistics":{"n":12,"f1":0.0156},"Logic & Reasoning":{"n":12,"f1":0.0122},"Mathematics":{"n":12,"f1":0.0427},"Science":{"n":12,"f1":0.0995},"Technical Knowledge":{"n":12,"f1":0.0373}},
+  "decode_tok_per_sec": 2956.7,
+  "decode_state_bytes": 218432,
+  "rss_hwm_kb": 15864
+}
