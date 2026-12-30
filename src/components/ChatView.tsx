@@ -28,8 +28,6 @@ interface ChatMessage {
     mkbProvenance?: string;
     mkbConfidence?: number;
     mkbTrace?: string;
-    pceSteps?: number;
-    webSource?: { title: string; url: string; extract: string } | null;
   };
 }
 
@@ -250,7 +248,6 @@ export function ChatView() {
   const [topK, setTopK] = useState(8);
   const [maxTokens, setMaxTokens] = useState(160);
   const [includeHistory, setIncludeHistory] = useState(false);
-  const [webSearch, setWebSearch] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastMeta, setLastMeta] = useState<ChatMessage['meta'] | null>(null);
@@ -325,7 +322,6 @@ export function ChatView() {
           topK,
           maxTokens,
           includeHistory,
-          webSearch,
         }),
       });
       const json = await res.json();
@@ -352,8 +348,6 @@ export function ChatView() {
         mkbProvenance: json.mkbProvenance,
         mkbConfidence: json.mkbConfidence,
         mkbTrace: json.mkbTrace,
-        pceSteps: json.pceSteps,
-        webSource: json.webSource ?? null,
       };
       setMessages([...nextHistory, { role: 'bot', text: json.reply || '(kosong)', modelId: modelKey, meta }]);
       setLastMeta(meta);
@@ -561,13 +555,7 @@ export function ChatView() {
                 <p className="text-sm leading-relaxed text-slate-600">
                   {modelKey === 'rq4' ? (
                     <>
-                      <strong>Red Queen V4.2 (RQV5 · PCE 702K)</strong> menambahkan loop penalaran kortikal{' '}
-                      <strong>Predictive Coding Equilibrium (K=2)</strong> dan korpus bahasa Indonesia murni + slang/gaul + KBBI tanpa{' '}
-                      <span className="font-mono">&lt;idk&gt;</span> (3.000 step, <span className="font-mono">vb_ppl=28,04</span>,{' '}
-                      <span className="font-mono">gF1=0,415</span>, decode <strong>~2.377 tok/s</strong>, state konstan 213,3 KiB).
-                      Jika opsi Wikipedia ID aktif dan CMKB kosong pada pertanyaan faktual, ringkasan dari{' '}
-                      <span className="font-mono">id.wikipedia.org</span> diteruskan lewat{' '}
-                      <span className="font-mono">--mem-override</span> langsung ke model neural (tanpa LLM eksternal).
+                      <strong>Red Queen v4 (Eksperimental)</strong> mengintegrasikan <strong>CMKB v1 1024-bit kurasi literatur (1,55 MiB)</strong> ke inti <strong>652K parameter</strong> dengan decode inkremental O(1) tepat (<strong>~1.100 tok/s</strong>, state konstan 213,3 KiB). Catatan jujur: CMKB menalar multi-hop & pengecualian (<span className="font-mono">!penguin:bisa:terbang</span>) serta PPL buku turun 130,68 → 65,85 setelah 2.400 step (604.188 token), namun generasi obrolan bebas masih undertrained dibanding skala multi-juta token V3.
                     </>
                   ) : modelKey === 'rq' ? (
                     <>
@@ -611,7 +599,7 @@ export function ChatView() {
                   {m.role === 'usr'
                     ? 'Pengguna'
                     : m.modelId === 'rq4'
-                    ? 'Red Queen V4.2 (PCE 702K · CMKB 1024b)'
+                    ? 'Red Queen v4 (CMKB 1024b · 652K)'
                     : m.modelId === 'rq'
                     ? 'Red Queen v3 (O(1) Linear + MKB 1024b)'
                     : m.modelId === 'bpe'
@@ -639,16 +627,6 @@ export function ChatView() {
                     </div>
                     {m.meta.mkbFactA && (
                       <p className="leading-relaxed text-slate-900">{m.meta.mkbFactA}</p>
-                    )}
-                    {m.meta.webSource && (
-                      <a
-                        href={m.meta.webSource.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1 inline-block font-mono text-[10px] text-blue-700 underline hover:text-blue-900"
-                      >
-                        Sumber Wikipedia ID: {m.meta.webSource.title}
-                      </a>
                     )}
                   </div>
                 )}
@@ -724,23 +702,6 @@ export function ChatView() {
         <aside className="space-y-6 xl:col-span-4">
           <div className="border border-slate-200 bg-white p-5 space-y-4">
             <h3 className="text-sm font-semibold text-slate-900">Parameter Sampling</h3>
-            {modelKey === 'rq4' && (
-              <label className="flex items-start gap-2.5 border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={webSearch}
-                  onChange={(e) => setWebSearch(e.target.checked)}
-                  className="mt-0.5 accent-blue-600"
-                />
-                <span>
-                  <span className="font-medium text-slate-900">Cari Fakta Web (Wikipedia ID)</span>
-                  <br />
-                  <span className="text-[11px] text-slate-500">
-                    Saat CMKB kosong pada pertanyaan faktual, ambil ringkasan id.wikipedia.org ke <span className="font-mono">--mem-override</span> (tanpa LLM luar).
-                  </span>
-                </span>
-              </label>
-            )}
             <label className="block space-y-1.5 text-xs">
               <div className="flex justify-between font-mono text-slate-600">
                 <span>Temperature</span>
